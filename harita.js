@@ -630,12 +630,14 @@
     },
 
     // =========================================================
-    // 2. İKİ KARŞILIKLI ÇAPRAZ ELMAS ADASI (DUVARSIZ KENAR + HARABE KEMER)
+    // 2. DÖRT SİMETRİK ELMAS ADASI (HER TAKIM ÇİFTİ İÇİN BİR ROTA)
     // =========================================================
     _buildDiamondIslands() {
       const coords = [
         [36, 36, 1],
-        [-36, -36, -1]
+        [-36, -36, -1],
+        [-36, 36, 1],
+        [36, -36, -1]
       ];
 
       coords.forEach(([ix, iz, dirSign]) => {

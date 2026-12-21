@@ -1482,6 +1482,9 @@
     obsidian: 8.5
   };
 
+  // Java Edition'a yakın: tam güçlü bir yakın saldırı yaklaşık 0.625 saniyede dolar.
+  const ATTACK_COOLDOWN_SECONDS = 0.625;
+
   function createEmptyUpgrades() {
     return {
       forge: 0,
@@ -1585,6 +1588,9 @@
     damageShakeTimer: 0,
     damageTiltDir: 1,
     hitmarkerTimer: 0,
+    attackCooldown: 1,
+    attackCooldownFillEl: null,
+    attackCooldownTextEl: null,
 
     localRig: null,
     remoteRigs: new Map(),
@@ -1611,6 +1617,7 @@
       this._initPreview();
       this._ensureRespawnOverlay();
       this._ensureCombatFeedbackUI();
+      this._ensureAttackCooldownUI();
       this._ensureDevBadge();
       this._ensureBuffHud();
       this._bindCustomizationUI();
@@ -1627,7 +1634,13 @@
     },
 
     _isDevMode() {
-      return Boolean(window.BLOK && window.BLOK.devMode);
+      // Bu kontrol yalnızca yerel oyuncunun kendi yetkisini kabul eder. Ağdan gelen
+      // hiçbir oyuncu durumu diğer oyuncuya bedava market, uçuş veya ölümsüzlük vermez.
+      return Boolean(
+        window.BLOK && window.BLOK.devMode &&
+        window.BLOK.devOwnerId &&
+        window.BLOK.devOwnerId === window.BLOK.Net?.localId
+      );
     },
 
     _ensureDevBadge() {
@@ -1879,6 +1892,45 @@
         document.body.appendChild(hitmarker);
       }
       this.hitmarkerEl = hitmarker;
+    },
+
+    _ensureAttackCooldownUI() {
+      let meter = document.getElementById('attack-cooldown-meter');
+      if (!meter) {
+        meter = document.createElement('div');
+        meter.id = 'attack-cooldown-meter';
+        Object.assign(meter.style, {
+          position: 'fixed', bottom: '76px', left: '50%', transform: 'translateX(-50%)',
+          width: '126px', padding: '4px 6px', zIndex: '16', pointerEvents: 'none',
+          backgroundColor: 'rgba(9, 13, 22, 0.84)', border: '1px solid #64748b',
+          textAlign: 'center', fontSize: '10px', fontWeight: '900', letterSpacing: '0.08em', color: '#e2e8f0'
+        });
+        const label = document.createElement('div');
+        label.textContent = 'SALDIRI %100';
+        label.id = 'attack-cooldown-text';
+        const track = document.createElement('div');
+        Object.assign(track.style, { height: '5px', marginTop: '3px', backgroundColor: '#334155' });
+        const fill = document.createElement('div');
+        fill.id = 'attack-cooldown-fill';
+        Object.assign(fill.style, { height: '100%', width: '100%', backgroundColor: '#22c55e', transition: 'width 45ms linear, background-color 80ms linear' });
+        track.appendChild(fill);
+        meter.appendChild(label);
+        meter.appendChild(track);
+        document.getElementById('hud-screen')?.appendChild(meter);
+      }
+      this.attackCooldownFillEl = meter.querySelector('#attack-cooldown-fill');
+      this.attackCooldownTextEl = meter.querySelector('#attack-cooldown-text');
+      this._updateAttackCooldownUI();
+    },
+
+    _updateAttackCooldownUI() {
+      const strength = Math.max(0, Math.min(1, this.attackCooldown));
+      const percent = Math.round(strength * 100);
+      if (this.attackCooldownFillEl) {
+        this.attackCooldownFillEl.style.width = `${percent}%`;
+        this.attackCooldownFillEl.style.backgroundColor = strength >= 0.9 ? '#22c55e' : (strength >= 0.55 ? '#facc15' : '#ef4444');
+      }
+      if (this.attackCooldownTextEl) this.attackCooldownTextEl.textContent = `SALDIRI %${percent}`;
     },
 
     _setRespawnOverlayVisible(visible, seconds = 5) {
@@ -2171,8 +2223,14 @@
 
         if (this.shopOpen || this.inventoryOpen || this.paused) return;
 
-        // Geliştirici Modu (/yetki77) içinde F tuşu ile Uçuş Modu aç/kapat
+        // Tüccarın yanında F de E gibi marketi açar. Tüccar yoksa F, yetkilide uçuş içindir.
         if (e.code === 'KeyF' && !e.repeat) {
+          const nearNpc = this._findNearestNPC(4.0);
+          if (nearNpc) {
+            e.preventDefault();
+            this.openShop(nearNpc.npc.type, nearNpc.npc);
+            return;
+          }
           if (this._isDevMode() && this.player.alive && !this.player.spectator && !this.matchOver) {
             e.preventDefault();
             this.isFlying = !this.isFlying;
@@ -2602,6 +2660,9 @@
       const p = this.player;
       const devMode = this._isDevMode();
 
+      this.attackCooldown = Math.min(1, this.attackCooldown + dt / ATTACK_COOLDOWN_SECONDS);
+      this._updateAttackCooldownUI();
+
       if (this.swingTimer > 0) {
         this.swingTimer = Math.max(0, this.swingTimer - dt * 4.6);
       }
@@ -2949,7 +3010,7 @@
       }
     },
 
-    _triggerDealDamageFeedback(hitWorldPos, damageAmount, targetRig = null) {
+    _triggerDealDamageFeedback(hitWorldPos, damageAmount, targetRig = null, isCritical = false) {
       this.hitmarkerTimer = 0.25;
       if (this.hitmarkerEl) {
         this.hitmarkerEl.style.opacity = '1';
@@ -2964,7 +3025,7 @@
 
       if (hitWorldPos) {
         this._spawnHitParticles(hitWorldPos.x, hitWorldPos.y, hitWorldPos.z);
-        this._spawnFloatingDamageNumber(hitWorldPos.x, hitWorldPos.y + 0.95, hitWorldPos.z, damageAmount);
+        this._spawnFloatingDamageNumber(hitWorldPos.x, hitWorldPos.y + 0.95, hitWorldPos.z, damageAmount, isCritical);
       }
     },
 
@@ -3015,10 +3076,10 @@
       }
     },
 
-    _spawnFloatingDamageNumber(x, y, z, damageAmount) {
+    _spawnFloatingDamageNumber(x, y, z, damageAmount, isCritical = false) {
       if (!this.scene) return;
       const heartsLost = Math.max(1, Math.round((damageAmount || 2) / 2));
-      const label = `-${heartsLost} ❤`;
+      const label = isCritical ? `KRİTİK! -${heartsLost} ❤` : `-${heartsLost} ❤`;
 
       const cv = document.createElement('canvas');
       cv.width = 160;
@@ -3030,7 +3091,7 @@
       ctx.lineWidth = 5;
       ctx.strokeStyle = '#090d16';
       ctx.strokeText(label, 80, 28);
-      ctx.fillStyle = '#ff4d4d';
+      ctx.fillStyle = isCritical ? '#facc15' : '#ff4d4d';
       ctx.fillText(label, 80, 28);
 
       const tex = new THREE.CanvasTexture(cv);
@@ -3197,6 +3258,7 @@
             x: bx,
             y: by,
             z: bz,
+            distance: d,
             normal: {
               x: prevX - bx,
               y: prevY - by,
@@ -3231,6 +3293,12 @@
       if (!this.player.alive || this.player.spectator) return;
       this.swingTimer = 1.0;
 
+      // Hasar, saldırı çubuğu doldukça yükselir. Böylece tıklamayı spamlemek
+      // mümkündür fakat Java Edition'daki gibi vuruş başına daha az hasar verir.
+      const attackStrength = Math.max(0, Math.min(1, this.attackCooldown));
+      this.attackCooldown = 0;
+      this._updateAttackCooldownUI();
+
       const origin = new THREE.Vector3();
       this.camera.getWorldPosition(origin);
       const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion).normalize();
@@ -3243,17 +3311,47 @@
         baseDmg *= 1 + sharpLevel * 0.15;
       }
 
+      // Genel yakın dövüş hasarı önceki değerden küçük bir miktar azaltıldı.
+      baseDmg *= 0.90;
+
+      // Minecraft formülü: en zayıf vuruş %20, güç arttıkça karesel olarak %100'e yaklaşır.
+      const cooldownMultiplier = 0.2 + 0.8 * attackStrength * attackStrength;
+      baseDmg *= cooldownMultiplier;
+
+      // Kritik vuruş: tam dolu saldırıyla, düşerken ve sprint atmıyorken yapılan kılıç yumruğu.
+      const canCrit = Boolean(
+        def && def.category === 'sword' &&
+        attackStrength >= 0.9 &&
+        !this.player.onGround &&
+        this.player.vy < -1.0 &&
+        !this.isSprinting &&
+        !this.isSneaking &&
+        !this._isTouchingLadder(this.player.x, this.player.y, this.player.z)
+      );
+      if (canCrit) baseDmg *= 1.5;
+
       const kbMult = def && def.kbMult ? def.kbMult : 1.0;
+
+      // Geniş açı konisi yerine ince bir ışın/karakter gövdesi testi kullanılır.
+      // Böylece hedefe bakmadan, yalnızca yakından geçerken hasar verilemez.
+      const reach = 3.35;
+      const worldHit = this._raycastWorld(reach);
+      const blockedDistance = worldHit ? worldHit.distance : Infinity;
 
       if (window.BLOK.Net && window.BLOK.Net.remotePlayers) {
         for (const [rid, rp] of window.BLOK.Net.remotePlayers.entries()) {
           if (!rp.alive || rp.spectator || rp.team === this.myTeam) continue;
-          const toRemote = new THREE.Vector3(rp.x - origin.x, (rp.y + 1.0) - origin.y, rp.z - origin.z);
-          const dist = toRemote.length();
-          if (dist <= 3.8 && toRemote.normalize().dot(forward) > 0.72) {
+          const targetCenter = new THREE.Vector3(rp.x, rp.y + 0.95, rp.z);
+          const toTarget = targetCenter.sub(origin);
+          const alongRay = toTarget.dot(forward);
+          const lateralSq = Math.max(0, toTarget.lengthSq() - alongRay * alongRay);
+          const hitRadius = 0.43;
+          const targetIsInReach = alongRay >= 0.15 && alongRay <= reach && lateralSq <= hitRadius * hitRadius;
+          const targetIsVisible = alongRay <= blockedDistance + 0.15;
+          if (targetIsInReach && targetIsVisible) {
             window.BLOK.Net.sendPlayerHit(rid, baseDmg, {
               x: forward.x * 7.2 * kbMult,
-              y: 4.5 * (kbMult > 1 ? 1.3 : 1.0),
+              y: 4.5 * (kbMult > 1 ? 1.3 : 1.0) * (canCrit ? 1.12 : 1.0),
               z: forward.z * 7.2 * kbMult
             });
 
@@ -3261,7 +3359,8 @@
             this._triggerDealDamageFeedback(
               { x: rp.x, y: rp.y + 1.05, z: rp.z },
               baseDmg,
-              rigEntry ? rigEntry.rig : null
+              rigEntry ? rigEntry.rig : null,
+              canCrit
             );
             return;
           }
@@ -3396,12 +3495,6 @@
 
     _handleSecondaryUse() {
       if (!this.player.alive || this.player.spectator) return;
-
-      const nearNpc = this._findNearestNPC(4.2);
-      if (nearNpc) {
-        this.openShop(nearNpc.npc.type, nearNpc.npc);
-        return;
-      }
 
       const held = this.inventory[this.selectedSlot];
       if (!held) return;

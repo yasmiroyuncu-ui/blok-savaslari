@@ -3,6 +3,8 @@
 
   window.BLOK = window.BLOK || {};
   window.BLOK.devMode = Boolean(window.BLOK.devMode);
+  // Yetki hiçbir ağ mesajıyla paylaşılmaz; yalnızca komutu bu tarayıcıda yazan oyuncuya aittir.
+  window.BLOK.devOwnerId = window.BLOK.devOwnerId || null;
 
   const PEER_PREFIX = 'BLOK-';
   const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -714,6 +716,7 @@
 
       if (text.toLowerCase() === '/yetki77') {
         window.BLOK.devMode = !window.BLOK.devMode;
+        window.BLOK.devOwnerId = window.BLOK.devMode ? this.localId : null;
         if (window.BLOK.Game) {
           window.BLOK.Game.adminMode = window.BLOK.devMode;
           if (!window.BLOK.devMode) {
