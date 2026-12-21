@@ -258,6 +258,47 @@
 
   window.BLOK.createPixelTexture = createPixelTexture;
 
+  // =========================================================
+  // 1B. AŞAMALI BLOK KIRILMA / ÇATLAK DOKULARI (0..9)
+  // =========================================================
+  function createCrackTextures() {
+    const stages = [];
+    const crackPaths = [
+      [[7, 7], [8, 7]],
+      [[7, 8], [8, 8], [6, 6]],
+      [[9, 6], [6, 8], [5, 7], [9, 9]],
+      [[5, 5], [10, 5], [6, 10], [10, 10]],
+      [[4, 7], [11, 7], [7, 4], [7, 11], [4, 4]],
+      [[3, 6], [12, 6], [6, 3], [8, 12], [11, 11], [3, 10]],
+      [[2, 5], [13, 5], [5, 2], [9, 13], [12, 9], [2, 11], [10, 2]],
+      [[1, 4], [14, 4], [4, 1], [11, 14], [1, 9], [14, 10], [6, 14], [13, 2]],
+      [[1, 2], [14, 1], [2, 14], [14, 13], [0, 7], [15, 8], [8, 0], [8, 15], [3, 13]],
+      [[0, 1], [15, 0], [1, 15], [15, 15], [0, 11], [15, 4], [5, 0], [11, 15], [3, 3], [12, 12]]
+    ];
+
+    for (let stage = 0; stage < 10; stage++) {
+      const tex = createPixelTexture((c) => {
+        c.clearRect(0, 0, 16, 16);
+        for (let s = 0; s <= stage; s++) {
+          const pts = crackPaths[s];
+          for (let i = 0; i < pts.length; i++) {
+            const [x, y] = pts[i];
+            c.fillStyle = s <= stage - 2 ? 'rgba(10, 12, 18, 0.85)' : 'rgba(20, 24, 34, 0.65)';
+            c.fillRect(x, y, 1, 1);
+            if (stage >= 4 && x + 1 < 16 && ((x + y + s) & 1) === 0) {
+              c.fillStyle = 'rgba(255, 255, 255, 0.16)';
+              c.fillRect(x + 1, y, 1, 1);
+            }
+          }
+        }
+      });
+      stages.push(tex);
+    }
+    return stages;
+  }
+
+  window.BLOK.CrackTextures = createCrackTextures();
+
   window.BLOK.Textures = {
     grass_top: texGrassTop,
     grass_side: texGrassSide,

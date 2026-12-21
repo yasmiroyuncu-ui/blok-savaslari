@@ -1204,9 +1204,110 @@
     return group;
   }
 
+  function build3DArrowMesh(isPower = false) {
+    const group = new THREE.Group();
+    const shaftMat = new THREE.MeshLambertMaterial({ color: isPower ? 0x7c2d12 : 0x92400e });
+    const tipMat = new THREE.MeshLambertMaterial({
+      color: isPower ? 0xfde047 : 0xcbd5e1,
+      emissive: isPower ? 0xb45309 : 0x000000,
+      emissiveIntensity: isPower ? 0.35 : 0
+    });
+    const featherMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
+    const nockMat = new THREE.MeshLambertMaterial({ color: isPower ? 0xf43f5e : 0xef4444 });
+
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.036, 0.56), shaftMat);
+    group.add(shaft);
+
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.15, 4), tipMat);
+    tip.rotation.x = Math.PI * 0.5;
+    tip.rotation.z = Math.PI * 0.25;
+    tip.position.z = 0.34;
+    group.add(tip);
+
+    const vaneH = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.014, 0.15), featherMat);
+    vaneH.position.z = -0.22;
+    const vaneV = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.14, 0.15), featherMat);
+    vaneV.position.z = -0.22;
+    const nock = new THREE.Mesh(new THREE.BoxGeometry(0.044, 0.044, 0.04), nockMat);
+    nock.position.z = -0.295;
+    group.add(vaneH, vaneV, nock);
+
+    return group;
+  }
+
+  function buildFirstPersonBow(isPower = false) {
+    const group = new THREE.Group();
+    const woodMain = new THREE.MeshLambertMaterial({ color: isPower ? 0x7c2d12 : 0x92400e });
+    const woodLight = new THREE.MeshLambertMaterial({ color: isPower ? 0xd97706 : 0xb45309 });
+    const gripMat = new THREE.MeshLambertMaterial({ color: isPower ? 0xfacc15 : 0x451a03 });
+    const stringMat = new THREE.MeshBasicMaterial({ color: isPower ? 0xfef08a : 0xe2e8f0 });
+
+    const addSeg = (w, h, d, x, y, z, mat) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      group.add(m);
+    };
+
+    // Orta tutamak ve kavisli üst/alt yay kolları (-Z ileriye dönük)
+    addSeg(0.056, 0.13, 0.056, 0, 0, -0.05, gripMat);
+    addSeg(0.048, 0.10, 0.048, 0, 0.105, -0.035, woodMain);
+    addSeg(0.048, 0.10, 0.048, 0, -0.105, -0.035, woodMain);
+    addSeg(0.044, 0.09, 0.044, 0, 0.185, 0.005, woodLight);
+    addSeg(0.044, 0.09, 0.044, 0, -0.185, 0.005, woodLight);
+    addSeg(0.040, 0.07, 0.040, 0, 0.245, 0.05, woodMain);
+    addSeg(0.040, 0.07, 0.040, 0, -0.245, 0.05, woodMain);
+
+    // İnce yay kirişi (üst ve alt yarı; çekildikçe V şeklinde geriye esner)
+    const strGeo = new THREE.BoxGeometry(0.009, 1, 0.009);
+    const topStr = new THREE.Mesh(strGeo, stringMat);
+    const botStr = new THREE.Mesh(strGeo, stringMat);
+    group.add(topStr, botStr);
+
+    // Çekim sırasında kirişe oturan 3D ok
+    const nockedArrow = build3DArrowMesh(isPower);
+    nockedArrow.scale.set(0.84, 0.84, 0.84);
+    nockedArrow.rotation.y = Math.PI;
+    nockedArrow.visible = false;
+    group.add(nockedArrow);
+
+    const updatePull = (pull = 0) => {
+      const clamped = Math.max(0, Math.min(1, pull));
+      const pullDist = clamped * 0.20;
+      const halfSpan = 0.27;
+      const segLen = Math.hypot(halfSpan, pullDist);
+      const ang = Math.atan2(pullDist, halfSpan);
+      const midZ = 0.055 + pullDist * 0.5;
+
+      topStr.position.set(0, halfSpan * 0.5, midZ);
+      topStr.scale.set(1, segLen, 1);
+      topStr.rotation.x = -ang;
+
+      botStr.position.set(0, -halfSpan * 0.5, midZ);
+      botStr.scale.set(1, segLen, 1);
+      botStr.rotation.x = ang;
+
+      if (clamped > 0.001) {
+        nockedArrow.visible = true;
+        nockedArrow.position.set(0, 0, -0.17 + pullDist);
+      } else {
+        nockedArrow.visible = false;
+      }
+    };
+
+    updatePull(0);
+    group.userData.updatePull = updatePull;
+    group.position.set(-0.04, 0.16, -0.28);
+    group.rotation.set(0.06, 0.14, -0.06);
+    return group;
+  }
+
   function buildFirstPersonVoxelItem(itemId, teamId) {
     const def = ITEM_DEFS[itemId];
     if (!def) return null;
+
+    if (def.category === 'bow') {
+      return buildFirstPersonBow(itemId === 'power_bow');
+    }
 
     if (def.category === 'block') {
       ensureExtraBlockMaterials();
@@ -1482,8 +1583,72 @@
     obsidian: 8.5
   };
 
+  const BLOCK_LABELS_TR = {
+    wool: 'Yün',
+    wool_red: 'Kırmızı Yün',
+    wool_blue: 'Mavi Yün',
+    wool_green: 'Yeşil Yün',
+    wool_yellow: 'Sarı Yün',
+    wool_white: 'Beyaz Yün',
+    oak_planks: 'Meşe Tahtası',
+    cobblestone: 'Kırıktaş',
+    endstone: 'End Taşı',
+    blast_glass: 'Dayanıklı Cam',
+    obsidian: 'Obsidyen',
+    ladder: 'Merdiven',
+    tnt: 'TNT'
+  };
+
+  const BLOCK_PARTICLE_COLORS = {
+    wool_red: 0xef4444,
+    wool_blue: 0x3b82f6,
+    wool_green: 0x22c55e,
+    wool_yellow: 0xeab308,
+    wool_white: 0xf8fafc,
+    oak_planks: 0xb89158,
+    cobblestone: 0x7c7c7c,
+    endstone: 0xe5e2a8,
+    blast_glass: 0xbae6fd,
+    obsidian: 0x3b0764,
+    ladder: 0xb45309,
+    tnt: 0xdc2626
+  };
+
+  const PARTICLE_BOX_GEO = new THREE.BoxGeometry(0.095, 0.095, 0.095);
+
+  const PLAYER_HALF_WIDTH = 0.30;
+  const PLAYER_HEIGHT = 1.82;
+  const PLAYER_SNEAK_HEIGHT = 1.60;
+  const HITBOX_HALF_WIDTH = 0.34;
+  const HITBOX_HEIGHT = 1.84;
+  const HITBOX_SNEAK_HEIGHT = 1.62;
+
+  function rayIntersectsAABB(origin, dir, minX, minY, minZ, maxX, maxY, maxZ, maxDist) {
+    let tmin = 0;
+    let tmax = maxDist;
+    const ox = [origin.x, origin.y, origin.z];
+    const dx = [dir.x, dir.y, dir.z];
+    const bmin = [minX, minY, minZ];
+    const bmax = [maxX, maxY, maxZ];
+    for (let i = 0; i < 3; i++) {
+      if (Math.abs(dx[i]) < 1e-8) {
+        if (ox[i] < bmin[i] || ox[i] > bmax[i]) return null;
+      } else {
+        let t1 = (bmin[i] - ox[i]) / dx[i];
+        let t2 = (bmax[i] - ox[i]) / dx[i];
+        if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+        if (t1 > tmin) tmin = t1;
+        if (t2 < tmax) tmax = t2;
+        if (tmin > tmax) return null;
+      }
+    }
+    return tmin >= 0 && tmin <= maxDist ? tmin : null;
+  }
+
   // Java Edition'a yakın: tam güçlü bir yakın saldırı yaklaşık 0.625 saniyede dolar.
   const ATTACK_COOLDOWN_SECONDS = 0.625;
+  const BOW_MIN_CHARGE_SECONDS = 0.18;
+  const BOW_MAX_CHARGE_SECONDS = 1.0;
 
   function createEmptyUpgrades() {
     return {
@@ -1561,6 +1726,9 @@
     },
     trapCheckTimer: 0,
     buffHudEl: null,
+    npcPromptEl: null,
+    lastAttackerId: null,
+    lastAttackerTime: 0,
 
     keys: {},
     mouseLeft: false,
@@ -1591,6 +1759,9 @@
     attackCooldown: 1,
     attackCooldownFillEl: null,
     attackCooldownTextEl: null,
+    bowCharging: false,
+    bowChargeTime: 0,
+    bowChargeItemId: null,
 
     localRig: null,
     remoteRigs: new Map(),
@@ -1604,6 +1775,10 @@
     fpItemMesh: null,
     fpEquippedKey: null,
     selBoxMesh: null,
+    blockCrackMesh: null,
+    blockCrackStage: -1,
+    currentEyeH: 1.58,
+    landingDip: 0,
     lastFrameTime: performance.now(),
     netSyncTimer: 0,
 
@@ -1620,6 +1795,7 @@
       this._ensureAttackCooldownUI();
       this._ensureDevBadge();
       this._ensureBuffHud();
+      this._ensureNpcPromptUI();
       this._bindCustomizationUI();
       this._bindControlsAndModals();
 
@@ -1700,6 +1876,58 @@
         }
       }
       this.buffHudEl = el;
+    },
+
+    _ensureNpcPromptUI() {
+      let el = document.getElementById('npc-prompt');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'npc-prompt';
+        Object.assign(el.style, {
+          position: 'fixed',
+          bottom: '154px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: '21',
+          display: 'none',
+          backgroundColor: 'rgba(9, 13, 22, 0.9)',
+          border: '2px solid #facc15',
+          color: '#fef08a',
+          padding: '5px 14px',
+          fontSize: '12px',
+          fontWeight: '900',
+          letterSpacing: '0.03em',
+          boxShadow: '0 4px 14px rgba(0, 0, 0, 0.65)',
+          pointerEvents: 'none',
+          whiteSpace: 'nowrap'
+        });
+        const hud = document.getElementById('hud-screen');
+        (hud || document.body).appendChild(el);
+      }
+      this.npcPromptEl = el;
+    },
+
+    _updateNpcPrompt() {
+      if (!this.npcPromptEl) return;
+      if (!this.inMatch || !this.player.alive || this.player.spectator || this.shopOpen || this.inventoryOpen || this.chatOpen || this.paused || this.matchOver) {
+        this.npcPromptEl.style.display = 'none';
+        return;
+      }
+      const near = this._findNearestNPC(4.0);
+      if (!near) {
+        this.npcPromptEl.style.display = 'none';
+        return;
+      }
+      const isUpgrade = near.npc.type === 'upgrade_shop';
+      this.npcPromptEl.style.borderColor = isUpgrade ? '#38bdf8' : '#facc15';
+      this.npcPromptEl.style.color = isUpgrade ? '#bae6fd' : '#fef08a';
+      this.npcPromptEl.textContent = `[E / F] ${near.npc.title} Aç`;
+      this.npcPromptEl.style.display = 'block';
+    },
+
+    _renderKillsHUD() {
+      const killsEl = document.getElementById('hud-kills');
+      if (killsEl) killsEl.textContent = String(this.player.kills || 0);
     },
 
     _updateBuffHud() {
@@ -1924,6 +2152,17 @@
     },
 
     _updateAttackCooldownUI() {
+      if (this.bowCharging) {
+        const ratio = Math.max(0, Math.min(1, this.bowChargeTime / BOW_MAX_CHARGE_SECONDS));
+        const percent = Math.round(ratio * 100);
+        if (this.attackCooldownFillEl) {
+          this.attackCooldownFillEl.style.width = `${percent}%`;
+          this.attackCooldownFillEl.style.backgroundColor =
+            this.bowChargeTime < BOW_MIN_CHARGE_SECONDS ? '#ef4444' : (ratio >= 0.95 ? '#22c55e' : '#38bdf8');
+        }
+        if (this.attackCooldownTextEl) this.attackCooldownTextEl.textContent = `YAY %${percent}`;
+        return;
+      }
       const strength = Math.max(0, Math.min(1, this.attackCooldown));
       const percent = Math.round(strength * 100);
       if (this.attackCooldownFillEl) {
@@ -1984,6 +2223,22 @@
       );
       this.selBoxMesh.visible = false;
       this.scene.add(this.selBoxMesh);
+
+      const crackStages = window.BLOK.CrackTextures || [];
+      this.blockCrackMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(1.004, 1.004, 1.004),
+        new THREE.MeshBasicMaterial({
+          map: crackStages[0] || null,
+          transparent: true,
+          opacity: 0.94,
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -2,
+          polygonOffsetUnits: -2
+        })
+      );
+      this.blockCrackMesh.visible = false;
+      this.scene.add(this.blockCrackMesh);
 
       window.addEventListener('resize', () => {
         this.camera.aspect = window.innerWidth / window.innerHeight;
@@ -2076,12 +2331,87 @@
     // =========================================================
     // 5. TAM EKRAN, CTRL+W KORUMASI, ZOOM (C), EŞYA ATMA (Q) VE RESETINPUTS()
     // =========================================================
+    _requestPointerLockSafe() {
+      const gameCanvas = document.getElementById('game-canvas');
+      if (!gameCanvas || !gameCanvas.requestPointerLock) return;
+      try {
+        const res = gameCanvas.requestPointerLock();
+        if (res && typeof res.catch === 'function') {
+          res.catch(() => {});
+        }
+      } catch (_) {}
+    },
+
+    _updateCrackOverlay(x, y, z, progress) {
+      if (!this.blockCrackMesh) return;
+      const crackStages = window.BLOK.CrackTextures || [];
+      if (!progress || progress <= 0 || crackStages.length === 0) {
+        this.blockCrackMesh.visible = false;
+        this.blockCrackStage = -1;
+        return;
+      }
+      const stage = Math.max(0, Math.min(crackStages.length - 1, Math.floor(progress * crackStages.length)));
+      if (this.blockCrackStage !== stage) {
+        this.blockCrackStage = stage;
+        this.blockCrackMesh.material.map = crackStages[stage];
+        this.blockCrackMesh.material.needsUpdate = true;
+      }
+      this.blockCrackMesh.position.set(x + 0.5, y + 0.5, z + 0.5);
+      this.blockCrackMesh.visible = true;
+    },
+
+    _updateMiningProgressUI(visible, text = '', pct = 0) {
+      const bedBox = document.getElementById('bed-progress-box');
+      if (!bedBox) return;
+      if (!visible) {
+        bedBox.classList.add('hidden');
+        return;
+      }
+      const bedBar = document.getElementById('bed-progress-bar');
+      const bedTxt = document.getElementById('bed-progress-text');
+      bedBox.classList.remove('hidden');
+      if (bedBar) bedBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      if (bedTxt) bedTxt.textContent = text;
+    },
+
+    _cancelBowDraw() {
+      if (!this.bowCharging && this.bowChargeTime === 0) return;
+      this.bowCharging = false;
+      this.bowChargeTime = 0;
+      this.bowChargeItemId = null;
+      this._updateAttackCooldownUI();
+    },
+
+    _releaseBowDraw() {
+      if (!this.bowCharging) return;
+      const chargeTime = this.bowChargeTime;
+      const bowId = this.bowChargeItemId;
+      this.bowCharging = false;
+      this.bowChargeTime = 0;
+      this.bowChargeItemId = null;
+      this._updateAttackCooldownUI();
+
+      if (chargeTime < BOW_MIN_CHARGE_SECONDS) return;
+      if (!this.inMatch || this.matchOver || this.paused || this.shopOpen || this.inventoryOpen || this.chatOpen) return;
+      if (!this.player.alive || this.player.spectator) return;
+
+      const held = this.inventory[this.selectedSlot];
+      if (!held || held.id !== bowId) return;
+      if (!this._consumeItemById('arrow', 1)) return;
+
+      const chargeRatio = Math.max(0.18, Math.min(1, chargeTime / BOW_MAX_CHARGE_SECONDS));
+      this.swingTimer = 0.7;
+      this._spawnProjectile(bowId === 'power_bow' ? 'power_arrow' : 'arrow', chargeRatio);
+      window.BLOK.Audio?.playBow?.();
+    },
+
     resetInputs() {
       for (const k in this.keys) {
         this.keys[k] = false;
       }
       this.mouseLeft = false;
       this.mouseRight = false;
+      this._cancelBowDraw();
       this.isSprinting = false;
       this.isSneaking = false;
       this.isZooming = false;
@@ -2091,8 +2421,8 @@
       this.miningProgress = 0;
       this.bedBreakTarget = null;
       this.bedBreakTime = 0;
-      const bedBox = document.getElementById('bed-progress-box');
-      if (bedBox) bedBox.classList.add('hidden');
+      this._updateCrackOverlay(0, 0, 0, 0);
+      this._updateMiningProgressUI(false);
     },
 
     async enterFullscreenAndLockKeys() {
@@ -2145,7 +2475,7 @@
       document.getElementById('btn-resume')?.addEventListener('click', () => {
         this.paused = false;
         document.getElementById('pause-modal')?.classList.add('hidden');
-        gameCanvas?.requestPointerLock?.();
+        this._requestPointerLockSafe();
       });
 
       document.getElementById('btn-leave-lobby')?.addEventListener('click', () => this.returnToLobby());
@@ -2294,6 +2624,7 @@
           const num = parseInt(e.code.replace('Digit', ''), 10);
           if (num >= 1 && num <= 9) {
             this.selectedSlot = num - 1;
+            this._cancelBowDraw();
             this._renderHotbar();
             this._updateFirstPersonHeldItem();
           }
@@ -2319,6 +2650,7 @@
         if (!this.inMatch || this.shopOpen || this.inventoryOpen || this.chatOpen || this.paused) return;
         const dir = e.deltaY > 0 ? 1 : -1;
         this.selectedSlot = (this.selectedSlot + dir + 9) % 9;
+        this._cancelBowDraw();
         this._renderHotbar();
         this._updateFirstPersonHeldItem();
       }, { passive: true });
@@ -2333,7 +2665,7 @@
           if (document.pointerLockElement !== gameCanvas) {
             this.paused = false;
             document.getElementById('pause-modal')?.classList.add('hidden');
-            gameCanvas.requestPointerLock?.();
+            this._requestPointerLockSafe();
             return;
           }
 
@@ -2356,9 +2688,11 @@
           this.miningProgress = 0;
           this.bedBreakTarget = null;
           this.bedBreakTime = 0;
-          document.getElementById('bed-progress-box')?.classList.add('hidden');
+          this._updateCrackOverlay(0, 0, 0, 0);
+          this._updateMiningProgressUI(false);
         } else if (e.button === 2) {
           this.mouseRight = false;
+          this._releaseBowDraw();
         }
       });
 
@@ -2419,6 +2753,8 @@
       this.activeShopCategory = 'bloklar';
       this.buffs = { speed: 0, jump: 0, trapSlow: 0 };
       this.trapCheckTimer = 0;
+      this.lastAttackerId = null;
+      this.lastAttackerTime = 0;
       this.resetInputs();
       this._setRespawnOverlayVisible(false);
       this._updateDevBadge();
@@ -2489,8 +2825,7 @@
       this.addItemToInventory('wood_sword', 1);
 
       this.player.kills = 0;
-      const killsEl = document.getElementById('hud-kills');
-      if (killsEl) killsEl.textContent = '0';
+      this._renderKillsHUD();
 
       this._spawnLocalPlayer();
       this._renderHotbar();
@@ -2500,8 +2835,7 @@
       this._updateFirstPersonHeldItem();
       this._broadcastLocalState(true);
 
-      const gameCanvas = document.getElementById('game-canvas');
-      gameCanvas?.requestPointerLock?.();
+      this._requestPointerLockSafe();
     },
 
     returnToLobby() {
@@ -2514,10 +2848,13 @@
       this.chatOpen = false;
       this.isFlying = false;
       this.buffs = { speed: 0, jump: 0, trapSlow: 0 };
+      this.lastAttackerId = null;
+      this.lastAttackerTime = 0;
       this.resetInputs();
       this._setRespawnOverlayVisible(false);
       this._updateDevBadge();
       this._updateBuffHud();
+      this._updateNpcPrompt();
 
       if (this.damageVignetteEl) this.damageVignetteEl.style.opacity = '0';
       if (this.hitmarkerEl) this.hitmarkerEl.style.opacity = '0';
@@ -2567,6 +2904,8 @@
       this.player.spectator = false;
       this.player.respawnTimer = 0;
       this.buffs.trapSlow = 0;
+      this.lastAttackerId = null;
+      this.lastAttackerTime = 0;
       this._setRespawnOverlayVisible(false);
       this._renderHearts();
       if (this.fpHandGroup) this.fpHandGroup.visible = true;
@@ -2585,8 +2924,14 @@
       let targetFov = 75;
       if (this.isZooming && !this.chatOpen && !this.shopOpen && !this.inventoryOpen && !this.paused) {
         targetFov = 24;
-      } else if (this.isSprinting && this.player.alive) {
-        targetFov = this.buffs.speed > 0 ? 94 : 88;
+      } else {
+        if (this.isSprinting && this.player.alive) {
+          targetFov = this.buffs.speed > 0 ? 94 : 88;
+        }
+        if (this.bowCharging && this.player.alive) {
+          const drawRatio = Math.min(1, this.bowChargeTime / BOW_MAX_CHARGE_SECONDS);
+          targetFov -= drawRatio * 12;
+        }
       }
 
       const nextFov = this.camera.fov + (targetFov - this.camera.fov) * Math.min(1, dt * 16);
@@ -2659,6 +3004,16 @@
     _updateLocalPlayer(dt) {
       const p = this.player;
       const devMode = this._isDevMode();
+
+      if (this.bowCharging) {
+        const uiLocked = this.shopOpen || this.inventoryOpen || this.chatOpen || this.paused || this.matchOver;
+        const heldSlot = this.inventory[this.selectedSlot];
+        if (uiLocked || !p.alive || p.spectator || !this.mouseRight || !heldSlot || heldSlot.id !== this.bowChargeItemId || !this._hasItem('arrow')) {
+          this._cancelBowDraw();
+        } else {
+          this.bowChargeTime = Math.min(BOW_MAX_CHARGE_SECONDS, this.bowChargeTime + dt);
+        }
+      }
 
       this.attackCooldown = Math.min(1, this.attackCooldown + dt / ATTACK_COOLDOWN_SECONDS);
       this._updateAttackCooldownUI();
@@ -2863,13 +3218,28 @@
         }
       }
 
-      // Kamera pozisyonu ve yürüme salınımı
-      const horizSpeed = Math.hypot(p.vx, p.vz);
-      if (p.onGround && horizSpeed > 0.3) {
-        p.walkBob += dt * horizSpeed * 2.1;
+      // Kamera pozisyonu, akıcı eğilme/iniş geçişi, yürüme salınımı ve adım sesi
+      if (this.landingDip > 0) {
+        this.landingDip = Math.max(0, this.landingDip - dt * 1.15);
       }
-      const bobOffset = p.onGround ? Math.sin(p.walkBob) * 0.045 : 0;
-      const eyeH = (this.isSneaking ? 1.42 : 1.58) + bobOffset;
+      const targetEyeH = this.isSneaking ? 1.40 : 1.58;
+      this.currentEyeH += (targetEyeH - this.currentEyeH) * Math.min(1, dt * 18);
+
+      const horizSpeed = Math.hypot(p.vx, p.vz);
+      if (p.onGround && horizSpeed > 0.35) {
+        p.walkBob += dt * horizSpeed * 2.1;
+        p.stepDist += horizSpeed * dt;
+        if (p.stepDist >= 1.85) {
+          p.stepDist = 0;
+          if (!this.isSneaking) {
+            window.BLOK.Audio?.playStep?.();
+          }
+        }
+      } else {
+        p.stepDist = 0;
+      }
+      const bobOffset = p.onGround ? Math.sin(p.walkBob) * 0.042 : 0;
+      const eyeH = this.currentEyeH + bobOffset - this.landingDip;
 
       this.camera.position.set(p.x + shakeOffsetX, p.y + eyeH + shakeOffsetY, p.z);
       this.camera.rotation.y = p.yaw;
@@ -2885,15 +3255,19 @@
       const t = 1 - this.swingTimer;
       const swingArc = this.swingTimer > 0 ? Math.sin(t * Math.PI) : 0;
       const swayX = Math.cos(this.player.walkBob * 0.5) * 0.022;
+      const bowPull = this.bowCharging ? Math.min(1, this.bowChargeTime / BOW_MAX_CHARGE_SECONDS) : 0;
+      if (this.fpItemMesh && this.fpItemMesh.userData && typeof this.fpItemMesh.userData.updatePull === 'function') {
+        this.fpItemMesh.userData.updatePull(bowPull);
+      }
 
       this.fpHandGroup.position.set(
-        0.42 + swayX - swingArc * 0.24,
-        -0.37 + bobOffset * 0.55 - swingArc * 0.14,
-        -0.61 - swingArc * 0.18
+        0.42 + swayX - swingArc * 0.24 - bowPull * 0.05,
+        -0.37 + bobOffset * 0.55 - swingArc * 0.14 + bowPull * 0.02,
+        -0.61 - swingArc * 0.18 + bowPull * 0.06
       );
       this.fpHandGroup.rotation.set(
-        -swingArc * 0.92,
-        swingArc * 0.42,
+        -swingArc * 0.92 + bowPull * 0.08,
+        swingArc * 0.42 + bowPull * 0.06,
         swingArc * 0.58
       );
     },
@@ -2901,7 +3275,7 @@
     _hasSupportUnder(x, y, z) {
       const mapObj = window.BLOK.Map;
       if (!mapObj) return true;
-      const hw = 0.26;
+      const hw = PLAYER_HALF_WIDTH - 0.02;
       const checkY = Math.floor(y - 0.08);
       const xs = [Math.floor(x - hw), Math.floor(x + hw)];
       const zs = [Math.floor(z - hw), Math.floor(z + hw)];
@@ -2916,8 +3290,8 @@
     _collidesAABB(x, y, z) {
       const mapObj = window.BLOK.Map;
       if (!mapObj) return false;
-      const hw = 0.3;
-      const h = this.isSneaking ? 1.55 : 1.75;
+      const hw = PLAYER_HALF_WIDTH;
+      const h = this.isSneaking ? PLAYER_SNEAK_HEIGHT : PLAYER_HEIGHT;
 
       const minX = Math.floor(x - hw);
       const maxX = Math.floor(x + hw);
@@ -2939,6 +3313,8 @@
 
     _moveWithCollision(dt, isFlying) {
       const p = this.player;
+      const wasOnGround = p.onGround;
+      const prevVy = p.vy;
 
       const nextX = p.x + p.vx * dt;
       if (!this._collidesAABB(nextX, p.y, p.z)) {
@@ -2962,6 +3338,10 @@
         if (p.vy < 0 && !isFlying) {
           p.onGround = true;
           p.y = Math.floor(p.y + 0.05);
+          if (!wasOnGround && prevVy < -5.5) {
+            this.landingDip = Math.min(0.16, Math.abs(prevVy) * 0.01);
+            window.BLOK.Audio?.playStep?.();
+          }
         }
         p.vy = 0;
       }
@@ -2970,16 +3350,23 @@
     // =========================================================
     // 8. HASAR ALMA/VERME GERİ BİLDİRİMLERİ, RAYCAST, BLOK KIRMA/KOYMA
     // =========================================================
-    takeDamage(amount, knockback = null, attackerName = '') {
+    takeDamage(amount, knockback = null, attackerName = '', attackerId = null) {
       if (!this.inMatch || this.matchOver) return;
       const p = this.player;
       if (!p.alive || p.spectator) return;
+
+      if (attackerId) {
+        this.lastAttackerId = attackerId;
+        this.lastAttackerTime = performance.now();
+      }
 
       if (this._isDevMode()) {
         p.hp = p.maxHp;
         this._renderHearts();
         return;
       }
+
+      this._cancelBowDraw();
 
       const armorReduce = this.armorTier * 0.15;
       const protReduce = (this.teamUpgrades[this.myTeam]?.protection || 0) * 0.10;
@@ -3057,10 +3444,9 @@
 
     _spawnHitParticles(x, y, z) {
       if (!this.scene) return;
-      const geo = new THREE.BoxGeometry(0.09, 0.09, 0.09);
       for (let i = 0; i < 8; i++) {
         const mat = new THREE.MeshBasicMaterial({ color: (i & 1) === 0 ? 0xef4444 : 0xb91c1c });
-        const mesh = new THREE.Mesh(geo, mat);
+        const mesh = new THREE.Mesh(PARTICLE_BOX_GEO, mat);
         mesh.position.set(x, y, z);
         this.scene.add(mesh);
 
@@ -3072,6 +3458,33 @@
           vy: 2.2 + Math.random() * 2.4,
           vz: Math.sin(angle) * speed,
           life: 0.45
+        });
+      }
+    },
+
+    _spawnBlockBreakParticles(x, y, z, blockType, overrideColor = null) {
+      if (!this.scene) return;
+      const baseHex = overrideColor !== null ? overrideColor : (BLOCK_PARTICLE_COLORS[blockType] || 0x94a3b8);
+      for (let i = 0; i < 10; i++) {
+        const col = new THREE.Color(baseHex);
+        if ((i & 1) === 1) col.multiplyScalar(0.78);
+        const mat = new THREE.MeshLambertMaterial({ color: col });
+        const mesh = new THREE.Mesh(PARTICLE_BOX_GEO, mat);
+        mesh.position.set(
+          x + (Math.random() - 0.5) * 0.55,
+          y + (Math.random() - 0.5) * 0.55,
+          z + (Math.random() - 0.5) * 0.55
+        );
+        this.scene.add(mesh);
+
+        const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.5;
+        const speed = 1.4 + Math.random() * 2.1;
+        this.hitParticles.push({
+          mesh,
+          vx: Math.cos(angle) * speed,
+          vy: 1.8 + Math.random() * 2.4,
+          vz: Math.sin(angle) * speed,
+          life: 0.42
         });
       }
     },
@@ -3215,6 +3628,12 @@
       this._renderHearts();
 
       const bedAlive = Boolean(window.BLOK.Map?.beds?.[this.myTeam]?.alive);
+      if (this.lastAttackerId && (performance.now() - this.lastAttackerTime) <= 10000) {
+        const myName = window.BLOK.Net?.getLocalProfile?.().nickname || 'Oyuncu';
+        window.BLOK.Net?.sendPlayerKill?.(this.lastAttackerId, myName, !bedAlive);
+      }
+      this.lastAttackerId = null;
+      this.lastAttackerTime = 0;
       if (bedAlive) {
         p.respawnTimer = 5.0;
         this._setRespawnOverlayVisible(true, 5.0);
@@ -3237,38 +3656,66 @@
       this.camera.getWorldPosition(origin);
       const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion).normalize();
 
-      const step = 0.05;
-      let prevX = Math.floor(origin.x);
-      let prevY = Math.floor(origin.y);
-      let prevZ = Math.floor(origin.z);
+      // 3D DDA (Amanatides-Woo) tam eksenel ızgara ışın taraması
+      let bx = Math.floor(origin.x);
+      let by = Math.floor(origin.y);
+      let bz = Math.floor(origin.z);
 
-      for (let d = 0.1; d <= maxDist; d += step) {
-        const px = origin.x + dir.x * d;
-        const py = origin.y + dir.y * d;
-        const pz = origin.z + dir.z * d;
+      const stepX = dir.x > 0 ? 1 : (dir.x < 0 ? -1 : 0);
+      const stepY = dir.y > 0 ? 1 : (dir.y < 0 ? -1 : 0);
+      const stepZ = dir.z > 0 ? 1 : (dir.z < 0 ? -1 : 0);
 
-        const bx = Math.floor(px);
-        const by = Math.floor(py);
-        const bz = Math.floor(pz);
+      const tDeltaX = stepX !== 0 ? Math.abs(1 / dir.x) : Infinity;
+      const tDeltaY = stepY !== 0 ? Math.abs(1 / dir.y) : Infinity;
+      const tDeltaZ = stepZ !== 0 ? Math.abs(1 / dir.z) : Infinity;
 
-        const block = mapObj.getBlock(bx, by, bz);
-        if (block && !block.isDecor) {
-          return {
-            block,
-            x: bx,
-            y: by,
-            z: bz,
-            distance: d,
-            normal: {
-              x: prevX - bx,
-              y: prevY - by,
-              z: prevZ - bz
-            }
-          };
+      let tMaxX = stepX !== 0 ? ((stepX > 0 ? bx + 1 - origin.x : origin.x - bx) * tDeltaX) : Infinity;
+      let tMaxY = stepY !== 0 ? ((stepY > 0 ? by + 1 - origin.y : origin.y - by) * tDeltaY) : Infinity;
+      let tMaxZ = stepZ !== 0 ? ((stepZ > 0 ? bz + 1 - origin.z : origin.z - bz) * tDeltaZ) : Infinity;
+
+      let t = 0;
+      const normal = { x: 0, y: 0, z: 0 };
+
+      for (let i = 0; i < 64; i++) {
+        if (t > 0.05) {
+          const block = mapObj.getBlock(bx, by, bz);
+          if (block && !block.isDecor) {
+            return {
+              block,
+              x: bx,
+              y: by,
+              z: bz,
+              distance: t,
+              normal: { x: normal.x, y: normal.y, z: normal.z }
+            };
+          }
         }
-        prevX = bx;
-        prevY = by;
-        prevZ = bz;
+
+        if (tMaxX <= tMaxY && tMaxX <= tMaxZ) {
+          t = tMaxX;
+          if (t > maxDist) break;
+          bx += stepX;
+          tMaxX += tDeltaX;
+          normal.x = -stepX;
+          normal.y = 0;
+          normal.z = 0;
+        } else if (tMaxY <= tMaxZ) {
+          t = tMaxY;
+          if (t > maxDist) break;
+          by += stepY;
+          tMaxY += tDeltaY;
+          normal.x = 0;
+          normal.y = -stepY;
+          normal.z = 0;
+        } else {
+          t = tMaxZ;
+          if (t > maxDist) break;
+          bz += stepZ;
+          tMaxZ += tDeltaZ;
+          normal.x = 0;
+          normal.y = 0;
+          normal.z = -stepZ;
+        }
       }
       return null;
     },
@@ -3281,9 +3728,15 @@
       }
 
       const hit = this._raycastWorld(5.2);
-      if (hit && (!hit.block.isMapBlock || hit.block.isBed)) {
+      const held = this.inventory[this.selectedSlot];
+      const holdingBlock = Boolean(held && ITEM_DEFS[held.id]?.category === 'block');
+
+      if (hit && (!hit.block.isMapBlock || hit.block.isBed || holdingBlock)) {
         this.selBoxMesh.visible = true;
         this.selBoxMesh.position.set(hit.x + 0.5, hit.y + 0.5, hit.z + 0.5);
+        this.selBoxMesh.material.color.setHex(
+          (!hit.block.isMapBlock || hit.block.isBed) ? 0x0f172a : 0xfacc15
+        );
       } else {
         this.selBoxMesh.visible = false;
       }
@@ -3332,48 +3785,59 @@
 
       const kbMult = def && def.kbMult ? def.kbMult : 1.0;
 
-      // Geniş açı konisi yerine ince bir ışın/karakter gövdesi testi kullanılır.
-      // Böylece hedefe bakmadan, yalnızca yakından geçerken hasar verilemez.
+      // Görsel karakter sınırlarına (ayak tabanından kafa tepesine) tam oturan 3D AABB ışın testi
       const reach = 3.35;
       const worldHit = this._raycastWorld(reach);
       const blockedDistance = worldHit ? worldHit.distance : Infinity;
 
       if (window.BLOK.Net && window.BLOK.Net.remotePlayers) {
+        let bestHit = null;
         for (const [rid, rp] of window.BLOK.Net.remotePlayers.entries()) {
           if (!rp.alive || rp.spectator || rp.team === this.myTeam) continue;
-          const targetCenter = new THREE.Vector3(rp.x, rp.y + 0.95, rp.z);
-          const toTarget = targetCenter.sub(origin);
-          const alongRay = toTarget.dot(forward);
-          const lateralSq = Math.max(0, toTarget.lengthSq() - alongRay * alongRay);
-          const hitRadius = 0.43;
-          const targetIsInReach = alongRay >= 0.15 && alongRay <= reach && lateralSq <= hitRadius * hitRadius;
-          const targetIsVisible = alongRay <= blockedDistance + 0.15;
-          if (targetIsInReach && targetIsVisible) {
-            window.BLOK.Net.sendPlayerHit(rid, baseDmg, {
-              x: forward.x * 7.2 * kbMult,
-              y: 4.5 * (kbMult > 1 ? 1.3 : 1.0) * (canCrit ? 1.12 : 1.0),
-              z: forward.z * 7.2 * kbMult
-            });
-
-            const rigEntry = this.remoteRigs.get(rid);
-            this._triggerDealDamageFeedback(
-              { x: rp.x, y: rp.y + 1.05, z: rp.z },
-              baseDmg,
-              rigEntry ? rigEntry.rig : null,
-              canCrit
-            );
-            return;
+          const targetH = rp.sneaking ? HITBOX_SNEAK_HEIGHT : HITBOX_HEIGHT;
+          const tHit = rayIntersectsAABB(
+            origin,
+            forward,
+            rp.x - HITBOX_HALF_WIDTH,
+            rp.y,
+            rp.z - HITBOX_HALF_WIDTH,
+            rp.x + HITBOX_HALF_WIDTH,
+            rp.y + targetH,
+            rp.z + HITBOX_HALF_WIDTH,
+            reach
+          );
+          if (tHit !== null && tHit <= blockedDistance + 0.05 && (!bestHit || tHit < bestHit.dist)) {
+            bestHit = { rid, rp, targetH, dist: tHit };
           }
+        }
+        if (bestHit) {
+          const { rid, rp, targetH } = bestHit;
+          window.BLOK.Net.sendPlayerHit(rid, baseDmg, {
+            x: forward.x * 7.2 * kbMult,
+            y: 4.5 * (kbMult > 1 ? 1.3 : 1.0) * (canCrit ? 1.12 : 1.0),
+            z: forward.z * 7.2 * kbMult
+          });
+
+          const rigEntry = this.remoteRigs.get(rid);
+          this._triggerDealDamageFeedback(
+            { x: rp.x, y: rp.y + targetH * 0.58, z: rp.z },
+            baseDmg,
+            rigEntry ? rigEntry.rig : null,
+            canCrit
+          );
+          return;
         }
       }
     },
 
     _updateMiningAndBedBreak(dt) {
       if (!this.mouseLeft || !this.player.alive || this.player.spectator || this.shopOpen || this.inventoryOpen || this.chatOpen || this.paused) {
+        this._updateCrackOverlay(0, 0, 0, 0);
+        this._updateMiningProgressUI(false);
         return;
       }
 
-      if (this.swingTimer <= 0.05) {
+      if (this.swingTimer <= 0.15) {
         this.swingTimer = 1.0;
       }
 
@@ -3383,16 +3847,20 @@
         this.miningProgress = 0;
         this.bedBreakTarget = null;
         this.bedBreakTime = 0;
-        document.getElementById('bed-progress-box')?.classList.add('hidden');
+        this._updateCrackOverlay(0, 0, 0, 0);
+        this._updateMiningProgressUI(false);
         return;
       }
 
       if (hit.block.isBed) {
+        this.miningKey = null;
+        this.miningProgress = 0;
         const targetTeam = hit.block.teamId;
         if (targetTeam === this.myTeam) {
           this.bedBreakTarget = null;
           this.bedBreakTime = 0;
-          document.getElementById('bed-progress-box')?.classList.add('hidden');
+          this._updateCrackOverlay(0, 0, 0, 0);
+          this._updateMiningProgressUI(false);
           return;
         }
 
@@ -3401,23 +3869,22 @@
           this.bedBreakTime = 0;
         }
         this.bedBreakTime += dt;
-        const pct = Math.min(100, Math.round((this.bedBreakTime / 0.8) * 100));
+        const bedRatio = Math.min(1, this.bedBreakTime / 0.8);
+        const pct = Math.min(100, Math.round(bedRatio * 100));
 
-        const bedBox = document.getElementById('bed-progress-box');
-        const bedBar = document.getElementById('bed-progress-bar');
-        const bedTxt = document.getElementById('bed-progress-text');
-        if (bedBox) bedBox.classList.remove('hidden');
-        if (bedBar) bedBar.style.width = `${pct}%`;
-        if (bedTxt) bedTxt.textContent = `${getTeam(targetTeam).name} Yatağı Kırılıyor... %${pct}`;
+        this._updateCrackOverlay(hit.x, hit.y, hit.z, bedRatio);
+        this._updateMiningProgressUI(true, `${getTeam(targetTeam).name} Yatağı Kırılıyor... %${pct}`, pct);
 
         if (this.bedBreakTime >= 0.8) {
           this.bedBreakTarget = null;
           this.bedBreakTime = 0;
-          if (bedBox) bedBox.classList.add('hidden');
+          this._updateCrackOverlay(0, 0, 0, 0);
+          this._updateMiningProgressUI(false);
 
           const destroyed = window.BLOK.Map?.destroyBed?.(targetTeam);
           if (destroyed) {
             window.BLOK.Audio?.playBedBreak?.();
+            this._spawnBlockBreakParticles(hit.x + 0.5, hit.y + 0.35, hit.z + 0.5, 'bed', getTeam(targetTeam).hex);
             const myName = window.BLOK.Net?.getLocalProfile?.().nickname || 'Oyuncu';
             window.BLOK.Net?.sendBedBreak?.(targetTeam, myName);
             this._renderBedStatusHUD();
@@ -3428,12 +3895,13 @@
       } else {
         this.bedBreakTarget = null;
         this.bedBreakTime = 0;
-        document.getElementById('bed-progress-box')?.classList.add('hidden');
       }
 
       if (hit.block.isMapBlock) {
         this.miningKey = null;
         this.miningProgress = 0;
+        this._updateCrackOverlay(0, 0, 0, 0);
+        this._updateMiningProgressUI(false);
         return;
       }
 
@@ -3454,6 +3922,8 @@
         speed = def && def.category === 'shears' ? 6.5 : 1.3;
       } else if (bType === 'oak_planks' || bType === 'ladder') {
         speed = def && def.category === 'axe' ? def.power : 1.0;
+      } else if (bType === 'blast_glass') {
+        speed = def && def.category === 'pickaxe' ? Math.max(1.4, def.power * 0.65) : 1.0;
       } else if (bType === 'cobblestone' || bType === 'endstone') {
         if (def && def.category === 'pickaxe') {
           speed = def.power;
@@ -3479,10 +3949,19 @@
       const hardness = BLOCK_HARDNESS[bType] || 1.0;
       this.miningProgress += (dt * speed * hasteMult) / hardness;
 
+      const pct = Math.min(100, Math.round(this.miningProgress * 100));
+      const blockLabel = BLOCK_LABELS_TR[bType] || 'Blok';
+      this._updateCrackOverlay(hit.x, hit.y, hit.z, Math.min(0.99, this.miningProgress));
+      this._updateMiningProgressUI(true, `${blockLabel} Kırılıyor... %${pct}`, pct);
+
       if (this.miningProgress >= 1.0) {
         this.miningKey = null;
         this.miningProgress = 0;
+        this._updateCrackOverlay(0, 0, 0, 0);
+        this._updateMiningProgressUI(false);
         if (window.BLOK.Map?.removeBlock?.(hit.x, hit.y, hit.z)) {
+          window.BLOK.Audio?.playBreak?.();
+          this._spawnBlockBreakParticles(hit.x + 0.5, hit.y + 0.5, hit.z + 0.5, bType);
           window.BLOK.Net?.sendBlockBreak?.(hit.x, hit.y, hit.z);
           const dropItem = bType.startsWith('wool') ? 'wool' : (bType === 'oak_planks' ? 'wood' : bType);
           if (ITEM_DEFS[dropItem]) {
@@ -3546,11 +4025,13 @@
         return;
       }
 
-      // Yay ve Güçlü Yay
+      // Yay ve Güçlü Yay (basılı tutarak çekme, bırakınca atış)
       if (def.category === 'bow') {
-        if (this._consumeItemById('arrow', 1)) {
-          this.swingTimer = 0.7;
-          this._spawnProjectile(held.id === 'power_bow' ? 'power_arrow' : 'arrow');
+        if (this._hasItem('arrow')) {
+          this.bowCharging = true;
+          this.bowChargeTime = 0;
+          this.bowChargeItemId = held.id;
+          this._updateAttackCooldownUI();
         } else {
           window.BLOK.Net?.addChatMessage?.('Sistem', 'Yay kullanmak için envanterinde Ok bulunmalı!', '#fbbf24', true);
         }
@@ -3567,15 +4048,17 @@
         const px = this.player.x;
         const py = this.player.y;
         const pz = this.player.z;
-        const overlapX = px + 0.28 > tx && px - 0.28 < tx + 1;
-        const overlapY = py + 1.7 > ty && py + 0.05 < ty + 1;
-        const overlapZ = pz + 0.28 > tz && pz - 0.28 < tz + 1;
+        const ph = this.isSneaking ? PLAYER_SNEAK_HEIGHT : PLAYER_HEIGHT;
+        const overlapX = px + PLAYER_HALF_WIDTH > tx && px - PLAYER_HALF_WIDTH < tx + 1;
+        const overlapY = py + ph > ty && py + 0.01 < ty + 1;
+        const overlapZ = pz + PLAYER_HALF_WIDTH > tz && pz - PLAYER_HALF_WIDTH < tz + 1;
         if (overlapX && overlapY && overlapZ && def.blockType !== 'ladder') return;
 
         ensureExtraBlockMaterials();
         const blockToPlace = def.blockType === 'wool' ? `wool_${this.myTeam}` : def.blockType;
         if (window.BLOK.Map?.placeBlock?.(tx, ty, tz, blockToPlace, false)) {
           this.swingTimer = 1.0;
+          window.BLOK.Audio?.playPlace?.();
           this._consumeSlot(this.selectedSlot, 1);
           window.BLOK.Net?.sendBlockPlace?.(tx, ty, tz, blockToPlace);
 
@@ -3722,10 +4205,11 @@
       }
     },
 
-    _spawnProjectile(type) {
+    _spawnProjectile(type, chargeRatio = 1.0) {
       const origin = new THREE.Vector3();
       this.camera.getWorldPosition(origin);
       const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion).normalize();
+      const clampedCharge = Math.max(0.18, Math.min(1, chargeRatio));
 
       let mesh;
       let speed = 34;
@@ -3743,18 +4227,20 @@
         );
         speed = 26;
       } else {
-        mesh = new THREE.Mesh(
-          new THREE.BoxGeometry(0.08, 0.08, 0.55),
-          new THREE.MeshLambertMaterial({ color: type === 'power_arrow' ? 0xf43f5e : 0xd97706 })
-        );
-        speed = type === 'power_arrow' ? 38 : 34;
+        mesh = build3DArrowMesh(type === 'power_arrow');
+        const maxArrowSpeed = type === 'power_arrow' ? 38 : 34;
+        speed = 12 + (maxArrowSpeed - 12) * clampedCharge;
       }
 
       mesh.position.copy(origin).addScaledVector(dir, 0.6);
+      if (type === 'arrow' || type === 'power_arrow') {
+        mesh.lookAt(mesh.position.x + dir.x, mesh.position.y + dir.y, mesh.position.z + dir.z);
+      }
       this.scene.add(mesh);
 
       this.projectiles.push({
         type,
+        charge: clampedCharge,
         mesh,
         prevX: mesh.position.x,
         prevY: mesh.position.y,
@@ -3800,6 +4286,9 @@
         pr.y += pr.vy * dt;
         pr.z += pr.vz * dt;
         pr.mesh.position.set(pr.x, pr.y, pr.z);
+        if (pr.type === 'arrow' || pr.type === 'power_arrow') {
+          pr.mesh.lookAt(pr.x + pr.vx, pr.y + pr.vy, pr.z + pr.vz);
+        }
 
         let hit = false;
         let hitSolid = false;
@@ -3811,12 +4300,42 @@
         }
 
         if (!hit && pr.type !== 'ender_pearl' && window.BLOK.Net && window.BLOK.Net.remotePlayers) {
+          const segDx = pr.x - pr.prevX;
+          const segDy = pr.y - pr.prevY;
+          const segDz = pr.z - pr.prevZ;
+          const segLen = Math.hypot(segDx, segDy, segDz);
+          const segDir = segLen > 1e-6
+            ? { x: segDx / segLen, y: segDy / segLen, z: segDz / segLen }
+            : { x: 0, y: 0, z: 1 };
+          const segOrigin = { x: pr.prevX, y: pr.prevY, z: pr.prevZ };
+          const projPad = pr.type === 'fireball' ? 0.16 : 0.08;
+
           for (const [rid, rp] of window.BLOK.Net.remotePlayers.entries()) {
             if (!rp.alive || rp.spectator || rp.team === this.myTeam) continue;
-            if (Math.hypot(rp.x - pr.x, (rp.y + 0.9) - pr.y, rp.z - pr.z) < 0.78) {
+            const targetH = rp.sneaking ? HITBOX_SNEAK_HEIGHT : HITBOX_HEIGHT;
+            const hw = HITBOX_HALF_WIDTH + projPad;
+            const hitT = segLen > 1e-6
+              ? rayIntersectsAABB(
+                  segOrigin,
+                  segDir,
+                  rp.x - hw,
+                  rp.y - projPad * 0.5,
+                  rp.z - hw,
+                  rp.x + hw,
+                  rp.y + targetH + projPad * 0.5,
+                  rp.z + hw,
+                  segLen
+                )
+              : null;
+            if (hitT !== null) {
               hit = true;
-              const dmg = pr.type === 'fireball' ? 8 : (pr.type === 'power_arrow' ? 9.5 : 6.5);
-              const kbScale = pr.type === 'power_arrow' ? 9.5 : 7.0;
+              const charge = pr.charge !== undefined ? pr.charge : 1.0;
+              const dmg = pr.type === 'fireball'
+                ? 8
+                : Math.max(1.2, (pr.type === 'power_arrow' ? 7.5 : 6.0) * charge);
+              const kbScale = pr.type === 'fireball'
+                ? 7.0
+                : (pr.type === 'power_arrow' ? 8.0 : 6.5) * (0.45 + 0.55 * charge);
               const spd = Math.max(0.1, Math.hypot(pr.vx, pr.vz));
               window.BLOK.Net.sendPlayerHit(rid, dmg, {
                 x: (pr.vx / spd) * kbScale,
@@ -3826,7 +4345,7 @@
 
               const rigEntry = this.remoteRigs.get(rid);
               this._triggerDealDamageFeedback(
-                { x: rp.x, y: rp.y + 1.05, z: rp.z },
+                { x: rp.x, y: rp.y + targetH * 0.58, z: rp.z },
                 dmg,
                 rigEntry ? rigEntry.rig : null
               );
@@ -3924,7 +4443,7 @@
       this.activeNpcPos = null;
       document.getElementById('shop-modal')?.classList.add('hidden');
       if (this.inMatch && !this.matchOver && !this.inventoryOpen && !this.chatOpen) {
-        document.getElementById('game-canvas')?.requestPointerLock?.();
+        this._requestPointerLockSafe();
       }
     },
 
@@ -4242,7 +4761,7 @@
       } else {
         invModal?.classList.add('hidden');
         if (!this.shopOpen && !this.chatOpen && !this.paused) {
-          document.getElementById('game-canvas')?.requestPointerLock?.();
+          this._requestPointerLockSafe();
         }
       }
     },
@@ -4268,7 +4787,7 @@
         box?.classList.add('hidden');
         if (input) input.blur();
         if (!this.shopOpen && !this.inventoryOpen && !this.paused && !this.matchOver) {
-          document.getElementById('game-canvas')?.requestPointerLock?.();
+          this._requestPointerLockSafe();
         }
       }
     },
@@ -4481,6 +5000,7 @@
             this.inventory[a] = this.inventory[i];
             this.inventory[i] = tmp;
             this.selectedInvSlot = null;
+            this._cancelBowDraw();
             this._renderHotbar();
             this._updateFirstPersonHeldItem();
           }
@@ -4648,8 +5168,26 @@
     onPlayerHit(msg) {
       const myId = window.BLOK.Net?.localId;
       if (msg.targetId && msg.targetId === myId) {
-        this.takeDamage(msg.damage || 5, msg.knockback || null, 'Rakip Oyuncu');
+        const attackerName =
+          window.BLOK.Net?.players?.[msg.attackerId]?.nickname ||
+          window.BLOK.Net?.remotePlayers?.get(msg.attackerId)?.nickname ||
+          'Rakip Oyuncu';
+        this.takeDamage(msg.damage || 5, msg.knockback || null, attackerName, msg.attackerId || null);
       }
+    },
+
+    onPlayerKill(msg) {
+      const myId = window.BLOK.Net?.localId;
+      if (!msg || !myId || msg.killerId !== myId) return;
+      this.player.kills = (this.player.kills || 0) + 1;
+      this._renderKillsHUD();
+      const victim = msg.victimName || 'Rakip';
+      window.BLOK.Net?.addChatMessage?.(
+        'Eleme',
+        `⚔️ ${victim} elendi!${msg.isFinal ? ' (Son Eleme)' : ''}`,
+        '#facc15',
+        true
+      );
     },
 
     onNetEvent() {},
@@ -4756,6 +5294,7 @@
       this._updateCombatEffects(dt);
       this._updateLocalPlayer(dt);
       this._updateTargetHighlight();
+      this._updateNpcPrompt();
       this._updateMiningAndBedBreak(dt);
       this._updateThrownDrops(dt);
       this._collectNearbyPickups();

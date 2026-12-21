@@ -7,78 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      user-select: none;
-    }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #090d16;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    input {
-      user-select: text;
-    }
-    .swatch-btn.active {
-      outline: 2px solid #facc15;
-      outline-offset: 2px;
-      transform: scale(1.08);
-    }
-    .option-btn.active {
-      background-color: #f59e0b;
-      color: #090d16;
-      border-color: #fef08a;
-      font-weight: 800;
-    }
-    .chat-msg {
-      background: rgba(9, 13, 22, 0.78);
-      border-left: 3px solid #facc15;
-      padding: 3px 8px;
-      margin-bottom: 3px;
-      font-size: 12px;
-      line-height: 1.35;
-      transition: opacity 0.6s ease;
-      word-break: break-word;
-    }
-    .chat-msg.fading {
-      opacity: 0;
-      pointer-events: none;
-    }
-    #crosshair {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 16px;
-      height: 16px;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 15;
-    }
-    #crosshair::before,
-    #crosshair::after {
-      content: '';
-      position: absolute;
-      background: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 0 2px #000;
-    }
-    #crosshair::before {
-      top: 7px;
-      left: 0;
-      width: 16px;
-      height: 2px;
-    }
-    #crosshair::after {
-      top: 0;
-      left: 7px;
-      width: 2px;
-      height: 16px;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="text-slate-100">
 
@@ -88,58 +17,68 @@
   <!-- ========================================================= -->
   <!-- 1. LOBİ VE KARAKTER ÖZELLEŞTİRME EKRANI                   -->
   <!-- ========================================================= -->
-  <div id="lobby-screen" class="fixed inset-0 z-20 flex items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="w-full max-w-5xl bg-slate-900 border-2 border-slate-700 shadow-2xl p-5 md:p-6">
+  <div id="lobby-screen" class="fixed inset-0 z-20 flex items-start justify-center p-2 md:p-4 overflow-y-auto">
+    <div class="lobby-shell w-full max-w-6xl my-auto p-4 md:p-5">
       <!-- Üst Başlık -->
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-5">
-        <div>
-          <h1 class="text-2xl md:text-3xl font-black tracking-wider text-amber-400">⚔️ BLOK SAVAŞLARI</h1>
-          <p class="text-xs text-slate-400 font-semibold mt-0.5">4 Takımlı Voxel BedWars • Yatağını Koru, Rakipleri Ele!</p>
+      <div class="lobby-header flex flex-wrap items-center justify-between gap-3 pb-3 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="lobby-emblem" aria-hidden="true">⚔️</div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="lobby-title text-2xl md:text-3xl font-black tracking-wider text-amber-400">BLOK SAVAŞLARI</h1>
+              <span class="lobby-badge">BEDWARS 3D</span>
+            </div>
+            <p class="text-xs text-slate-300 font-semibold mt-0.5">4 Takımlı Voxel BedWars • Yatağını Koru, Rakipleri Ele!</p>
+          </div>
         </div>
-        <button id="btn-fullscreen" type="button" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 transition">
+        <button id="btn-fullscreen" type="button" class="voxel-btn px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-extrabold text-slate-100">
           ⛶ Tam Ekran
         </button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
         <!-- SOL KOLON: KARAKTER ÖZELLEŞTİRME -->
-        <div class="lg:col-span-5 bg-slate-950/70 border border-slate-800 p-4 flex flex-col justify-between">
+        <div class="md:col-span-6 lg:col-span-5 lobby-card p-3.5 flex flex-col justify-between min-w-0">
           <div>
-            <h2 class="text-xs font-black uppercase tracking-wider text-sky-400 mb-3">Karakter Özelleştirme</h2>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="section-heading text-sky-400">Karakter Özelleştirme</h2>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Canlı Önizleme</span>
+            </div>
 
-            <div class="flex flex-col sm:flex-row items-center gap-4 mb-4">
-              <div class="bg-slate-900 border border-slate-700 p-1 shrink-0 cursor-grab active:cursor-grabbing">
-                <canvas id="preview-canvas" width="160" height="210" class="block"></canvas>
+            <div class="flex flex-col sm:flex-row items-center gap-3 mb-4 min-w-0">
+              <div class="preview-pedestal shrink-0 flex flex-col items-center p-1.5">
+                <canvas id="preview-canvas" width="160" height="210" class="block w-[136px] lg:w-[152px] h-auto"></canvas>
+                <span class="text-[10px] font-bold text-slate-400 mt-1">↻ Sürükleyip Döndür</span>
               </div>
 
-              <div class="w-full space-y-3">
+              <div class="w-full min-w-0 space-y-3">
                 <!-- Oyuncu Adı -->
                 <div>
-                  <label for="nickname-input" class="block text-[11px] font-bold text-slate-400 mb-1">Oyuncu Adı</label>
-                  <input id="nickname-input" type="text" maxlength="16" placeholder="Oyuncu" value="Savaşçı" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 outline-none px-3 py-1.5 text-sm font-bold text-white" />
+                  <label for="nickname-input" class="block text-[11px] font-bold text-slate-300 mb-1">Oyuncu Adı</label>
+                  <input id="nickname-input" type="text" maxlength="16" placeholder="Oyuncu Adı" value="Savaşçı" class="voxel-input w-full px-3 py-1.5 text-sm font-bold text-white" />
                 </div>
 
                 <!-- Ten Rengi -->
                 <div>
-                  <span class="block text-[11px] font-bold text-slate-400 mb-1.5">Ten Rengi</span>
-                  <div id="skin-options" class="flex items-center gap-2">
-                    <button type="button" data-skin="#ffdbac" class="swatch-btn active w-6 h-6 border border-slate-600" style="background:#ffdbac"></button>
-                    <button type="button" data-skin="#f1c27d" class="swatch-btn w-6 h-6 border border-slate-600" style="background:#f1c27d"></button>
-                    <button type="button" data-skin="#e0ac69" class="swatch-btn w-6 h-6 border border-slate-600" style="background:#e0ac69"></button>
-                    <button type="button" data-skin="#c68642" class="swatch-btn w-6 h-6 border border-slate-600" style="background:#c68642"></button>
-                    <button type="button" data-skin="#8d5524" class="swatch-btn w-6 h-6 border border-slate-600" style="background:#8d5524"></button>
+                  <span class="block text-[11px] font-bold text-slate-300 mb-1.5">Ten Rengi</span>
+                  <div id="skin-options" class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-skin="#ffdbac" title="Açık Ten" class="swatch-btn active" style="background:#ffdbac"></button>
+                    <button type="button" data-skin="#f1c27d" title="Buğday Ten" class="swatch-btn" style="background:#f1c27d"></button>
+                    <button type="button" data-skin="#e0ac69" title="Bronz Ten" class="swatch-btn" style="background:#e0ac69"></button>
+                    <button type="button" data-skin="#c68642" title="Esmer Ten" class="swatch-btn" style="background:#c68642"></button>
+                    <button type="button" data-skin="#8d5524" title="Koyu Ten" class="swatch-btn" style="background:#8d5524"></button>
                   </div>
                 </div>
 
                 <!-- Kıyafet Rengi -->
                 <div>
-                  <span class="block text-[11px] font-bold text-slate-400 mb-1.5">Kıyafet Rengi</span>
-                  <div id="shirt-options" class="flex items-center gap-2">
-                    <button type="button" data-shirt="#334155" class="swatch-btn active w-6 h-6 border border-slate-600" style="background:#334155"></button>
-                    <button type="button" data-shirt="#1e3a8a" class="swatch-btn w-6 h-6 border border-slate-600" style="background:#1e3a8a"></button>
-                    <button type="button" data-shirt="#7f1d1d" class="swatch-btn w-6 h-6 border border-slate-600" style="background:#7f1d1d"></button>
-                    <button type="button" data-shirt="#14532d" class="swatch-btn w-6 h-6 border border-slate-600" style="background:#14532d"></button>
-                    <button type="button" data-shirt="#581c87" class="swatch-btn w-6 h-6 border border-slate-600" style="background:#581c87"></button>
+                  <span class="block text-[11px] font-bold text-slate-300 mb-1.5">Kıyafet Rengi</span>
+                  <div id="shirt-options" class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-shirt="#334155" title="Koyu Gri" class="swatch-btn active" style="background:#334155"></button>
+                    <button type="button" data-shirt="#1e3a8a" title="Lacivert" class="swatch-btn" style="background:#1e3a8a"></button>
+                    <button type="button" data-shirt="#7f1d1d" title="Bordo" class="swatch-btn" style="background:#7f1d1d"></button>
+                    <button type="button" data-shirt="#14532d" title="Zümrüt Yeşili" class="swatch-btn" style="background:#14532d"></button>
+                    <button type="button" data-shirt="#581c87" title="Mor" class="swatch-btn" style="background:#581c87"></button>
                   </div>
                 </div>
               </div>
@@ -147,30 +86,30 @@
 
             <!-- Saç / Başlık -->
             <div class="mb-3">
-              <span class="block text-[11px] font-bold text-slate-400 mb-1">Saç & Başlık</span>
+              <span class="block text-[11px] font-bold text-slate-300 mb-1.5">Saç & Başlık</span>
               <div id="hat-options" class="grid grid-cols-3 gap-1.5 text-[11px]">
-                <button type="button" data-hat="kisa_sac" class="option-btn active bg-slate-900 border border-slate-700 py-1.5 px-2 font-bold">Kısa Saç</button>
-                <button type="button" data-hat="uzun_sac" class="option-btn bg-slate-900 border border-slate-700 py-1.5 px-2 font-bold">Uzun Saç</button>
-                <button type="button" data-hat="bandana" class="option-btn bg-slate-900 border border-slate-700 py-1.5 px-2 font-bold">Bandana</button>
-                <button type="button" data-hat="tac" class="option-btn bg-slate-900 border border-slate-700 py-1.5 px-2 font-bold">Altın Taç</button>
-                <button type="button" data-hat="migfer" class="option-btn bg-slate-900 border border-slate-700 py-1.5 px-2 font-bold">Miğfer</button>
-                <button type="button" data-hat="kapuson" class="option-btn bg-slate-900 border border-slate-700 py-1.5 px-2 font-bold">Kapüşon</button>
+                <button type="button" data-hat="kisa_sac" class="option-btn active">Kısa Saç</button>
+                <button type="button" data-hat="uzun_sac" class="option-btn">Uzun Saç</button>
+                <button type="button" data-hat="bandana" class="option-btn">Bandana</button>
+                <button type="button" data-hat="tac" class="option-btn">Altın Taç</button>
+                <button type="button" data-hat="migfer" class="option-btn">Miğfer</button>
+                <button type="button" data-hat="kapuson" class="option-btn">Kapüşon</button>
               </div>
             </div>
 
             <!-- Yüz İfadesi ve Pelerin -->
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
               <div class="sm:col-span-8">
-                <span class="block text-[11px] font-bold text-slate-400 mb-1">Yüz İfadesi</span>
+                <span class="block text-[11px] font-bold text-slate-300 mb-1.5">Yüz İfadesi</span>
                 <div id="face-options" class="grid grid-cols-4 gap-1 text-[11px]">
-                  <button type="button" data-face="klasik" class="option-btn active bg-slate-900 border border-slate-700 py-1.5 font-bold">Klasik</button>
-                  <button type="button" data-face="kararli" class="option-btn bg-slate-900 border border-slate-700 py-1.5 font-bold">Kararlı</button>
-                  <button type="button" data-face="gozluk" class="option-btn bg-slate-900 border border-slate-700 py-1.5 font-bold">Gözlük</button>
-                  <button type="button" data-face="maske" class="option-btn bg-slate-900 border border-slate-700 py-1.5 font-bold">Maske</button>
+                  <button type="button" data-face="klasik" class="option-btn active">Klasik</button>
+                  <button type="button" data-face="kararli" class="option-btn">Kararlı</button>
+                  <button type="button" data-face="gozluk" class="option-btn">Gözlük</button>
+                  <button type="button" data-face="maske" class="option-btn">Maske</button>
                 </div>
               </div>
               <div class="sm:col-span-4">
-                <button id="toggle-cape" type="button" class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 py-1.5 px-2 text-[11px] font-extrabold text-amber-300">
+                <button id="toggle-cape" type="button" class="voxel-btn w-full bg-slate-800 hover:bg-slate-700 py-1.5 px-2 text-[11px] font-extrabold text-amber-300">
                   Pelerin: Açık
                 </button>
               </div>
@@ -179,26 +118,33 @@
         </div>
 
         <!-- SAĞ KOLON: ÇOK OYUNCULU ODA VE LOBİ -->
-        <div class="lg:col-span-7 bg-slate-950/70 border border-slate-800 p-4 flex flex-col justify-between">
+        <div class="md:col-span-6 lg:col-span-7 lobby-card p-3.5 flex flex-col justify-between min-w-0">
           <div>
-            <h2 class="text-xs font-black uppercase tracking-wider text-amber-400 mb-3">Çok Oyunculu Lobi</h2>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="section-heading text-amber-400">Çok Oyunculu Lobi</h2>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">4 Takım • 1-8 Oyuncu</span>
+            </div>
 
             <!-- Oda Kurma / Katılma -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-              <div class="bg-slate-900 border border-slate-800 p-3">
-                <div class="text-xs font-extrabold text-slate-200 mb-1">Yeni Oda Oluştur</div>
-                <p class="text-[11px] text-slate-400 mb-2.5">Tek başına veya arkadaşlarınla oda kur.</p>
-                <button id="btn-create-room" type="button" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div class="lobby-subcard p-3 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-extrabold text-slate-100 mb-1">Yeni Oda Oluştur</div>
+                  <p class="text-[11px] text-slate-400 mb-2.5">Tek başına test et veya arkadaşlarını davet et.</p>
+                </div>
+                <button id="btn-create-room" type="button" class="voxel-btn voxel-btn-amber w-full py-2 font-black text-xs">
                   ➕ Oda Kur
                 </button>
               </div>
 
-              <div class="bg-slate-900 border border-slate-800 p-3">
-                <div class="text-xs font-extrabold text-slate-200 mb-1">Odaya Katıl</div>
-                <p class="text-[11px] text-slate-400 mb-2.5">4 haneli oda kodunu gir:</p>
+              <div class="lobby-subcard p-3 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-extrabold text-slate-100 mb-1">Odaya Katıl</div>
+                  <p class="text-[11px] text-slate-400 mb-2.5">4 haneli oda kodunu gir:</p>
+                </div>
                 <div class="flex gap-1.5">
-                  <input id="join-code-input" type="text" maxlength="4" placeholder="KOD" class="w-full bg-slate-950 border border-slate-700 focus:border-sky-400 outline-none px-2.5 py-1.5 text-center font-black tracking-widest uppercase text-sm text-sky-300" />
-                  <button id="btn-join-room" type="button" class="px-3 py-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs shrink-0 transition">
+                  <input id="join-code-input" type="text" maxlength="4" placeholder="KOD" class="voxel-input w-full px-2.5 py-1.5 text-center font-black tracking-widest uppercase text-sm text-sky-300" />
+                  <button id="btn-join-room" type="button" class="voxel-btn voxel-btn-sky px-3.5 py-1.5 font-black text-xs shrink-0">
                     Katıl
                   </button>
                 </div>
@@ -206,14 +152,14 @@
             </div>
 
             <!-- Aktif Lobi Paneli -->
-            <div id="lobby-panel" class="hidden bg-slate-900 border border-slate-700 p-3.5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+            <div id="lobby-panel" class="hidden lobby-subcard p-3.5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-2.5">
                 <div>
                   <h3 class="text-sm font-black text-emerald-400">Oyuncular ve Takımlar (1-8 Kişi)</h3>
-                  <div class="flex items-center gap-2 mt-1">
+                  <div class="flex items-center gap-2 mt-1.5">
                     <span class="text-xs text-slate-400 font-bold">Oda Kodu:</span>
-                    <span id="room-code-display" class="px-2.5 py-0.5 bg-slate-950 border border-amber-500/60 font-black tracking-widest text-amber-400 text-sm">----</span>
-                    <button id="btn-copy-code" type="button" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-slate-200">
+                    <span id="room-code-display" class="room-code-pill px-2.5 py-0.5 font-black tracking-widest text-amber-400 text-sm">----</span>
+                    <button id="btn-copy-code" type="button" class="voxel-btn px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200">
                       Kodu Kopyala
                     </button>
                   </div>
@@ -221,23 +167,23 @@
               </div>
 
               <!-- Oyuncu Listesi -->
-              <div id="lobby-player-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1"></div>
+              <div id="lobby-player-list" class="grid grid-cols-1 lg:grid-cols-2 gap-2 max-h-36 overflow-y-auto pr-1"></div>
 
               <!-- Maçı Başlat Butonu -->
-              <button id="btn-start-match" type="button" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm tracking-wide transition">
+              <button id="btn-start-match" type="button" class="voxel-btn voxel-btn-emerald w-full py-2.5 font-black text-sm tracking-wide">
                 ⚔️ Maçı Başlat
               </button>
             </div>
           </div>
 
           <!-- Kontroller Özeti -->
-          <div class="mt-4 pt-3 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-slate-400">
-            <div><strong class="text-slate-200">WASD:</strong> Hareket</div>
-            <div><strong class="text-slate-200">Space / Shift:</strong> Zıpla / Eğil</div>
-            <div><strong class="text-slate-200">C (Basılı):</strong> Yakınlaştır</div>
-            <div><strong class="text-slate-200">Sol / Sağ Tık:</strong> Kır / Koy</div>
-            <div><strong class="text-slate-200">E / F:</strong> Tüccarla Konuş / Market</div>
-            <div><strong class="text-slate-200">T:</strong> Sohbet</div>
+          <div class="controls-bar mt-4 pt-3 grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1.5 text-[11px] text-slate-300">
+            <div><kbd class="kbd-key">WASD</kbd> Hareket</div>
+            <div><kbd class="kbd-key">Boşluk / Shift</kbd> Zıpla / Eğil</div>
+            <div><kbd class="kbd-key">Sol / Sağ Tık</kbd> Kır / Koy</div>
+            <div><kbd class="kbd-key">E / F</kbd> Tüccar / Market</div>
+            <div><kbd class="kbd-key">I</kbd> Çanta &nbsp;<kbd class="kbd-key">Q</kbd> Eşya At</div>
+            <div><kbd class="kbd-key">C</kbd> Yakınlaş &nbsp;<kbd class="kbd-key">T</kbd> Sohbet</div>
           </div>
         </div>
       </div>
@@ -254,28 +200,28 @@
     <div class="fixed top-3 left-3 w-80 max-w-[85vw] pointer-events-auto">
       <div id="chat-messages" class="max-h-44 overflow-y-auto pr-1"></div>
       <div id="chat-input-box" class="hidden mt-1.5">
-        <input id="chat-input" type="text" maxlength="100" placeholder="Mesaj yaz (Enter gönderir, Esc kapatır)..." class="w-full bg-slate-950/90 border border-amber-400 px-2.5 py-1.5 text-xs text-white outline-none" />
+        <input id="chat-input" type="text" maxlength="100" placeholder="Mesaj yaz (Enter gönderir, Esc kapatır)..." class="w-full px-2.5 py-1.5 text-xs text-white outline-none" />
       </div>
     </div>
 
     <!-- Sağ Üst: Takım Yatak Durumları ve Skor -->
-    <div class="fixed top-3 right-3 w-48 space-y-2">
-      <div class="bg-slate-950/80 border border-slate-700 px-3 py-1.5 flex items-center justify-between text-xs font-extrabold">
-        <span class="text-slate-300">⚔️ Eleme</span>
+    <div class="hud-scoreboard fixed top-3 right-3 w-52 space-y-1.5">
+      <div class="hud-scoreboard-header px-3 py-1.5 flex items-center justify-between text-xs font-extrabold">
+        <span class="text-slate-200">⚔️ Eleme</span>
         <span id="hud-kills" class="text-amber-400 font-black">0</span>
       </div>
       <div id="bed-status-list" class="space-y-1"></div>
     </div>
 
     <!-- Orta Alt: Yatak Kırma İlerleme Çubuğu -->
-    <div id="bed-progress-box" class="hidden fixed bottom-28 left-1/2 -translate-x-1/2 w-64 bg-slate-950/90 border border-amber-400 p-2 text-center">
+    <div id="bed-progress-box" class="hidden fixed bottom-44 left-1/2 -translate-x-1/2 w-64 p-2 text-center">
       <div id="bed-progress-text" class="text-xs font-black text-amber-300 mb-1">Yatak Kırılıyor...</div>
-      <div class="w-full h-2 bg-slate-800 overflow-hidden">
-        <div id="bed-progress-bar" class="h-full bg-amber-400 transition-all duration-75" style="width: 0%"></div>
+      <div class="w-full h-2.5 bg-slate-900 border border-slate-700 overflow-hidden">
+        <div id="bed-progress-bar" class="h-full transition-all duration-75" style="width: 0%"></div>
       </div>
     </div>
 
-    <!-- Alt Orta: Can Kalpleri ve 9 Slotluk Hotbar -->
+    <!-- Alt Orta: Can Kalpleri ve 9 Slotluk Hızlı Erişim Çubuğu -->
     <div class="fixed bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
       <div id="hearts-container" class="text-sm tracking-tighter drop-shadow">❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</div>
       <div id="hotbar" class="flex items-center gap-1"></div>
@@ -287,12 +233,12 @@
   <!-- ========================================================= -->
   <div id="shop-modal" class="hidden fixed inset-0 z-30 flex items-center justify-center bg-slate-950/75 p-4">
     <div class="w-full max-w-3xl bg-slate-900 border-2 border-slate-700 shadow-2xl p-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#8B8B8B] pb-3 mb-3">
         <h2 id="shop-title" class="text-base font-black text-amber-400">🛒 Eşya Marketi</h2>
         <div class="flex items-center gap-2">
-          <button id="shop-tab-items" type="button" class="px-3 py-1 bg-amber-500 text-slate-950 font-black text-xs">Eşyalar</button>
-          <button id="shop-tab-upgrades" type="button" class="px-3 py-1 bg-slate-800 text-slate-200 font-black text-xs">Takım Yükseltmeleri</button>
-          <button id="btn-close-shop" type="button" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs">✕</button>
+          <button id="shop-tab-items" type="button" class="px-3 py-1 font-black text-xs">Eşyalar</button>
+          <button id="shop-tab-upgrades" type="button" class="px-3 py-1 font-black text-xs">Takım Yükseltmeleri</button>
+          <button id="btn-close-shop" type="button" class="px-2.5 py-1 font-black text-xs">✕</button>
         </div>
       </div>
       <div id="shop-items" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-[60vh] overflow-y-auto pr-1"></div>
@@ -302,14 +248,14 @@
   <!-- ========================================================= -->
   <!-- 4. ENVANTER MODALI                                        -->
   <!-- ========================================================= -->
-  <div id="inv-modal" class="hidden fixed inset-0 z-30 flex items-center justify-center bg-slate-950/75 p-4">
-    <div class="w-full max-w-xl bg-slate-900 border-2 border-slate-700 shadow-2xl p-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
+  <div id="inv-modal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4">
+    <div class="mc-gui-panel w-full max-w-xl p-4">
+      <div class="flex items-center justify-between border-b-2 border-[#8B8B8B] pb-2.5 mb-3">
         <div>
-          <h2 class="text-sm font-black text-sky-400">🎒 Çanta ve Hotbar Düzeni</h2>
-          <p class="text-[11px] text-slate-400">Yer değiştirmek için iki slota sırayla tıkla.</p>
+          <h2 class="text-base font-black">🎒 Çanta ve Hızlı Erişim Düzeni</h2>
+          <p class="text-[11px] font-bold">Yer değiştirmek için iki yuvaya sırayla tıkla (Üst sıra: Hızlı Erişim 1-9).</p>
         </div>
-        <button id="btn-close-inv" type="button" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs">✕</button>
+        <button id="btn-close-inv" type="button" class="mc-close-btn font-black text-xs">✕</button>
       </div>
       <div id="inv-grid" class="grid grid-cols-9 gap-1.5"></div>
     </div>
@@ -318,14 +264,14 @@
   <!-- ========================================================= -->
   <!-- 5. DURAKLATMA (PAUSE) MODALI                              -->
   <!-- ========================================================= -->
-  <div id="pause-modal" class="hidden fixed inset-0 z-30 flex items-center justify-center bg-slate-950/75 p-4">
-    <div class="w-full max-w-xs bg-slate-900 border-2 border-slate-700 p-5 text-center space-y-3">
+  <div id="pause-modal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4">
+    <div class="voxel-modal w-full max-w-xs p-5 text-center space-y-3">
       <h2 class="text-lg font-black text-amber-400">⏸️ Oyun Duraklatıldı</h2>
-      <p class="text-xs text-slate-400">Devam etmek için oyuna dön veya lobiye ayrıl.</p>
-      <button id="btn-resume" type="button" class="w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">
+      <p class="text-xs text-slate-300">Devam etmek için oyuna dön veya lobiden ayrıl.</p>
+      <button id="btn-resume" type="button" class="voxel-btn voxel-btn-emerald w-full py-2 font-black text-xs">
         ▶ Oyuna Devam Et
       </button>
-      <button id="btn-leave-lobby" type="button" class="w-full py-2 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs">
+      <button id="btn-leave-lobby" type="button" class="voxel-btn voxel-btn-rose w-full py-2 font-black text-xs">
         🚪 Lobiden Ayrıl
       </button>
     </div>
@@ -334,11 +280,11 @@
   <!-- ========================================================= -->
   <!-- 6. MAÇ SONU EKRANI                                        -->
   <!-- ========================================================= -->
-  <div id="end-screen" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-slate-950/85 p-4">
-    <div class="w-full max-w-md bg-slate-900 border-2 border-amber-400 p-6 text-center space-y-4">
+  <div id="end-screen" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4">
+    <div class="voxel-modal voxel-modal-gold w-full max-w-md p-6 text-center space-y-4">
       <h2 id="end-title" class="text-2xl font-black text-amber-400">🏆 ZAFER!</h2>
-      <p id="end-subtitle" class="text-sm font-bold text-slate-300">Toplam Skorun: 0 Eleme</p>
-      <button id="btn-end-lobby" type="button" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm">
+      <p id="end-subtitle" class="text-sm font-bold text-slate-200">Toplam Skorun: 0 Eleme</p>
+      <button id="btn-end-lobby" type="button" class="voxel-btn voxel-btn-amber w-full py-2.5 font-black text-sm">
         🏠 Lobiye Dön
       </button>
     </div>

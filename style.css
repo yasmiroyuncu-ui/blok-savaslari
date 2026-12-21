@@ -16,6 +16,11 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+input {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 #game-canvas {
   position: fixed;
   inset: 0;
@@ -26,33 +31,176 @@ body {
 }
 
 /* =========================================================
-   VOXEL DÜĞMELER VE MENÜ ÖZELLEŞTİRME BİLEŞENLERİ
+   LOBİ VE ANA MENÜ ATMOSFERİ (VOXEL BEDWARS TEMA)
+   ========================================================= */
+#lobby-screen {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(250, 204, 21, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.15), transparent 48%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(148, 163, 184, 0.03) 0px,
+      rgba(148, 163, 184, 0.03) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.03) 0px,
+      rgba(148, 163, 184, 0.03) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    rgba(6, 10, 19, 0.88);
+  backdrop-filter: blur(5px);
+}
+
+.lobby-shell {
+  background: linear-gradient(180deg, #131c2e 0%, #0d1422 100%);
+  border-top: 3px solid #475569;
+  border-left: 3px solid #475569;
+  border-bottom: 4px solid #090d16;
+  border-right: 4px solid #090d16;
+  box-shadow: 0 0 0 2px #020617, 0 24px 60px rgba(0, 0, 0, 0.78);
+}
+
+.lobby-header {
+  border-bottom: 2px solid rgba(51, 65, 85, 0.85);
+}
+
+.lobby-emblem {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: linear-gradient(180deg, #f59e0b, #b45309);
+  border-top: 2px solid #fef08a;
+  border-left: 2px solid #fef08a;
+  border-bottom: 3px solid #78350f;
+  border-right: 3px solid #78350f;
+  box-shadow: 0 0 0 2px #090d16;
+  flex-shrink: 0;
+}
+
+.lobby-title {
+  text-shadow: 2px 2px 0 #451a03, 0 4px 16px rgba(245, 158, 11, 0.25);
+}
+
+.lobby-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #090d16;
+  background: #38bdf8;
+  border: 1px solid #bae6fd;
+  box-shadow: 0 2px 0 #0369a1;
+}
+
+.lobby-card {
+  background: rgba(9, 14, 25, 0.82);
+  border: 2px solid #1e293b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.lobby-subcard {
+  background: rgba(15, 23, 42, 0.92);
+  border: 2px solid #263348;
+}
+
+.section-heading {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.room-code-pill {
+  background: #060a13;
+  border: 2px solid #d97706;
+  box-shadow: inset 0 0 8px rgba(245, 158, 11, 0.15);
+}
+
+.controls-bar {
+  border-top: 2px solid #1e293b;
+}
+
+.kbd-key {
+  display: inline-block;
+  padding: 1px 5px;
+  margin-right: 3px;
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: 10px;
+  font-weight: 900;
+  color: #fde68a;
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-bottom: 2px solid #090d16;
+}
+
+/* =========================================================
+   VOXEL DÜĞMELER, GİRDİLER VE ÖZELLEŞTİRME BİLEŞENLERİ
    ========================================================= */
 .voxel-btn {
-  border: 2px solid #1e293b;
-  border-top-color: rgba(255, 255, 255, 0.25);
-  border-left-color: rgba(255, 255, 255, 0.25);
-  border-bottom-color: rgba(0, 0, 0, 0.55);
-  border-right-color: rgba(0, 0, 0, 0.55);
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  border-top: 2px solid rgba(255, 255, 255, 0.32);
+  border-left: 2px solid rgba(255, 255, 255, 0.32);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.55);
+  border-right: 3px solid rgba(0, 0, 0, 0.55);
+  box-shadow: 0 2px 0 rgba(2, 6, 23, 0.85);
   transition: transform 0.08s ease, filter 0.12s ease, background-color 0.12s ease;
   cursor: pointer;
 }
 
 .voxel-btn:hover:not(:disabled) {
-  filter: brightness(1.08);
+  filter: brightness(1.09);
 }
 
 .voxel-btn:active:not(:disabled) {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 rgba(2, 6, 23, 0.85);
+}
+
+.voxel-btn-amber {
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  color: #090d16;
+}
+
+.voxel-btn-sky {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #090d16;
+}
+
+.voxel-btn-emerald {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+  color: #052e16;
+}
+
+.voxel-btn-rose {
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  color: #ffffff;
+}
+
+.voxel-input {
+  background: #060a13;
+  border: 2px solid #334155;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.voxel-input:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.2);
 }
 
 .swatch-btn {
-  width: 28px;
-  height: 28px;
-  border: 2px solid #334155;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #475569;
   cursor: pointer;
+  flex-shrink: 0;
   transition: transform 0.1s ease, border-color 0.1s ease;
 }
 
@@ -61,36 +209,47 @@ body {
 }
 
 .swatch-btn.active {
-  border: 3px solid #facc15;
-  box-shadow: 0 0 0 2px #0f172a;
+  border: 2px solid #facc15;
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
   transform: scale(1.1);
 }
 
 .option-btn {
   background-color: #0f172a;
   border: 2px solid #334155;
+  border-top-color: #475569;
+  border-left-color: #475569;
   color: #cbd5e1;
   font-size: 11px;
   font-weight: 700;
-  padding: 5px 8px;
+  padding: 5px 6px;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: all 0.1s ease;
 }
 
 .option-btn:hover {
   border-color: #64748b;
   color: #ffffff;
+  background-color: #1e293b;
 }
 
 .option-btn.active {
-  background-color: #1e293b;
-  border-color: #facc15;
-  color: #facc15;
+  background-color: #f59e0b;
+  border-color: #fef08a;
+  border-bottom-color: #92400e;
+  border-right-color: #92400e;
+  color: #090d16;
+  font-weight: 900;
+}
+
+.preview-pedestal {
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.2), rgba(9, 13, 22, 0.95));
+  border: 2px solid #334155;
+  box-shadow: inset 0 -16px 24px rgba(0, 0, 0, 0.55);
 }
 
 #preview-canvas {
-  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.9));
-  border: 2px solid #334155;
   cursor: grab;
 }
 
@@ -98,8 +257,21 @@ body {
   cursor: grabbing;
 }
 
+/* Lobi Oyuncu Listesi Kaydırma Çubuğu */
+#lobby-player-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#lobby-player-list::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+#lobby-player-list::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
 /* =========================================================
-   OYUN İÇİ HUD, NİŞANGAH, CAN KALPLERİ VE TAKIM DURUMU
+   OYUN İÇİ HUD, NİŞANGAH, CAN KALPLERİ VE SKOR TABLOSU
    ========================================================= */
 #hud-screen {
   position: fixed;
@@ -116,14 +288,15 @@ body {
   height: 18px;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  z-index: 15;
 }
 
 #crosshair::before,
 #crosshair::after {
   content: '';
   position: absolute;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.85);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 2px #000000, 0 0 1px #000000;
 }
 
 #crosshair::before {
@@ -140,138 +313,116 @@ body {
   height: 18px;
 }
 
-#hearts-container {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  background: rgba(9, 13, 22, 0.65);
-  padding: 4px 8px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-}
-
-.heart-icon {
-  font-size: 15px;
-  line-height: 1;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.9));
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-
-.heart-icon.empty {
-  filter: grayscale(1) brightness(0.35);
-  opacity: 0.55;
-}
-
-#team-status {
+.hud-scoreboard {
   background: rgba(9, 13, 22, 0.78);
   border: 2px solid #334155;
-  padding: 8px 12px;
-  font-size: 12px;
-  font-weight: 800;
-  min-width: 150px;
+  padding: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
-#kill-feed {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 700;
+.hud-scoreboard-header {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid #475569;
 }
 
-#npc-prompt {
-  background: rgba(9, 13, 22, 0.88);
-  border: 2px solid #facc15;
-  color: #fef08a;
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+#bed-status-list > div {
+  background: rgba(15, 23, 42, 0.85);
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+  border-right: 1px solid rgba(148, 163, 184, 0.15);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.45);
+}
+
+#hearts-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  background: rgba(9, 13, 22, 0.78);
+  padding: 3px 10px;
+  border: 2px solid #334155;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-}
-
-#tool-warning {
-  background: rgba(127, 29, 29, 0.92);
-  border: 2px solid #ef4444;
-  color: #fecaca;
-  padding: 5px 12px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-#spectator-banner {
-  background: rgba(15, 23, 42, 0.88);
-  border: 2px solid #38bdf8;
-  color: #bae6fd;
-  padding: 6px 16px;
-  font-size: 12px;
-  font-weight: 800;
-  text-align: center;
+  line-height: 1.1;
 }
 
 #bed-progress-box {
-  width: 220px;
-  background: rgba(9, 13, 22, 0.88);
+  background: rgba(9, 13, 22, 0.92);
   border: 2px solid #f59e0b;
-  padding: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
 }
 
 #bed-progress-bar {
-  height: 10px;
-  width: 0%;
-  background: linear-gradient(90deg, #ef4444, #facc15);
-  transition: width 0.05s linear;
+  background: linear-gradient(90deg, #ef4444, #f59e0b, #facc15);
+}
+
+/* Dinamik HUD Göstergeleri (Kalplerle Çakışmayı Önleyen Konumlar) */
+#hud-screen #attack-cooldown-meter {
+  bottom: 104px !important;
+  width: 140px !important;
+  background-color: rgba(9, 13, 22, 0.88) !important;
+  border: 2px solid #334155 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+#hud-screen #active-buffs-hud {
+  bottom: 142px !important;
+}
+
+#hud-screen #dev-flight-badge {
+  top: 12px !important;
 }
 
 /* =========================================================
-   HIZLI ERİŞİM ÇUBUĞU (HOTBAR)
+   HIZLI ERİŞİM ÇUBUĞU (#hotbar) - MINECRAFT VOXEL STİL
    ========================================================= */
-#hotbar-container {
+#hotbar {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: rgba(9, 13, 22, 0.85);
-  border: 2px solid #334155;
+  background: rgba(9, 13, 22, 0.88);
+  border-top: 2px solid #64748b;
+  border-left: 2px solid #64748b;
+  border-bottom: 3px solid #020617;
+  border-right: 3px solid #020617;
   padding: 4px;
-  pointer-events: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
 }
 
-.hotbar-slot {
+#hud-screen #hotbar .hotbar-slot {
   position: relative;
-  width: 46px;
-  height: 46px;
-  background: rgba(30, 41, 59, 0.85);
-  border: 2px solid #475569;
+  width: 46px !important;
+  height: 46px !important;
+  background: rgba(55, 65, 81, 0.75) !important;
+  border-top: 2px solid #1e293b !important;
+  border-left: 2px solid #1e293b !important;
+  border-bottom: 2px solid #94a3b8 !important;
+  border-right: 2px solid #94a3b8 !important;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.08s ease, border-color 0.08s ease;
 }
 
-.hotbar-slot.active {
-  border-color: #facc15;
-  background: rgba(51, 65, 85, 0.95);
-  box-shadow: inset 0 0 0 1px #fef08a;
+#hud-screen #hotbar .hotbar-slot.active {
+  background: rgba(71, 85, 105, 0.95) !important;
+  border: 2px solid #facc15 !important;
+  box-shadow: inset 0 0 0 1px #fef08a, 0 0 10px rgba(250, 204, 21, 0.45);
+  transform: scale(1.06);
 }
 
 .slot-key {
-  position: absolute;
-  top: 2px;
-  left: 4px;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  color: #94a3b8;
+  color: #cbd5e1;
+  text-shadow: 1px 1px 0 #090d16;
   line-height: 1;
   pointer-events: none;
 }
 
 .slot-count {
-  position: absolute;
-  bottom: 2px;
-  right: 4px;
   font-size: 11px;
   font-weight: 900;
   color: #ffffff;
-  text-shadow: 1px 1px 0 #000000, -1px -1px 0 #000000, 1px -1px 0 #000000, -1px 1px 0 #000000;
+  text-shadow: 1.5px 1.5px 0 #000000, -1px -1px 0 #000000;
   line-height: 1;
   pointer-events: none;
 }
@@ -282,7 +433,7 @@ body {
 #chat-messages {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   max-height: 175px;
   overflow-y: auto;
   scrollbar-width: none;
@@ -293,14 +444,15 @@ body {
 }
 
 .chat-msg {
-  background: rgba(9, 13, 22, 0.72);
+  background: rgba(9, 13, 22, 0.8);
   border-left: 3px solid #facc15;
   padding: 4px 8px;
   font-size: 12px;
   line-height: 1.35;
   word-break: break-word;
   opacity: 1;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.6s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 .chat-msg.fading {
@@ -308,393 +460,120 @@ body {
   pointer-events: none;
 }
 
-#chat-input-box {
-  pointer-events: auto;
-}
-
 #chat-input {
-  width: 100%;
-  background: rgba(9, 13, 22, 0.92);
+  background: rgba(9, 13, 22, 0.94);
   border: 2px solid #facc15;
   color: #ffffff;
   font-size: 12px;
-  padding: 6px 10px;
   outline: none;
 }
 
 /* =========================================================
-   KLASİK MINECRAFT JAVA EDITION ENVANTER GUI (#inventory-modal)
+   KLASİK MINECRAFT JAVA EDITION ENVANTER GUI (#inv-modal)
    ========================================================= */
+#inv-modal,
 #inventory-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.68);
+  background: rgba(0, 0, 0, 0.72);
   pointer-events: auto;
 }
 
-#inventory-modal.hidden {
-  display: none;
-}
-
-/* İç Envanter Paneli: Klasik Minecraft #C6C6C6 Açık Gri + 3px Beyaz/Koyu Gri Eğim Kenarlıkları */
-#inventory-modal > div {
+.mc-gui-panel {
   background-color: #C6C6C6 !important;
-  border-top: 3px solid #FFFFFF !important;
-  border-left: 3px solid #FFFFFF !important;
-  border-bottom: 3px solid #555555 !important;
-  border-right: 3px solid #555555 !important;
-  border-radius: 0 !important;
-  box-shadow: 0 0 0 2px #000000, 0 18px 40px rgba(0, 0, 0, 0.75) !important;
-  color: #3F3F3F !important;
-  padding: 14px 16px 16px !important;
-  font-family: 'Courier New', Consolas, monospace;
-}
-
-/* Başlık ve Etiket Metinleri (#3F3F3F Piksel Stil) */
-#inventory-modal h2,
-#inventory-modal h3,
-#inventory-modal .inv-title {
-  color: #3F3F3F !important;
-  font-family: 'Courier New', Consolas, monospace;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-shadow: none !important;
-}
-
-#inventory-modal label,
-#inventory-modal p,
-#inventory-modal span:not(.slot-count):not(.slot-key) {
-  color: #3F3F3F;
-}
-
-/* Klasik Minecraft GUI Kapatma Düğmesi */
-#btn-close-inv {
-  background-color: #C6C6C6 !important;
-  color: #3F3F3F !important;
-  border-top: 2px solid #FFFFFF !important;
-  border-left: 2px solid #FFFFFF !important;
-  border-bottom: 2px solid #555555 !important;
-  border-right: 2px solid #555555 !important;
-  border-radius: 0 !important;
-  font-family: 'Courier New', Consolas, monospace;
-  font-weight: 900;
-  padding: 3px 10px;
-  cursor: pointer;
-}
-
-#btn-close-inv:hover {
-  background-color: #D4D4D4 !important;
-  color: #111111 !important;
-}
-
-#btn-close-inv:active {
-  border-top: 2px solid #555555 !important;
-  border-left: 2px solid #555555 !important;
-  border-bottom: 2px solid #FFFFFF !important;
-  border-right: 2px solid #FFFFFF !important;
-}
-
-/* Zırh Yuvaları (#inv-armor), 9x3 Sırt Çantası (#inv-grid) ve 9x1 Hızlı Erişim (#inv-hotbar) Düzeni */
-#inv-armor {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-#inv-grid {
-  display: grid !important;
-  grid-template-columns: repeat(9, 44px) !important;
-  gap: 2px !important;
-}
-
-#inv-hotbar {
-  display: grid !important;
-  grid-template-columns: repeat(9, 44px) !important;
-  gap: 2px !important;
-  margin-top: 12px !important;
-  padding-top: 10px !important;
-  border-top: 2px solid #8B8B8B;
-}
-
-/* Klasik 44px x 44px Gömülü Minecraft Yuvaları */
-#inv-armor .armor-slot,
-#inv-grid .inv-slot,
-#inv-hotbar .hotbar-slot {
-  position: relative;
-  width: 44px !important;
-  height: 44px !important;
-  min-width: 44px;
-  min-height: 44px;
-  background: #8B8B8B !important;
-  border-top: 2px solid #373737 !important;
-  border-left: 2px solid #373737 !important;
-  border-bottom: 2px solid #FFFFFF !important;
-  border-right: 2px solid #FFFFFF !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-/* Keskin Beyaz Hover Vurgusu */
-#inv-armor .armor-slot::after,
-#inv-grid .inv-slot::after,
-#inv-hotbar .hotbar-slot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.35);
-  opacity: 0;
-  pointer-events: none;
-}
-
-#inv-armor .armor-slot:hover::after,
-#inv-grid .inv-slot:hover::after,
-#inv-hotbar .hotbar-slot:hover::after {
-  opacity: 1;
-}
-
-/* Takas İçin Seçili Yuvanın Vurgusu */
-#inv-grid .inv-slot.selected,
-#inv-hotbar .hotbar-slot.selected {
-  outline: 2px solid #facc15;
-  outline-offset: -2px;
-  background: #9E9E9E !important;
-}
-
-#inv-hotbar .hotbar-slot .slot-key {
-  color: #E2E8F0;
-  text-shadow: 1px 1px 0 #373737;
-}
-
-#inv-grid .slot-count,
-#inv-hotbar .slot-count {
-  color: #FFFFFF !important;
-  text-shadow: 2px 2px 0 #3F3F3F !important;
-  font-family: 'Courier New', Consolas, monospace;
-  font-size: 12px;
-}
-
-/* =========================================================
-   KLASİK MINECRAFT BEDWARS EŞYA MARKETİ GUI (#shop-modal)
-   ========================================================= */
-#shop-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.68);
-  pointer-events: auto;
-}
-
-#shop-modal.hidden {
-  display: none;
-}
-
-/* 1. Large Classic Minecraft Shop Panel (#shop-modal > div) */
-#shop-modal > div {
-  max-width: 920px !important;
-  width: 92vw !important;
-  padding: 22px !important;
-  background: #C6C6C6 !important;
   border-top: 4px solid #FFFFFF !important;
   border-left: 4px solid #FFFFFF !important;
   border-bottom: 4px solid #555555 !important;
   border-right: 4px solid #555555 !important;
   border-radius: 0 !important;
-  color: #2B2B2B !important;
-  box-shadow: 0 0 0 2px #000000, 0 18px 40px rgba(0, 0, 0, 0.75) !important;
+  box-shadow: 0 0 0 2px #000000, 0 20px 48px rgba(0, 0, 0, 0.85) !important;
+  color: #222222 !important;
   font-family: 'Courier New', Consolas, monospace;
 }
 
-/* Market Başlık Metni */
-#shop-modal h1,
-#shop-modal h2,
-#shop-modal h3,
-#shop-modal .shop-title {
-  color: #2B2B2B !important;
-  font-family: 'Courier New', Consolas, monospace;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-shadow: none !important;
+.mc-gui-panel h2 {
+  color: #222222 !important;
+  text-shadow: 1px 1px 0 #FFFFFF !important;
 }
 
-/* Market Kapatma Düğmesi */
-#btn-close-shop,
-#shop-modal .close-btn {
-  background-color: #C6C6C6 !important;
-  color: #2B2B2B !important;
-  border-top: 3px solid #FFFFFF !important;
-  border-left: 3px solid #FFFFFF !important;
-  border-bottom: 3px solid #555555 !important;
-  border-right: 3px solid #555555 !important;
+.mc-gui-panel p {
+  color: #3F3F3F !important;
+}
+
+.mc-close-btn {
+  background-color: #B91C1C !important;
+  color: #FFFFFF !important;
+  border-top: 3px solid #FCA5A5 !important;
+  border-left: 3px solid #FCA5A5 !important;
+  border-bottom: 3px solid #7F1D1D !important;
+  border-right: 3px solid #7F1D1D !important;
   border-radius: 0 !important;
-  font-family: 'Courier New', Consolas, monospace;
-  font-weight: 900;
-  padding: 6px 14px !important;
+  padding: 5px 12px;
   cursor: pointer;
 }
 
-#btn-close-shop:hover,
-#shop-modal .close-btn:hover {
-  background-color: #D4D4D4 !important;
-  color: #111111 !important;
+.mc-close-btn:hover {
+  background-color: #DC2626 !important;
 }
 
-#btn-close-shop:active,
-#shop-modal .close-btn:active {
-  border-top: 3px solid #555555 !important;
-  border-left: 3px solid #555555 !important;
-  border-bottom: 3px solid #FFFFFF !important;
-  border-right: 3px solid #FFFFFF !important;
-}
-
-/* Üst Kaynak Göstergesi (Demir, Altın, Elmas, Zümrüt) */
-#shop-resources,
-.shop-resources {
-  background-color: #8B8B8B !important;
-  border-top: 2px solid #373737 !important;
-  border-left: 2px solid #373737 !important;
-  border-bottom: 2px solid #FFFFFF !important;
-  border-right: 2px solid #FFFFFF !important;
-  border-radius: 0 !important;
-  padding: 6px 12px !important;
-  text-shadow: 1px 1px 0 #262626;
-}
-
-/* 2. Separated Category Tab Buttons (.mc-cat-bar & .mc-cat-btn) */
-.mc-cat-bar {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 10px !important;
-  margin: 14px 0 !important;
-  padding-bottom: 10px !important;
-  border-bottom: 2px solid #8B8B8B !important;
-}
-
-.mc-cat-btn {
-  padding: 10px 18px !important;
-  font-size: 15px !important;
-  font-weight: bold !important;
-  background: #9E9E9E !important;
-  color: #1E1E1E !important;
-  border-top: 3px solid #FFFFFF !important;
-  border-left: 3px solid #FFFFFF !important;
-  border-bottom: 3px solid #555555 !important;
-  border-right: 3px solid #555555 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  cursor: pointer !important;
-}
-
-.mc-cat-btn:hover {
-  background: #B5B5B5 !important;
-}
-
-.mc-cat-btn.active {
-  background: #3B8526 !important;
-  color: #FFFFFF !important;
-  border-top: 3px solid #1E4613 !important;
-  border-left: 3px solid #1E4613 !important;
-  border-bottom: 3px solid #75D158 !important;
-  border-right: 3px solid #75D158 !important;
-}
-
-/* 3. Large Recessed Minecraft Item Boxes (.mc-items-grid & .mc-item-slot) */
-.mc-items-grid {
+#inv-grid {
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)) !important;
-  gap: 12px !important;
-  max-height: 58vh !important;
-  overflow-y: auto !important;
-  padding-right: 4px !important;
-  scrollbar-width: thin;
-  scrollbar-color: #555555 #8B8B8B;
+  grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+  gap: 4px !important;
 }
 
-.mc-items-grid::-webkit-scrollbar {
-  width: 8px;
-}
-
-.mc-items-grid::-webkit-scrollbar-track {
-  background: #8B8B8B;
-  border-left: 1px solid #373737;
-}
-
-.mc-items-grid::-webkit-scrollbar-thumb {
-  background: #C6C6C6;
-  border-top: 2px solid #FFFFFF;
-  border-left: 2px solid #FFFFFF;
-  border-bottom: 2px solid #555555;
-  border-right: 2px solid #555555;
-}
-
-.mc-item-slot {
-  background: #8B8B8B !important;
+/* İlk 9 yuva (Hızlı Erişim Çubuğu) ile 27'lik Sırt Çantası arasında görsel ayrım */
+#inv-modal #inv-grid .inv-slot {
+  height: 48px !important;
+  background-color: #8B8B8B !important;
   border-top: 3px solid #373737 !important;
   border-left: 3px solid #373737 !important;
   border-bottom: 3px solid #FFFFFF !important;
   border-right: 3px solid #FFFFFF !important;
   border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 14px 10px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  text-align: center !important;
-  gap: 6px !important;
-  min-height: 142px !important;
-  cursor: pointer !important;
-  transition: background 0.1s !important;
+  cursor: pointer;
+  transition: background-color 0.08s ease;
 }
 
-.mc-item-slot:hover {
-  background: #A0A0A0 !important;
+#inv-modal #inv-grid .inv-slot:nth-child(-n+9) {
+  background-color: #7D8B99 !important;
+  box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.32);
 }
 
-.mc-item-icon {
-  width: 44px !important;
-  height: 44px !important;
-  image-rendering: pixelated !important;
-  object-fit: contain !important;
+#inv-modal #inv-grid .inv-slot:nth-child(n+10):nth-child(-n+18) {
+  margin-top: 10px;
 }
 
-.mc-item-name {
-  font-size: 15px !important;
-  font-weight: bold !important;
-  color: #FFFFFF !important;
-  text-shadow: 1.5px 1.5px 0 #222222 !important;
+#inv-modal #inv-grid .inv-slot:hover {
+  background-color: #A6A6A6 !important;
 }
 
-.mc-item-desc {
-  font-size: 12px !important;
-  color: #F0F0F0 !important;
-  line-height: 1.25 !important;
-}
-
-.mc-item-cost {
-  font-size: 14px !important;
-  font-weight: bold !important;
-  color: #FACC15 !important;
-  text-shadow: 1.5px 1.5px 0 #222222 !important;
+#inv-modal #inv-grid .inv-slot.selected {
+  background-color: #9E9E9E !important;
+  outline: 3px solid #FACC15 !important;
+  outline-offset: -3px;
 }
 
 /* =========================================================
-   DİĞER MODALLAR (DURAKLATMA, MAÇ SONU)
+   DURAKLATMA & MAÇ SONU VOXEL MODALLARI
    ========================================================= */
 #pause-modal,
-#end-modal {
+#end-screen {
+  background: rgba(5, 8, 16, 0.8);
+  backdrop-filter: blur(4px);
   pointer-events: auto;
+}
+
+.voxel-modal {
+  background: linear-gradient(180deg, #131c2e 0%, #0b111e 100%);
+  border-top: 3px solid #475569;
+  border-left: 3px solid #475569;
+  border-bottom: 4px solid #020617;
+  border-right: 4px solid #020617;
+  box-shadow: 0 0 0 2px #020617, 0 20px 50px rgba(0, 0, 0, 0.85);
+}
+
+.voxel-modal-gold {
+  border-top-color: #facc15;
+  border-left-color: #facc15;
+  border-bottom-color: #92400e;
+  border-right-color: #92400e;
 }

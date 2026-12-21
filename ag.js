@@ -621,6 +621,11 @@
           break;
         }
 
+        case 'player_kill': {
+          window.BLOK.Game?.onPlayerKill?.(msg);
+          break;
+        }
+
         case 'chat': {
           this.addChatMessage(
             msg.sender || 'Oyuncu',
@@ -694,6 +699,10 @@
 
     sendPlayerHit(targetId, damage, knockback, attackerId = this.localId) {
       this.broadcast({ type: 'player_hit', targetId, damage, knockback, attackerId });
+    },
+
+    sendPlayerKill(killerId, victimName = '', isFinal = false) {
+      this.broadcast({ type: 'player_kill', killerId, victimName, isFinal });
     },
 
     // =========================================================
