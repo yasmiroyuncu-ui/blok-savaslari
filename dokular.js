@@ -35,8 +35,10 @@
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.magFilter = THREE.NearestFilter;
-    tex.minFilter = THREE.NearestFilter;
-    tex.generateMipmaps = false;
+    // Uzaktaki bloklarda piksel titremesini (shimmer) azaltmak için mipmap kullan;
+    // yakında piksel piksel keskin görünüm korunur.
+    tex.minFilter = THREE.NearestMipmapLinearFilter;
+    tex.generateMipmaps = true;
     return tex;
   }
 
@@ -256,6 +258,81 @@
   const texWoolYellow = createWoolTexture(['#eab308', '#ca8a04', '#facc15', '#a16207'], 123);
   const texWoolWhite = createWoolTexture(['#f8fafc', '#e2e8f0', '#cbd5e1', '#ffffff'], 124);
 
+  // Harita süs blokları: gerçek dokulu yosunlu kırıktaş, fener ve çiçekler
+  // (önceden dokusuz düz renkli yedek materyallere düşüp "boşluk / bozuk kare" gibi görünüyorlardı)
+  const texMossyCobble = createPixelTexture((c) => {
+    fillNoise(c, ['#7c7c7c', '#696969', '#8f8f8f', '#575757'], 125);
+    // Taş blokları arasındaki derzler
+    c.fillStyle = '#3f4a3a';
+    c.fillRect(0, 5, 16, 1);
+    c.fillRect(0, 11, 16, 1);
+    c.fillRect(4, 0, 1, 5);
+    c.fillRect(11, 0, 1, 5);
+    c.fillRect(7, 5, 1, 6);
+    c.fillRect(2, 11, 1, 5);
+    c.fillRect(13, 11, 1, 5);
+    // Taşların üzerine deterministik yosun lekeleri
+    const rnd = createRng(126);
+    const moss = ['#4a7a2c', '#3c681f', '#5c8f38', '#33591c', '#6a9c44'];
+    for (let i = 0; i < 82; i++) {
+      c.fillStyle = moss[Math.floor(rnd() * moss.length)];
+      const mx = Math.floor(rnd() * 16);
+      const my = Math.floor(rnd() * 16);
+      c.fillRect(mx, my, 1, 1);
+      if (rnd() > 0.6) c.fillRect((mx + 1) % 16, my, 1, 1);
+    }
+  });
+
+  const texLantern = createPixelTexture((c) => {
+    // Koyu ahşap/metal çerçeve
+    c.fillStyle = '#3b2612';
+    c.fillRect(0, 0, 16, 16);
+    // Sıcak ışık panelleri
+    c.fillStyle = '#d97706';
+    c.fillRect(2, 2, 12, 12);
+    c.fillStyle = '#fbbf24';
+    c.fillRect(3, 3, 10, 10);
+    c.fillStyle = '#fde047';
+    c.fillRect(4, 4, 8, 8);
+    c.fillStyle = '#fef9c3';
+    c.fillRect(6, 6, 4, 4);
+    // İnce çerçeve çizgileri (4 panelli fener görünümü)
+    c.fillStyle = '#3b2612';
+    c.fillRect(7, 2, 2, 12);
+    c.fillRect(2, 7, 12, 2);
+    c.fillStyle = '#5e4021';
+    c.fillRect(0, 0, 16, 1);
+    c.fillRect(0, 15, 16, 1);
+    c.fillRect(0, 0, 1, 16);
+    c.fillRect(15, 0, 1, 16);
+  });
+
+  function createFlowerTexture(petalDark, petalMain, petalLight, centerCol, seed) {
+    return createPixelTexture((c) => {
+      // Yaprak / çim zemini
+      fillNoise(c, ['#2f7d1f', '#3b8f2a', '#276b19'], seed);
+      c.fillStyle = '#3f9a2a';
+      c.fillRect(1, 6, 5, 4);
+      c.fillRect(10, 6, 5, 4);
+      c.fillRect(6, 10, 4, 5);
+      // Taç yaprakları
+      c.fillStyle = petalDark;
+      c.fillRect(4, 3, 8, 8);
+      c.fillRect(3, 5, 10, 4);
+      c.fillStyle = petalMain;
+      c.fillRect(5, 4, 6, 6);
+      c.fillRect(4, 6, 8, 2);
+      c.fillStyle = petalLight;
+      c.fillRect(5, 5, 2, 2);
+      c.fillRect(9, 5, 2, 2);
+      // Çiçek göbeği
+      c.fillStyle = centerCol;
+      c.fillRect(7, 6, 2, 2);
+    });
+  }
+  const texFlowerRed = createFlowerTexture('#b91c1c', '#ef4444', '#fca5a5', '#facc15', 127);
+  const texFlowerYellow = createFlowerTexture('#ca8a04', '#facc15', '#fef9c3', '#b45309', 128);
+
   window.BLOK.createPixelTexture = createPixelTexture;
 
   // =========================================================
@@ -321,7 +398,11 @@
     wool_blue: texWoolBlue,
     wool_green: texWoolGreen,
     wool_yellow: texWoolYellow,
-    wool_white: texWoolWhite
+    wool_white: texWoolWhite,
+    mossy_cobblestone: texMossyCobble,
+    lantern: texLantern,
+    flower_red: texFlowerRed,
+    flower_yellow: texFlowerYellow
   };
 
   window.BLOK.Materials = {
@@ -341,7 +422,17 @@
     wool_blue: makeCubeMaterials(texWoolBlue),
     wool_green: makeCubeMaterials(texWoolGreen),
     wool_yellow: makeCubeMaterials(texWoolYellow),
-    wool_white: makeCubeMaterials(texWoolWhite)
+    wool_white: makeCubeMaterials(texWoolWhite),
+    mossy_cobblestone: makeCubeMaterials(texMossyCobble),
+    lantern: makeCubeMaterials(texLantern).map((m) => {
+      // Fenerler karanlıkta da sıcak parlasın: doku haritası emissive olarak da kullanılır
+      m.emissive = new THREE.Color(0x9a5a10);
+      m.emissiveMap = texLantern;
+      m.emissiveIntensity = 0.55;
+      return m;
+    }),
+    flower_red: makeCubeMaterials(texFlowerRed),
+    flower_yellow: makeCubeMaterials(texFlowerYellow)
   };
 
   // =========================================================
@@ -435,6 +526,12 @@
     }),
 
     wool: createIconDataURL((px) => drawBlockIcon(px, '#ffffff', '#e2e8f0', '#cbd5e1')),
+    // Takım renkli yün ikonları: elde tutulan ve yerleştirilen yünle aynı renkte görünür
+    wool_red: createIconDataURL((px) => drawBlockIcon(px, '#f87171', '#ef4444', '#b91c1c')),
+    wool_blue: createIconDataURL((px) => drawBlockIcon(px, '#60a5fa', '#3b82f6', '#1d4ed8')),
+    wool_green: createIconDataURL((px) => drawBlockIcon(px, '#4ade80', '#22c55e', '#15803d')),
+    wool_yellow: createIconDataURL((px) => drawBlockIcon(px, '#fde047', '#eab308', '#a16207')),
+    wool_white: createIconDataURL((px) => drawBlockIcon(px, '#ffffff', '#e2e8f0', '#cbd5e1')),
     wood: createIconDataURL((px) => drawBlockIcon(px, '#c69e63', '#b89158', '#96703c', (p) => {
       p(2, 8, 6, 1, '#755529');
       p(8, 8, 6, 1, '#5e431f');

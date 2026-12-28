@@ -196,8 +196,12 @@
   <div id="hud-screen" class="hidden fixed inset-0 z-10 pointer-events-none">
     <div id="crosshair"></div>
 
-    <!-- Sol Üst: Sohbet Mesajları ve Giriş Kutusu -->
+    <!-- Sol Üst: FPS/Ping göstergesi, Sohbet Mesajları ve Giriş Kutusu -->
     <div class="fixed top-3 left-3 w-80 max-w-[85vw] pointer-events-auto">
+      <div id="perf-hud" aria-live="off">
+        <span id="perf-fps">FPS: --</span>
+        <span id="perf-ping">Ping: -</span>
+      </div>
       <div id="chat-messages" class="max-h-44 overflow-y-auto pr-1"></div>
       <div id="chat-input-box" class="hidden mt-1.5">
         <input id="chat-input" type="text" maxlength="100" placeholder="Mesaj yaz (Enter gönderir, Esc kapatır)..." class="w-full px-2.5 py-1.5 text-xs text-white outline-none" />
@@ -222,7 +226,7 @@
     </div>
 
     <!-- Alt Orta: Can Kalpleri ve 9 Slotluk Hızlı Erişim Çubuğu -->
-    <div class="fixed bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
+    <div id="bottom-hud" class="fixed bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
       <div id="hearts-container" class="text-sm tracking-tighter drop-shadow">❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</div>
       <div id="hotbar" class="flex items-center gap-1"></div>
     </div>
@@ -249,15 +253,85 @@
   <!-- 4. ENVANTER MODALI                                        -->
   <!-- ========================================================= -->
   <div id="inv-modal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4">
-    <div class="mc-gui-panel w-full max-w-xl p-4">
+    <div class="mc-gui-panel inv-panel w-full max-w-xl p-4">
       <div class="flex items-center justify-between border-b-2 border-[#8B8B8B] pb-2.5 mb-3">
         <div>
           <h2 class="text-base font-black">🎒 Çanta ve Hızlı Erişim Düzeni</h2>
-          <p class="text-[11px] font-bold">Yer değiştirmek için iki yuvaya sırayla tıkla (Üst sıra: Hızlı Erişim 1-9).</p>
+          <p class="text-[11px] font-bold">Yer değiştirmek için iki yuvaya sırayla tıkla (En alt sıra: Hızlı Erişim 1-9).</p>
         </div>
         <button id="btn-close-inv" type="button" class="mc-close-btn font-black text-xs">✕</button>
       </div>
-      <div id="inv-grid" class="grid grid-cols-9 gap-1.5"></div>
+
+      <div id="inv-grid">
+        <!-- ÜST BÖLÜM: Zırh (sol), Karakter Önizleme (orta), Üretim 2x2 (sağ) -->
+        <div class="inv-top-row">
+          <!-- 4 zırh yuvası: oyuncunun giydiği zırh seviyesine (armorTier) göre renklenir -->
+          <div id="inv-armor-slots" class="inv-armor-column" aria-label="Zırh yuvaları" data-armor-tier="leather">
+            <div class="inv-armor-slot" data-armor-part="helmet" title="Kask" aria-label="Kask yuvası">
+              <svg viewBox="0 0 16 16" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="4" y="2" width="8" height="2" fill="#64748b" data-armor-fill="trim"/>
+                <rect x="2" y="4" width="12" height="6" fill="#475569" data-armor-fill="base"/>
+                <rect x="3" y="4" width="3" height="2" fill="#cbd5e1" data-armor-fill="light"/>
+                <rect x="4" y="7" width="8" height="4" fill="#1e293b" data-armor-fill="dark"/>
+                <rect x="2" y="10" width="3" height="3" fill="#475569" data-armor-fill="base"/>
+                <rect x="11" y="10" width="3" height="3" fill="#475569" data-armor-fill="base"/>
+                <rect x="5" y="11" width="6" height="2" fill="#64748b" data-armor-fill="trim"/>
+              </svg>
+            </div>
+            <div class="inv-armor-slot" data-armor-part="chestplate" title="Göğüslük" aria-label="Göğüslük yuvası">
+              <svg viewBox="0 0 16 16" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="1" y="3" width="4" height="3" fill="#64748b" data-armor-fill="trim"/>
+                <rect x="11" y="3" width="4" height="3" fill="#64748b" data-armor-fill="trim"/>
+                <rect x="4" y="2" width="8" height="2" fill="#64748b" data-armor-fill="trim"/>
+                <rect x="3" y="6" width="2" height="6" fill="#475569" data-armor-fill="base"/>
+                <rect x="11" y="6" width="2" height="6" fill="#475569" data-armor-fill="base"/>
+                <rect x="5" y="4" width="6" height="8" fill="#475569" data-armor-fill="base"/>
+                <rect x="5" y="4" width="2" height="5" fill="#cbd5e1" data-armor-fill="light"/>
+                <rect x="6" y="11" width="4" height="1" fill="#1e293b" data-armor-fill="dark"/>
+              </svg>
+            </div>
+            <div class="inv-armor-slot" data-armor-part="leggings" title="Pantolon" aria-label="Pantolon yuvası">
+              <svg viewBox="0 0 16 16" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="4" y="2" width="8" height="2" fill="#64748b" data-armor-fill="trim"/>
+                <rect x="4" y="4" width="3" height="10" fill="#475569" data-armor-fill="base"/>
+                <rect x="9" y="4" width="3" height="10" fill="#475569" data-armor-fill="base"/>
+                <rect x="4" y="4" width="1" height="6" fill="#cbd5e1" data-armor-fill="light"/>
+                <rect x="7" y="4" width="2" height="3" fill="#1e293b" data-armor-fill="dark"/>
+              </svg>
+            </div>
+            <div class="inv-armor-slot" data-armor-part="boots" title="Bot" aria-label="Bot yuvası">
+              <svg viewBox="0 0 16 16" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="4" width="5" height="6" fill="#475569" data-armor-fill="base"/>
+                <rect x="2" y="10" width="6" height="3" fill="#64748b" data-armor-fill="trim"/>
+                <rect x="2" y="4" width="1" height="4" fill="#cbd5e1" data-armor-fill="light"/>
+                <rect x="9" y="4" width="5" height="6" fill="#475569" data-armor-fill="base"/>
+                <rect x="8" y="10" width="6" height="3" fill="#64748b" data-armor-fill="trim"/>
+                <rect x="9" y="4" width="1" height="4" fill="#cbd5e1" data-armor-fill="light"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Karakter önizleme alanı (lobideki karakterin aynısı) -->
+          <div id="inv-character-preview" class="inv-character-preview" aria-label="Karakter önizlemesi (sürükleyip döndür)">
+            <canvas id="inv-preview-canvas" width="160" height="210"></canvas>
+          </div>
+
+          <!-- Sadece görünüm: 2x2 üretim alanı -->
+          <div class="inv-crafting-wrap" aria-hidden="true">
+            <span class="inv-crafting-caption">ÜRETİM</span>
+            <div id="inv-crafting-grid" class="inv-crafting-grid">
+              <div class="inv-crafting-slot"></div>
+              <div class="inv-crafting-slot"></div>
+              <div class="inv-crafting-slot"></div>
+              <div class="inv-crafting-slot"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALT BÖLÜM: 27 çanta yuvası (3x9) + 9 hızlı erişim yuvası (1x9) -->
+        <div id="inv-backpack-grid" class="inv-slot-grid" aria-label="Çanta (27 yuva)"></div>
+        <div id="inv-hotbar-grid" class="inv-slot-grid inv-hotbar-grid" aria-label="Hızlı Erişim (9 yuva)"></div>
+      </div>
     </div>
   </div>
 

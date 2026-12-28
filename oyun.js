@@ -26,16 +26,16 @@
       #shop-modal > div,
       #shop-modal .modal-box,
       #shop-modal .shop-container {
-        max-width: 960px !important;
-        width: 94vw !important;
-        max-height: 86vh !important;
+        max-width: 780px !important;
+        width: 92vw !important;
+        max-height: 84vh !important;
         background: #C6C6C6 !important;
         border-top: 4px solid #FFFFFF !important;
         border-left: 4px solid #FFFFFF !important;
         border-bottom: 4px solid #555555 !important;
         border-right: 4px solid #555555 !important;
         border-radius: 0 !important;
-        padding: 20px !important;
+        padding: 12px 14px !important;
         color: #222222 !important;
         box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85) !important;
         display: flex !important;
@@ -44,10 +44,15 @@
         box-sizing: border-box !important;
       }
 
+      #shop-modal > div > div:first-child {
+        padding-bottom: 8px !important;
+        margin-bottom: 8px !important;
+      }
+
       #shop-title {
         color: #222222 !important;
         font-weight: 900 !important;
-        font-size: 20px !important;
+        font-size: 16px !important;
         letter-spacing: 0.02em !important;
         text-shadow: 1px 1px 0 #FFFFFF !important;
       }
@@ -55,14 +60,16 @@
       #shop-tab-items,
       #shop-tab-upgrades {
         background: #9E9E9E !important;
-        border-top: 3px solid #FFFFFF !important;
-        border-left: 3px solid #FFFFFF !important;
-        border-bottom: 3px solid #555555 !important;
-        border-right: 3px solid #555555 !important;
+        border-top: 2px solid #FFFFFF !important;
+        border-left: 2px solid #FFFFFF !important;
+        border-bottom: 2px solid #555555 !important;
+        border-right: 2px solid #555555 !important;
         border-radius: 0 !important;
         color: #1E1E1E !important;
         font-weight: 800 !important;
-        padding: 7px 16px !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+        padding: 5px 11px !important;
         cursor: pointer !important;
         transition: background-color 0.1s ease !important;
       }
@@ -85,14 +92,16 @@
 
       #btn-close-shop {
         background: #B91C1C !important;
-        border-top: 3px solid #FCA5A5 !important;
-        border-left: 3px solid #FCA5A5 !important;
-        border-bottom: 3px solid #7F1D1D !important;
-        border-right: 3px solid #7F1D1D !important;
+        border-top: 2px solid #FCA5A5 !important;
+        border-left: 2px solid #FCA5A5 !important;
+        border-bottom: 2px solid #7F1D1D !important;
+        border-right: 2px solid #7F1D1D !important;
         border-radius: 0 !important;
         color: #FFFFFF !important;
         font-weight: 900 !important;
-        padding: 6px 14px !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+        padding: 4px 10px !important;
         cursor: pointer !important;
       }
 
@@ -104,14 +113,14 @@
         display: flex !important;
         flex-wrap: wrap !important;
         align-items: center !important;
-        gap: 14px !important;
+        gap: 10px !important;
         background: #373737 !important;
-        border-top: 3px solid #1E1E1E !important;
-        border-left: 3px solid #1E1E1E !important;
-        border-bottom: 3px solid #FFFFFF !important;
-        border-right: 3px solid #FFFFFF !important;
-        padding: 7px 12px !important;
-        margin-bottom: 10px !important;
+        border-top: 2px solid #1E1E1E !important;
+        border-left: 2px solid #1E1E1E !important;
+        border-bottom: 2px solid #FFFFFF !important;
+        border-right: 2px solid #FFFFFF !important;
+        padding: 4px 10px !important;
+        margin-bottom: 8px !important;
         border-radius: 0 !important;
       }
 
@@ -119,21 +128,22 @@
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: wrap !important;
-        gap: 8px !important;
-        margin-bottom: 12px !important;
+        gap: 6px !important;
+        margin-bottom: 8px !important;
       }
 
       .mc-cat-btn {
         background: #9E9E9E !important;
-        border-top: 3px solid #FFFFFF !important;
-        border-left: 3px solid #FFFFFF !important;
-        border-bottom: 3px solid #555555 !important;
-        border-right: 3px solid #555555 !important;
+        border-top: 2px solid #FFFFFF !important;
+        border-left: 2px solid #FFFFFF !important;
+        border-bottom: 2px solid #555555 !important;
+        border-right: 2px solid #555555 !important;
         border-radius: 0 !important;
         color: #1E1E1E !important;
         font-weight: 800 !important;
-        font-size: 13px !important;
-        padding: 6px 14px !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+        padding: 4px 10px !important;
         cursor: pointer !important;
         transition: background-color 0.1s ease !important;
       }
@@ -161,11 +171,11 @@
 
       .mc-items-grid {
         display: grid !important;
-        grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)) !important;
-        gap: 12px !important;
-        max-height: 56vh !important;
+        grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)) !important;
+        gap: 8px !important;
+        max-height: 52vh !important;
         overflow-y: auto !important;
-        padding: 4px !important;
+        padding: 2px !important;
       }
 
       .mc-item-slot {
@@ -174,13 +184,14 @@
         border-left: 3px solid #373737 !important;
         border-bottom: 3px solid #FFFFFF !important;
         border-right: 3px solid #FFFFFF !important;
-        padding: 14px 10px !important;
+        padding: 8px 6px !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
-        justify-content: space-between !important;
+        justify-content: flex-start !important;
+        gap: 3px !important;
         text-align: center !important;
-        min-height: 150px !important;
+        min-height: 122px !important;
         cursor: pointer !important;
         border-radius: 0 !important;
         box-sizing: border-box !important;
@@ -197,43 +208,49 @@
       }
 
       .mc-item-icon {
-        width: 44px !important;
-        height: 44px !important;
+        width: 32px !important;
+        height: 32px !important;
+        flex: 0 0 32px !important;
+        flex-shrink: 0 !important;
+        margin-bottom: 2px !important;
         image-rendering: pixelated !important;
         object-fit: contain !important;
-        flex-shrink: 0 !important;
         filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.45)) !important;
       }
 
       .mc-item-name {
         color: #FFFFFF !important;
         font-weight: 800 !important;
-        font-size: 13px !important;
-        line-height: 1.25 !important;
+        font-size: 11.5px !important;
+        line-height: 1.2 !important;
         text-shadow: 1.5px 1.5px 0 #1E1E1E !important;
-        margin-top: 6px !important;
+        margin: 0 !important;
+        flex-shrink: 0 !important;
+        word-break: break-word !important;
       }
 
       .mc-item-desc {
         color: #F1F5F9 !important;
-        font-size: 11px !important;
-        line-height: 1.3 !important;
+        font-size: 10px !important;
+        line-height: 1.25 !important;
         text-shadow: 1px 1px 0 #262626 !important;
-        margin: 4px 0 !important;
+        margin: 0 !important;
       }
 
       .mc-item-cost {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 5px !important;
+        gap: 4px !important;
         background: rgba(18, 22, 32, 0.85) !important;
         border: 1px solid rgba(255, 255, 255, 0.25) !important;
-        padding: 3px 10px !important;
+        padding: 2px 8px !important;
         font-weight: 900 !important;
-        font-size: 12px !important;
+        font-size: 10.5px !important;
+        line-height: 1.25 !important;
         text-shadow: 1px 1px 0 #000000 !important;
-        margin-top: 4px !important;
+        margin-top: auto !important;
+        flex-shrink: 0 !important;
         border-radius: 0 !important;
       }
     `;
@@ -538,11 +555,141 @@
   }
 
   function getItemIconSrc(iconKey) {
-    if (window.BLOK.Icons && window.BLOK.Icons[iconKey]) {
-      return window.BLOK.Icons[iconKey];
+    const icons = window.BLOK.Icons;
+    if (icons) {
+      // Takım yünü ikonu, oyuncunun takım rengine göre seçilir (eldeki/yerleştirilen yünle aynı renk)
+      if (iconKey === 'wool') {
+        const teamId = (window.BLOK.Game && window.BLOK.Game.myTeam) || 'red';
+        if (icons[`wool_${teamId}`]) return icons[`wool_${teamId}`];
+      }
+      if (icons[iconKey]) return icons[iconKey];
     }
     return getFallbackIconDataURL(iconKey);
   }
+
+  // =========================================================
+  // 1B. GÜNEŞLİ GÖKYÜZÜ KUBBESİ (tek seferlik çizilen equirect doku)
+  // =========================================================
+  function createSkyDome() {
+    const cv = document.createElement('canvas');
+    cv.width = 1024;
+    cv.height = 512;
+    const ctx = cv.getContext('2d');
+
+    // Dikey gökyüzü degradesi: derin mavi zirve -> açık ufuk -> yumuşak alt boşluk
+    const grad = ctx.createLinearGradient(0, 0, 0, cv.height);
+    grad.addColorStop(0.0, '#1757b8');
+    grad.addColorStop(0.20, '#2f80db');
+    grad.addColorStop(0.38, '#66b3ee');
+    grad.addColorStop(0.48, '#a9dbfa');
+    grad.addColorStop(0.52, '#c6e9fd');
+    grad.addColorStop(0.60, '#93c9ef');
+    grad.addColorStop(0.80, '#5a9bd8');
+    grad.addColorStop(1.0, '#2f6cb0');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, cv.width, cv.height);
+
+    // Güneş (yön ışığıyla aynı yönde: sağ üst çapraz) — belirgin disk + yumuşak hale
+    const sunX = cv.width * 0.3925;
+    const sunY = cv.height * 0.1916;
+    const glow = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, 150);
+    glow.addColorStop(0.0, 'rgba(255, 253, 240, 0.96)');
+    glow.addColorStop(0.09, 'rgba(255, 249, 220, 0.88)');
+    glow.addColorStop(0.20, 'rgba(255, 242, 190, 0.34)');
+    glow.addColorStop(0.48, 'rgba(255, 242, 205, 0.10)');
+    glow.addColorStop(1.0, 'rgba(255, 240, 200, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, cv.width, cv.height);
+
+    // Equirect dokuda yatayda genişletme katsayısı: küre üzerinde yuvarlak görünmesi için
+    const sunLat = (0.5 - sunY / cv.height) * Math.PI;
+    const sunStretch = Math.min(3.2, 1 / Math.max(0.3, Math.cos(sunLat)));
+    ctx.save();
+    ctx.shadowColor = 'rgba(255, 244, 200, 0.95)';
+    ctx.shadowBlur = 26;
+    ctx.fillStyle = '#fffdf2';
+    ctx.beginPath();
+    ctx.ellipse(sunX, sunY, 15 * sunStretch, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Yumuşak voxel bulutları (dikiş görünmesin diye yatayda 3 kez sarılarak çizilir)
+    let seed = 20261;
+    const rnd = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let c = 0; c < 15; c++) {
+      const cx = rnd() * cv.width;
+      const cy = cv.height * (0.11 + rnd() * 0.25);
+      const scale = 0.65 + rnd() * 0.8;
+      const puffs = 5 + Math.floor(rnd() * 4);
+      const alpha = 0.30 + rnd() * 0.26;
+      for (let k = 0; k < puffs; k++) {
+        const ox = (rnd() - 0.5) * 140 * scale;
+        const oy = (rnd() - 0.5) * 22 * scale;
+        const rx = (24 + rnd() * 30) * scale;
+        const ry = rx * 0.48;
+        for (let wrap = -1; wrap <= 1; wrap++) {
+          const px = cx + wrap * cv.width + ox;
+          const py = cy + oy;
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.scale(1, ry / rx);
+          const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+          cg.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+          cg.addColorStop(0.6, `rgba(246, 251, 255, ${alpha * 0.7})`);
+          cg.addColorStop(1, 'rgba(240, 248, 255, 0)');
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.arc(0, 0, rx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          // Alt tarafa hafif gölge: bulutlara hacim kazandırır
+          ctx.save();
+          ctx.translate(px, py + ry * 0.42);
+          ctx.scale(1, (ry * 0.5) / rx);
+          const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+          sg.addColorStop(0, `rgba(96, 140, 190, ${alpha * 0.28})`);
+          sg.addColorStop(1, 'rgba(96, 140, 190, 0)');
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.arc(0, 0, rx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
+    const skyTex = new THREE.CanvasTexture(cv);
+    skyTex.magFilter = THREE.LinearFilter;
+    skyTex.minFilter = THREE.LinearFilter;
+    skyTex.generateMipmaps = false;
+    skyTex.wrapS = THREE.RepeatWrapping;
+    skyTex.name = 'SkyDome';
+
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(200, 40, 24),
+      new THREE.MeshBasicMaterial({
+        map: skyTex,
+        side: THREE.BackSide,
+        fog: false,
+        depthWrite: false,
+        depthTest: false
+      })
+    );
+    mesh.renderOrder = -1000;
+    mesh.frustumCulled = false;
+    mesh.name = 'SkyDome';
+    return mesh;
+  }
+
+  // Işın taramasında her karede yeni nesne üretmemek için yeniden kullanılan vektörler
+  const _rayOrigin = new THREE.Vector3();
+  const _rayDir = new THREE.Vector3();
+  const _sunSnap = new THREE.Vector3();
+  // Patlamaya hazır TNT için paylaşılan küp geometrisi
+  const TNT_BOX_GEO = new THREE.BoxGeometry(1, 1, 1);
 
   function ensureExtraBlockMaterials() {
     if (!window.THREE) return;
@@ -559,6 +706,52 @@
         color: 0xb45309
       });
     }
+  }
+
+  // Patlamaya hazır TNT'nin yanıp sönerken kullanacağı parlak materyal (tek seferlik)
+  let cachedTntFlashMaterials = null;
+  function getTntFlashMaterials() {
+    if (cachedTntFlashMaterials) return cachedTntFlashMaterials;
+    const base = window.BLOK.Materials && window.BLOK.Materials.tnt;
+    const makeFlash = (srcMat) => new THREE.MeshLambertMaterial({
+      map: (srcMat && srcMat.map) || null,
+      color: 0xffffff,
+      emissive: 0xfff3b0,
+      emissiveIntensity: 0.95
+    });
+    if (Array.isArray(base)) {
+      cachedTntFlashMaterials = base.map(makeFlash);
+    } else {
+      cachedTntFlashMaterials = makeFlash(base);
+    }
+    return cachedTntFlashMaterials;
+  }
+
+  // Patlama efekti: az sayıda kıvılcım + kısa süreli parlama (TNT ve ateş topu için)
+  const EXPLOSION_SPARK_COUNT = 16;
+  const EXPLOSION_DURATION = 0.5;
+  const EXPLOSION_FLASH_DURATION = 0.24;
+  const EXPLOSION_SPARK_COLORS = [0xfff7cc, 0xfde047, 0xfbbf24, 0xfb923c, 0xf97316, 0xef4444];
+  let cachedExplosionGlowTexture = null;
+
+  function getExplosionGlowTexture() {
+    if (cachedExplosionGlowTexture) return cachedExplosionGlowTexture;
+    const cv = document.createElement('canvas');
+    cv.width = 64;
+    cv.height = 64;
+    const ctx = cv.getContext('2d');
+    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    g.addColorStop(0.3, 'rgba(255, 255, 255, 0.78)');
+    g.addColorStop(0.65, 'rgba(255, 255, 255, 0.26)');
+    g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 64, 64);
+    const tex = new THREE.CanvasTexture(cv);
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    cachedExplosionGlowTexture = tex;
+    return tex;
   }
 
   // =========================================================
@@ -599,8 +792,8 @@
     }
     const tex = new THREE.CanvasTexture(cv);
     tex.magFilter = THREE.NearestFilter;
-    tex.minFilter = THREE.NearestFilter;
-    tex.generateMipmaps = false;
+    tex.minFilter = THREE.NearestMipmapLinearFilter;
+    tex.generateMipmaps = true;
     cachedChainmailTex = tex;
     return tex;
   }
@@ -867,6 +1060,14 @@
 
     const leftLeg = buildLeg(0.13);
     const rightLeg = buildLeg(-0.13);
+
+    // Gölgeler kapalı: karakter parçaları gölge düşürmez/almaz
+    root.traverse((obj) => {
+      if (obj.isMesh) {
+        obj.castShadow = false;
+        obj.receiveShadow = false;
+      }
+    });
 
     return {
       root,
@@ -1675,6 +1876,9 @@
     previewYaw: 0.45,
     previewDragging: false,
     previewLastX: 0,
+    invPreviewCanvas: null,
+    invPreviewCtx: null,
+    _invPreviewTimer: 0,
 
     inMatch: false,
     matchOver: false,
@@ -1704,11 +1908,12 @@
     selectedSlot: 0,
 
     player: {
-      x: 0, y: 2, z: 43.5,
+      x: 0, y: 2, z: 67.5,
       vx: 0, vy: 0, vz: 0,
       yaw: 0, pitch: 0,
       hp: 20, maxHp: 20,
       onGround: false,
+      fallPeakY: 2,
       alive: true,
       spectator: false,
       respawnTimer: 0,
@@ -1767,6 +1972,7 @@
     remoteRigs: new Map(),
     redTintEntries: [],
     hitParticles: [],
+    explosionEffects: [],
     damagePopups: [],
     primedTnts: [],
     projectiles: [],
@@ -1781,6 +1987,33 @@
     landingDip: 0,
     lastFrameTime: performance.now(),
     netSyncTimer: 0,
+    _lastNetSnapshot: null,
+
+    // Görüntü kalitesi & akıcılık (adaptif çözünürlük + gökyüzü/güneş)
+    skyDome: null,
+    sunLight: null,
+    sunTarget: null,
+    sunOffset: new THREE.Vector3(50, 95, 40),
+    _maxPixelRatio: 1,
+    _resScale: 1,
+    _perfAccum: 0,
+    _perfFrames: 0,
+    _perfSlow: 0,
+    _matchElapsed: 0,
+    _npcPromptKey: '',
+    _buffHudKey: '',
+    _attackCooldownKey: '',
+    _devBadgeKey: '',
+    _selBoxColorHex: -1,
+
+    // Sol üst FPS / Ping göstergesi (F3 ile açılıp kapanır)
+    perfHudVisible: true,
+    _perfHudEl: null,
+    _perfFpsEl: null,
+    _perfPingEl: null,
+    _fpsHudFrames: 0,
+    _fpsHudAccum: 0,
+    _fpsHudTimer: 0,
 
     // =========================================================
     // BAŞLATMA VE SAHNE KURULUMU
@@ -1794,6 +2027,7 @@
       this._ensureCombatFeedbackUI();
       this._ensureAttackCooldownUI();
       this._ensureDevBadge();
+      this._ensurePerfHud();
       this._ensureBuffHud();
       this._ensureNpcPromptUI();
       this._bindCustomizationUI();
@@ -1807,6 +2041,60 @@
       this._renderHearts();
       this._updateFirstPersonHeldItem();
       requestAnimationFrame((t) => this._loop(t));
+    },
+
+    _ensurePerfHud() {
+      this._perfHudEl = document.getElementById('perf-hud');
+      this._perfFpsEl = document.getElementById('perf-fps');
+      this._perfPingEl = document.getElementById('perf-ping');
+      this._applyPerfHudVisibility();
+      this._refreshPerfPingText();
+    },
+
+    _applyPerfHudVisibility() {
+      if (this._perfHudEl) {
+        this._perfHudEl.classList.toggle('hidden', !this.perfHudVisible);
+      }
+    },
+
+    _refreshPerfPingText() {
+      if (!this._perfPingEl) return;
+      const text = window.BLOK.Net?.getPingDisplayText?.() || 'Ping: -';
+      if (this._perfPingEl.textContent !== text) {
+        this._perfPingEl.textContent = text;
+      }
+    },
+
+    togglePerfHud() {
+      this.perfHudVisible = !this.perfHudVisible;
+      this._fpsHudFrames = 0;
+      this._fpsHudAccum = 0;
+      this._fpsHudTimer = 0;
+      this._applyPerfHudVisibility();
+      if (this.perfHudVisible) this._refreshPerfPingText();
+    },
+
+    _updatePerfHud(dt) {
+      if (!this.perfHudVisible) return;
+      if (dt > 1) {
+        // Sekme arka plandan döndüyse ölçümü sıfırla
+        this._fpsHudFrames = 0;
+        this._fpsHudAccum = 0;
+        return;
+      }
+      this._fpsHudFrames++;
+      this._fpsHudAccum += dt;
+      if (this._fpsHudAccum >= 1) {
+        const fps = Math.round(this._fpsHudFrames / this._fpsHudAccum);
+        this._fpsHudFrames = 0;
+        this._fpsHudAccum = 0;
+        if (this._perfFpsEl) this._perfFpsEl.textContent = `FPS: ${fps}`;
+      }
+      this._fpsHudTimer += dt;
+      if (this._fpsHudTimer >= 0.5) {
+        this._fpsHudTimer = 0;
+        this._refreshPerfPingText();
+      }
     },
 
     _isDevMode() {
@@ -1859,12 +2147,12 @@
         el.id = 'active-buffs-hud';
         Object.assign(el.style, {
           position: 'fixed',
-          bottom: '82px',
+          bottom: '148px',
           left: '50%',
           transform: 'translateX(-50%)',
           zIndex: '21',
           display: 'none',
-          gap: '8px',
+          gap: '6px',
           alignItems: 'center',
           pointerEvents: 'none'
         });
@@ -1885,7 +2173,7 @@
         el.id = 'npc-prompt';
         Object.assign(el.style, {
           position: 'fixed',
-          bottom: '154px',
+          bottom: '116px',
           left: '50%',
           transform: 'translateX(-50%)',
           zIndex: '21',
@@ -1893,8 +2181,9 @@
           backgroundColor: 'rgba(9, 13, 22, 0.9)',
           border: '2px solid #facc15',
           color: '#fef08a',
-          padding: '5px 14px',
-          fontSize: '12px',
+          padding: '3px 10px',
+          fontSize: '11px',
+          lineHeight: '1.25',
           fontWeight: '900',
           letterSpacing: '0.03em',
           boxShadow: '0 4px 14px rgba(0, 0, 0, 0.65)',
@@ -1909,11 +2198,14 @@
 
     _updateNpcPrompt() {
       if (!this.npcPromptEl) return;
-      if (!this.inMatch || !this.player.alive || this.player.spectator || this.shopOpen || this.inventoryOpen || this.chatOpen || this.paused || this.matchOver) {
-        this.npcPromptEl.style.display = 'none';
-        return;
+      let key = 'hidden';
+      let near = null;
+      if (this.inMatch && this.player.alive && !this.player.spectator && !this.shopOpen && !this.inventoryOpen && !this.chatOpen && !this.paused && !this.matchOver) {
+        near = this._findNearestNPC(4.0);
+        if (near) key = `${near.npc.type}|${near.npc.title}`;
       }
-      const near = this._findNearestNPC(4.0);
+      if (key === this._npcPromptKey) return;
+      this._npcPromptKey = key;
       if (!near) {
         this.npcPromptEl.style.display = 'none';
         return;
@@ -1946,9 +2238,16 @@
       }
 
       if (!this.inMatch || tags.length === 0) {
+        if (this._buffHudKey === 'hidden') return;
+        this._buffHudKey = 'hidden';
         this.buffHudEl.style.display = 'none';
         return;
       }
+
+      // Yalnızca yazı/renk gerçekten değiştiğinde DOM'u güncelle (her karede gereksiz yazma yapma)
+      const hudKey = tags.map((t) => `${t.text}|${t.color}|${t.border}`).join('||');
+      if (this._buffHudKey === hudKey) return;
+      this._buffHudKey = hudKey;
 
       this.buffHudEl.style.display = 'flex';
       this.buffHudEl.innerHTML = '';
@@ -1989,9 +2288,13 @@
       if (!this.devStatusBadgeEl) return;
 
       const devMode = this._isDevMode();
-      if (this.inMatch && devMode) {
+      const show = this.inMatch && devMode;
+      const key = show ? `show|${this.isFlying ? 'AÇIK' : 'KAPALI'}` : 'hide';
+      if (key === this._devBadgeKey) return;
+      this._devBadgeKey = key;
+      if (show) {
         const flightLabel = this.isFlying ? 'AÇIK' : 'KAPALI';
-        this.devStatusBadgeEl.textContent = `YETKİ AÇIK | Uçuş [F / Çift Boşluk]: ${flightLabel}`;
+        this.devStatusBadgeEl.textContent = `YETKİ AÇIK | Uçuş [Çift Boşluk]: ${flightLabel}`;
         this.devStatusBadgeEl.style.borderColor = this.isFlying ? '#22c55e' : '#facc15';
         this.devStatusBadgeEl.style.color = this.isFlying ? '#86efac' : '#fef08a';
         this.devStatusBadgeEl.classList.remove('hidden');
@@ -2128,16 +2431,16 @@
         meter = document.createElement('div');
         meter.id = 'attack-cooldown-meter';
         Object.assign(meter.style, {
-          position: 'fixed', bottom: '76px', left: '50%', transform: 'translateX(-50%)',
-          width: '126px', padding: '4px 6px', zIndex: '16', pointerEvents: 'none',
+          position: 'fixed', bottom: '82px', left: '50%', transform: 'translateX(-50%)',
+          width: '112px', padding: '3px 6px', zIndex: '16', pointerEvents: 'none',
           backgroundColor: 'rgba(9, 13, 22, 0.84)', border: '1px solid #64748b',
-          textAlign: 'center', fontSize: '10px', fontWeight: '900', letterSpacing: '0.08em', color: '#e2e8f0'
+          textAlign: 'center', fontSize: '9px', lineHeight: '1.1', fontWeight: '900', letterSpacing: '0.06em', color: '#e2e8f0'
         });
         const label = document.createElement('div');
         label.textContent = 'SALDIRI %100';
         label.id = 'attack-cooldown-text';
         const track = document.createElement('div');
-        Object.assign(track.style, { height: '5px', marginTop: '3px', backgroundColor: '#334155' });
+        Object.assign(track.style, { height: '4px', marginTop: '2px', backgroundColor: '#334155' });
         const fill = document.createElement('div');
         fill.id = 'attack-cooldown-fill';
         Object.assign(fill.style, { height: '100%', width: '100%', backgroundColor: '#22c55e', transition: 'width 45ms linear, background-color 80ms linear' });
@@ -2152,24 +2455,28 @@
     },
 
     _updateAttackCooldownUI() {
+      let percent;
+      let color;
+      let label;
       if (this.bowCharging) {
         const ratio = Math.max(0, Math.min(1, this.bowChargeTime / BOW_MAX_CHARGE_SECONDS));
-        const percent = Math.round(ratio * 100);
-        if (this.attackCooldownFillEl) {
-          this.attackCooldownFillEl.style.width = `${percent}%`;
-          this.attackCooldownFillEl.style.backgroundColor =
-            this.bowChargeTime < BOW_MIN_CHARGE_SECONDS ? '#ef4444' : (ratio >= 0.95 ? '#22c55e' : '#38bdf8');
-        }
-        if (this.attackCooldownTextEl) this.attackCooldownTextEl.textContent = `YAY %${percent}`;
-        return;
+        percent = Math.round(ratio * 100);
+        color = this.bowChargeTime < BOW_MIN_CHARGE_SECONDS ? '#ef4444' : (ratio >= 0.95 ? '#22c55e' : '#38bdf8');
+        label = `YAY %${percent}`;
+      } else {
+        const strength = Math.max(0, Math.min(1, this.attackCooldown));
+        percent = Math.round(strength * 100);
+        color = strength >= 0.9 ? '#22c55e' : (strength >= 0.55 ? '#facc15' : '#ef4444');
+        label = `SALDIRI %${percent}`;
       }
-      const strength = Math.max(0, Math.min(1, this.attackCooldown));
-      const percent = Math.round(strength * 100);
+      const key = `${label}|${color}`;
+      if (this._attackCooldownKey === key) return;
+      this._attackCooldownKey = key;
       if (this.attackCooldownFillEl) {
         this.attackCooldownFillEl.style.width = `${percent}%`;
-        this.attackCooldownFillEl.style.backgroundColor = strength >= 0.9 ? '#22c55e' : (strength >= 0.55 ? '#facc15' : '#ef4444');
+        this.attackCooldownFillEl.style.backgroundColor = color;
       }
-      if (this.attackCooldownTextEl) this.attackCooldownTextEl.textContent = `SALDIRI %${percent}`;
+      if (this.attackCooldownTextEl) this.attackCooldownTextEl.textContent = label;
     },
 
     _setRespawnOverlayVisible(visible, seconds = 5) {
@@ -2190,22 +2497,48 @@
 
     _initThree() {
       const canvas = document.getElementById('game-canvas');
-      this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      this.renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: false,
+        powerPreference: 'high-performance'
+      });
+      // Zayıf ekranlarda piksel oranını en fazla 1'de tut (adaptif ölçek yine düşürebilir)
+      this._maxPixelRatio = Math.min(window.devicePixelRatio || 1, 1);
+      this._resScale = 1;
+      this.renderer.setPixelRatio(this._maxPixelRatio);
       this.renderer.setSize(window.innerWidth, window.innerHeight);
 
+      // Gölge haritası tamamen kapalı: ek gölge geçişi ve gölge dokusu oluşturulmaz
+      this.renderer.shadowMap.enabled = false;
+      this.renderer.shadowMap.autoUpdate = false;
+
       this.scene = new THREE.Scene();
-      this.scene.background = new THREE.Color(0x7dd3fc);
-      this.scene.fog = new THREE.FogExp2(0x7dd3fc, 0.0052);
+      this.scene.background = new THREE.Color(0xbfe6ff);
+      this.scene.fog = new THREE.FogExp2(0xc4e6fb, 0.0048);
+
+      // Güneşli gökyüzü kubbesi (kamerayla birlikte hareket eder, ek çizim yükü yoktur)
+      this.skyDome = createSkyDome();
+      this.scene.add(this.skyDome);
 
       this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 260);
       this.camera.rotation.order = 'YXZ';
       this.scene.add(this.camera);
 
-      this.scene.add(new THREE.HemisphereLight(0xf0f9ff, 0x475569, 0.85));
-      const sun = new THREE.DirectionalLight(0xfffbeb, 0.65);
-      sun.position.set(50, 95, 40);
+      // Aydınlatma: gökyüzü/çim tonlu yarım küre ışığı + sıcak güneş + serin dolgu ışığı
+      this.scene.add(new THREE.HemisphereLight(0xe6f4ff, 0x5f6f52, 0.70));
+      const sun = new THREE.DirectionalLight(0xfff3d6, 0.95);
+      sun.position.copy(this.sunOffset);
+      sun.castShadow = false;
+      this.sunLight = sun;
+      this.sunTarget = new THREE.Object3D();
+      this.sunTarget.position.set(0, 0, 0);
+      this.scene.add(this.sunTarget);
+      sun.target = this.sunTarget;
       this.scene.add(sun);
+
+      const fill = new THREE.DirectionalLight(0x9cc8ff, 0.20);
+      fill.position.set(-40, 32, -46);
+      this.scene.add(fill);
 
       this.fpHandGroup = new THREE.Group();
       this.fpHandGroup.position.set(0.42, -0.38, -0.62);
@@ -2243,6 +2576,7 @@
       window.addEventListener('resize', () => {
         this.camera.aspect = window.innerWidth / window.innerHeight;
         this.camera.updateProjectionMatrix();
+        this.renderer.setPixelRatio(this._maxPixelRatio * this._resScale);
         this.renderer.setSize(window.innerWidth, window.innerHeight);
       });
     },
@@ -2251,8 +2585,13 @@
       const pCanvas = document.getElementById('preview-canvas');
       if (!pCanvas) return;
 
-      this.previewRenderer = new THREE.WebGLRenderer({ canvas: pCanvas, alpha: true, antialias: true });
-      this.previewRenderer.setSize(pCanvas.width, pCanvas.height);
+      this.previewRenderer = new THREE.WebGLRenderer({ canvas: pCanvas, alpha: true, antialias: false });
+      // false: canvas'ın görünen boyutunu CSS sınıfları belirlesin (çizim tamponu 160x210 kalır)
+      this.previewRenderer.setSize(pCanvas.width, pCanvas.height, false);
+      pCanvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+      pCanvas.addEventListener('webglcontextrestored', () => {
+        this.refreshPreviewCharacter();
+      });
 
       this.previewScene = new THREE.Scene();
       this.previewCamera = new THREE.PerspectiveCamera(42, pCanvas.width / pCanvas.height, 0.1, 20);
@@ -2272,12 +2611,39 @@
         this.previewDragging = false;
       });
       window.addEventListener('mousemove', (e) => {
-        if (!this.previewDragging || this.inMatch) return;
+        if (!this.previewDragging) return;
+        if (this.inMatch && !this.inventoryOpen) return;
         this.previewYaw += (e.clientX - this.previewLastX) * 0.015;
         this.previewLastX = e.clientX;
       });
 
+      // Envanterin ortadaki kutusu için 2B tuval (WebGL önizlemesi buraya kopyalanır)
+      const invCanvas = document.getElementById('inv-preview-canvas');
+      if (invCanvas) {
+        this.invPreviewCanvas = invCanvas;
+        this.invPreviewCtx = invCanvas.getContext('2d');
+        invCanvas.addEventListener('mousedown', (e) => {
+          if (!this.inMatch || !this.inventoryOpen) return;
+          this.previewDragging = true;
+          this.previewLastX = e.clientX;
+          e.preventDefault();
+        });
+      }
+
       this.refreshPreviewCharacter();
+    },
+
+    _renderPreviewFrame() {
+      if (!this.previewRenderer || !this.previewScene || !this.previewCamera) return;
+      if (this.previewRig && this.previewRig.root) {
+        // Lobi yeniden açıldığında karakterin sahnede ve görünür kaldığından emin ol
+        if (this.previewRig.root.parent !== this.previewScene) {
+          this.previewScene.add(this.previewRig.root);
+        }
+        this.previewRig.root.visible = true;
+        this.previewRig.root.rotation.y = this.previewYaw;
+      }
+      this.previewRenderer.render(this.previewScene, this.previewCamera);
     },
 
     refreshPreviewCharacter() {
@@ -2291,10 +2657,57 @@
       if (this.fpArmMesh && profile.custom && profile.custom.skin) {
         this.fpArmMesh.material.color.set(profile.custom.skin);
       }
+      const custom = profile.custom || { skin: '#ffdbac', hat: 'kisa_sac', face: 'klasik', shirt: '#334155', cape: true };
       const armorKey = normalizeArmorTier(this.armorTier);
-      this.previewRig = createCharacterMesh(profile.custom, getTeam(this.myTeam).hex, armorKey);
+      this.previewRig = createCharacterMesh(custom, getTeam(this.myTeam).hex, armorKey);
+      this.previewRig.root.visible = true;
       this.previewRig.root.rotation.y = this.previewYaw;
       this.previewScene.add(this.previewRig.root);
+      this._renderPreviewFrame();
+    },
+
+    _syncInventoryPreviewRig() {
+      if (!this.previewScene) return;
+      if (!this.previewRig) {
+        this.refreshPreviewCharacter();
+        return;
+      }
+      updateCharacterArmor(
+        this.previewRig,
+        normalizeArmorTier(this.armorTier),
+        getTeam(this.myTeam).hex
+      );
+      this.previewRig.root.visible = true;
+      if (this.previewRig.root.parent !== this.previewScene) {
+        this.previewScene.add(this.previewRig.root);
+      }
+    },
+
+    _renderInventoryPreview(dt = 0, force = false) {
+      if (!this.inventoryOpen || !this.inMatch || this.matchOver) return;
+      const ctx = this.invPreviewCtx;
+      const canvas = this.invPreviewCanvas;
+      if (!ctx || !canvas || !this.previewRenderer || !this.previewScene || !this.previewCamera) return;
+
+      let step = dt;
+      if (force) {
+        this._invPreviewTimer = 0;
+        step = 0;
+      } else {
+        this._invPreviewTimer += dt;
+        // En fazla ~30 FPS önizleme çiz: oyunu yormamak için her karede çizilmez
+        if (this._invPreviewTimer < 1 / 30) return;
+        step = this._invPreviewTimer;
+        this._invPreviewTimer = 0;
+      }
+
+      if (this.previewRig) {
+        if (!this.previewDragging) this.previewYaw += step * 0.6;
+        this.previewRig.root.rotation.y = this.previewYaw;
+      }
+      this.previewRenderer.render(this.previewScene, this.previewCamera);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(this.previewRenderer.domElement, 0, 0, canvas.width, canvas.height);
     },
 
     _bindCustomizationUI() {
@@ -2434,7 +2847,8 @@
       } catch (_) {}
       try {
         if (navigator.keyboard && navigator.keyboard.lock) {
-          await navigator.keyboard.lock(['ControlLeft', 'ControlRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD']);
+          // Ctrl tuşları kilitlenmez: Ctrl+W tarayıcı sekme kapatma uyarısı oluşmasın
+          await navigator.keyboard.lock(['KeyW', 'KeyA', 'KeyS', 'KeyD']);
         }
       } catch (_) {}
     },
@@ -2510,9 +2924,16 @@
       }
 
       window.addEventListener('keydown', (e) => {
+        // F3: sol üstteki FPS/Ping göstergesini aç/kapat
+        if (e.code === 'F3' && !e.repeat) {
+          e.preventDefault();
+          this.togglePerfHud();
+          return;
+        }
         if (!this.inMatch) return;
         if (this.chatOpen) return;
 
+        // Ctrl+W sekme kapatma kısayolunu engellemeye çalış (koşma artık Ctrl'e bağlı değil)
         if ((e.ctrlKey || e.metaKey) && e.code === 'KeyW') {
           e.preventDefault();
         }
@@ -2553,31 +2974,21 @@
 
         if (this.shopOpen || this.inventoryOpen || this.paused) return;
 
-        // Tüccarın yanında F de E gibi marketi açar. Tüccar yoksa F, yetkilide uçuş içindir.
+        // Tüccarın yanında F de E gibi marketi açar (uçuş ile ilgisi yoktur).
         if (e.code === 'KeyF' && !e.repeat) {
           const nearNpc = this._findNearestNPC(4.0);
           if (nearNpc) {
             e.preventDefault();
             this.openShop(nearNpc.npc.type, nearNpc.npc);
-            return;
-          }
-          if (this._isDevMode() && this.player.alive && !this.player.spectator && !this.matchOver) {
-            e.preventDefault();
-            this.isFlying = !this.isFlying;
-            if (this.isFlying) {
-              this.player.vy = 0;
-              this.player.onGround = false;
-            }
-            this._updateDevBadge();
           }
           return;
         }
 
-        // Geliştirici Modu (/yetki77) içinde 350ms içinde Çift Boşluk (Space) ile Uçuş Modu aç/kapat
+        // Geliştirici Modu (/yetki77) içinde uçuş YALNIZCA 300ms içinde Çift Boşluk (Space) ile aç/kapat
         if (e.code === 'Space' && !e.repeat && !this.keys['Space']) {
           if (this._isDevMode() && this.player.alive && !this.player.spectator && !this.matchOver) {
             const now = performance.now();
-            if (now - this.lastSpaceTapTime <= 350) {
+            if (this.lastSpaceTapTime > 0 && now - this.lastSpaceTapTime <= 300) {
               this.isFlying = !this.isFlying;
               this.lastSpaceTapTime = 0;
               if (this.isFlying) {
@@ -2603,18 +3014,8 @@
           this.isZooming = true;
         }
 
-        if (e.code === 'KeyW' && !this.keys['KeyW']) {
-          const now = performance.now();
-          if (now - this.lastWTapTime < 280) {
-            this.isSprinting = true;
-          }
-          this.lastWTapTime = now;
-        }
-
-        if (e.code === 'ControlLeft' || e.code === 'ControlRight') {
-          this.isSprinting = true;
-        }
-
+        // Koşma Ctrl'e veya çift W'ye bağlı değildir: W basılı tutulurken _updateLocalPlayer içinde
+        // otomatik olarak açılır (Ctrl+W tarayıcı sekme kapatma uyarısını tetiklemesin diye).
         if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
           this.isSneaking = true;
           this.isSprinting = false;
@@ -2636,9 +3037,6 @@
       window.addEventListener('keyup', (e) => {
         if (e.code === 'KeyC') {
           this.isZooming = false;
-        }
-        if (e.code === 'KeyW') {
-          this.isSprinting = false;
         }
         if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
           this.isSneaking = false;
@@ -2749,6 +3147,19 @@
       this.inventoryOpen = false;
       this.chatOpen = false;
       this.isFlying = false;
+      this.lastSpaceTapTime = 0;
+      // Önceki maçtan / lobiden kalan sohbet ve sistem mesajlarını temizle
+      const chatMessagesEl = document.getElementById('chat-messages');
+      if (chatMessagesEl) chatMessagesEl.innerHTML = '';
+      const chatInputBoxEl = document.getElementById('chat-input-box');
+      if (chatInputBoxEl) chatInputBoxEl.classList.add('hidden');
+      const chatInputEl = document.getElementById('chat-input');
+      if (chatInputEl) chatInputEl.value = '';
+      this._matchElapsed = 0;
+      this._perfAccum = 0;
+      this._perfFrames = 0;
+      this._perfSlow = 0;
+      this._lastNetSnapshot = null;
       this.prevDevMode = this._isDevMode();
       this.activeShopCategory = 'bloklar';
       this.buffs = { speed: 0, jump: 0, trapSlow: 0 };
@@ -2759,6 +3170,14 @@
       this._setRespawnOverlayVisible(false);
       this._updateDevBadge();
       this._updateBuffHud();
+
+      // FPS/Ping göstergesini yeni maç için sıfırla
+      this._fpsHudFrames = 0;
+      this._fpsHudAccum = 0;
+      this._fpsHudTimer = 0;
+      if (this._perfFpsEl) this._perfFpsEl.textContent = 'FPS: --';
+      this._applyPerfHudVisibility();
+      this._refreshPerfPingText();
 
       document.getElementById('lobby-screen')?.classList.add('hidden');
       document.getElementById('end-screen')?.classList.add('hidden');
@@ -2847,6 +3266,14 @@
       this.inventoryOpen = false;
       this.chatOpen = false;
       this.isFlying = false;
+      this.lastSpaceTapTime = 0;
+      // Lobiye dönüşte zırh/yeniden doğuş durumunu sıfırla; yeni maç temiz başlasın
+      this.armorTier = 0;
+      this.armor = 'leather';
+      if (this.player) {
+        this.player.spectator = false;
+        this.player.alive = true;
+      }
       this.buffs = { speed: 0, jump: 0, trapSlow: 0 };
       this.lastAttackerId = null;
       this.lastAttackerTime = 0;
@@ -2855,6 +3282,15 @@
       this._updateDevBadge();
       this._updateBuffHud();
       this._updateNpcPrompt();
+
+      // Eski maça ait sohbet / sistem mesajlarını (ör. "[Sistem] Boşluğa düştün!") temizle
+      const chatMessagesEl = document.getElementById('chat-messages');
+      if (chatMessagesEl) chatMessagesEl.innerHTML = '';
+      const chatInputBoxEl = document.getElementById('chat-input-box');
+      if (chatInputBoxEl) chatInputBoxEl.classList.add('hidden');
+      const chatInputEl = document.getElementById('chat-input');
+      if (chatInputEl) chatInputEl.value = '';
+      this._npcPromptKey = 'hidden';
 
       if (this.damageVignetteEl) this.damageVignetteEl.style.opacity = '0';
       if (this.hitmarkerEl) this.hitmarkerEl.style.opacity = '0';
@@ -2886,17 +3322,22 @@
         window.BLOK.Net.inMatch = false;
         window.BLOK.Net.renderLobbyPlayers();
       }
+      // Lobi görünür olduktan sonra önizlemeyi sıfırla ve aynı karede yeniden çiz (karanlık/boş kalmasın)
+      this.previewYaw = 0.45;
+      this.previewDragging = false;
       this.refreshPreviewCharacter();
+      this._renderPreviewFrame();
     },
 
     _spawnLocalPlayer() {
-      const sp = window.BLOK.Map?.spawns?.[this.myTeam] || { x: 0, y: 1.1, z: 43.5, yaw: 0 };
+      const sp = window.BLOK.Map?.spawns?.[this.myTeam] || { x: 0, y: 1.1, z: 67.5, yaw: 0 };
       this.player.x = sp.x;
       this.player.y = sp.y + 0.05;
       this.player.z = sp.z;
       this.player.vx = 0;
       this.player.vy = 0;
       this.player.vz = 0;
+      this.player.fallPeakY = this.player.y;
       this.player.yaw = sp.yaw || 0;
       this.player.pitch = 0;
       this.player.hp = this.player.maxHp;
@@ -2909,6 +3350,7 @@
       this._setRespawnOverlayVisible(false);
       this._renderHearts();
       if (this.fpHandGroup) this.fpHandGroup.visible = true;
+      this._updateFirstPersonHeldItem();
       if (this.localRig && this.localRig.root) {
         this.localRig.root.visible = true;
         this.localRig.root.position.set(this.player.x, this.player.y, this.player.z);
@@ -3041,7 +3483,7 @@
           p.respawnTimer -= dt;
           this._setRespawnOverlayVisible(true, p.respawnTimer);
 
-          const sp = window.BLOK.Map?.spawns?.[this.myTeam] || { x: 0, y: 1, z: 43.5 };
+          const sp = window.BLOK.Map?.spawns?.[this.myTeam] || { x: 0, y: 1, z: 67.5 };
           const angle = performance.now() * 0.0005;
           this.camera.position.set(
             sp.x + Math.cos(angle) * 14,
@@ -3099,9 +3541,11 @@
       if (len > 0) {
         forward /= len;
         strafe /= len;
-      } else {
-        this.isSprinting = false;
       }
+
+      // Otomatik koşu: Ctrl veya çift W gerekmez. W basılıyken, geri gidilmiyorken ve eğilmiyorken koşulur.
+      const wantAutoSprint = !lockedInput && !this.isSneaking && !this.keys['KeyS'] && Boolean(this.keys['KeyW']) && forward > 0.1;
+      this.isSprinting = wantAutoSprint;
 
       const sinY = Math.sin(p.yaw);
       const cosY = Math.cos(p.yaw);
@@ -3141,12 +3585,16 @@
         }
 
         if (p.y < -15) {
-          const sp = window.BLOK.Map?.spawns?.[this.myTeam] || { x: 0, y: 1.1, z: 43.5 };
+          const sp = window.BLOK.Map?.spawns?.[this.myTeam] || { x: 0, y: 1.1, z: 67.5 };
           p.x = sp.x;
           p.y = sp.y + 4.5;
           p.z = sp.z;
           p.vy = 0;
+          p.fallPeakY = p.y;
         }
+
+        // İzleyici/uçuşta düşme birikmez
+        p.fallPeakY = p.y;
 
         const eyeH = this.isSneaking ? 1.42 : 1.58;
         this.camera.position.set(p.x + shakeOffsetX, p.y + eyeH + shakeOffsetY, p.z);
@@ -3186,6 +3634,7 @@
       // Merdiven tırmanma ve zıplama / yerçekimi
       const onLadder = this._isTouchingLadder(p.x, p.y, p.z);
       if (onLadder) {
+        p.fallPeakY = p.y;
         if (!lockedInput && (this.keys['Space'] || this.keys['KeyW'])) {
           p.vy = 4.6;
         } else if (this.isSneaking) {
@@ -3207,13 +3656,16 @@
       // Boşluğa düşme kontrolü
       if (p.y < -15) {
         if (devMode) {
-          const sp = window.BLOK.Map?.spawns?.[this.myTeam] || { x: 0, y: 1.1, z: 43.5 };
+          const sp = window.BLOK.Map?.spawns?.[this.myTeam] || { x: 0, y: 1.1, z: 67.5 };
           p.x = sp.x;
           p.y = sp.y + 4.5;
           p.z = sp.z;
           p.vy = 0;
+          p.fallPeakY = p.y;
         } else {
-          this.killLocalPlayer('Boşluğa düştün!');
+          // Haritanın altına düşmek kuralı değiştirmez: düşüş yüksekliğine göre hasar yine uygulanır
+          this._applyFallDamage(p.fallPeakY - p.y, 'Boşluğa düştün!');
+          if (p.alive) this.killLocalPlayer('Boşluğa düştün!');
           return;
         }
       }
@@ -3311,10 +3763,26 @@
       return false;
     },
 
+    // Düşme hasarı: 3 bloktan kısa düşüşlerde hasar yok; sonrasında her blok için 1 can.
+    // Yükseklik arttıkça hasar artar. Su/boşluk gibi özel bir muafiyet yoktur.
+    _applyFallDamage(fallDistance, deathText = 'Yüksekten düştün!') {
+      if (!(fallDistance > 3)) return 0;
+      const rawDamage = fallDistance - 3;
+      this.takeDamage(rawDamage, null, '', null, deathText);
+      return rawDamage;
+    },
+
     _moveWithCollision(dt, isFlying) {
       const p = this.player;
       const wasOnGround = p.onGround;
       const prevVy = p.vy;
+
+      // Düşüş yüksekliğini ölçmek için havadayken ulaşılan en yüksek noktayı takip et
+      if (isFlying) {
+        p.fallPeakY = p.y;
+      } else if (wasOnGround || p.y > p.fallPeakY) {
+        p.fallPeakY = p.y;
+      }
 
       const nextX = p.x + p.vx * dt;
       if (!this._collidesAABB(nextX, p.y, p.z)) {
@@ -3338,10 +3806,18 @@
         if (p.vy < 0 && !isFlying) {
           p.onGround = true;
           p.y = Math.floor(p.y + 0.05);
-          if (!wasOnGround && prevVy < -5.5) {
-            this.landingDip = Math.min(0.16, Math.abs(prevVy) * 0.01);
-            window.BLOK.Audio?.playStep?.();
+          if (!wasOnGround) {
+            // Yere iniş: düşülen yüksekliğe göre düşme hasarı
+            const fallDistance = p.fallPeakY - p.y;
+            if (fallDistance > 3) {
+              this._applyFallDamage(fallDistance);
+            }
+            if (prevVy < -5.5) {
+              this.landingDip = Math.min(0.16, Math.abs(prevVy) * 0.01);
+              window.BLOK.Audio?.playStep?.();
+            }
           }
+          p.fallPeakY = p.y;
         }
         p.vy = 0;
       }
@@ -3350,7 +3826,7 @@
     // =========================================================
     // 8. HASAR ALMA/VERME GERİ BİLDİRİMLERİ, RAYCAST, BLOK KIRMA/KOYMA
     // =========================================================
-    takeDamage(amount, knockback = null, attackerName = '', attackerId = null) {
+    takeDamage(amount, knockback = null, attackerName = '', attackerId = null, deathText = '') {
       if (!this.inMatch || this.matchOver) return;
       const p = this.player;
       if (!p.alive || p.spectator) return;
@@ -3393,7 +3869,7 @@
       }
 
       if (p.hp <= 0) {
-        this.killLocalPlayer(attackerName ? `${attackerName} tarafından elendin!` : 'Öldün!');
+        this.killLocalPlayer(deathText || (attackerName ? `${attackerName} tarafından elendin!` : 'Öldün!'));
       }
     },
 
@@ -3579,6 +4055,55 @@
         pt.mesh.scale.set(s, s, s);
       }
 
+      // Patlama efektleri: kısa süreli parlama + az sayıda kıvılcım, bitince tamamen temizlenir
+      for (let i = this.explosionEffects.length - 1; i >= 0; i--) {
+        const fx = this.explosionEffects[i];
+        fx.age += dt;
+
+        if (fx.sprite) {
+          const flashRatio = Math.min(1, fx.age / EXPLOSION_FLASH_DURATION);
+          const flashScale = (0.9 + 3.6 * Math.sqrt(flashRatio)) * fx.strength;
+          fx.sprite.scale.set(flashScale, flashScale, 1);
+          fx.spriteMat.opacity = Math.max(0, 1 - flashRatio) * 0.95;
+          if (fx.age >= EXPLOSION_FLASH_DURATION) {
+            this.scene.remove(fx.sprite);
+            fx.spriteMat.dispose();
+            fx.sprite = null;
+            fx.spriteMat = null;
+          }
+        }
+
+        const remain = Math.max(0, 1 - fx.age / EXPLOSION_DURATION);
+        const drag = Math.max(0, 1 - 1.8 * dt);
+        const pos = fx.positions;
+        const vel = fx.velocities;
+        for (let p = 0; p < EXPLOSION_SPARK_COUNT; p++) {
+          const i3 = p * 3;
+          vel[i3 + 1] -= 9.5 * dt;
+          vel[i3] *= drag;
+          vel[i3 + 2] *= drag;
+          pos[i3] += vel[i3] * dt;
+          pos[i3 + 1] += vel[i3 + 1] * dt;
+          pos[i3 + 2] += vel[i3 + 2] * dt;
+        }
+        fx.geo.attributes.position.needsUpdate = true;
+        fx.pointsMat.opacity = remain;
+        fx.pointsMat.size = fx.baseSize * (0.55 + 0.45 * remain);
+
+        if (fx.age >= EXPLOSION_DURATION) {
+          if (fx.sprite) {
+            this.scene.remove(fx.sprite);
+            fx.spriteMat.dispose();
+            fx.sprite = null;
+            fx.spriteMat = null;
+          }
+          this.scene.remove(fx.points);
+          fx.geo.dispose();
+          fx.pointsMat.dispose();
+          this.explosionEffects.splice(i, 1);
+        }
+      }
+
       for (let i = this.damagePopups.length - 1; i >= 0; i--) {
         const pop = this.damagePopups[i];
         pop.life -= dt;
@@ -3603,7 +4128,12 @@
         if (!slot) continue;
         const def = ITEM_DEFS[slot.id];
         if (def && def.category === 'resource') {
-          window.BLOK.Map?.spawnDroppedItem?.(slot.id, slot.count, p.x, p.y + 0.5, p.z);
+          const drop = window.BLOK.Map?.spawnDroppedItem?.(slot.id, slot.count, p.x, p.y + 0.5, p.z);
+          if (drop) {
+            drop.netDropId = `${window.BLOK.Net?.localId || 'p'}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+            // Ölünce düşen kaynaklar diğer oyunculara da gitsin
+            window.BLOK.Net?.sendItemDrop?.(drop.netDropId, slot.id, slot.count, drop.x, drop.y, drop.z);
+          }
           this.inventory[i] = null;
         } else if (def && def.category === 'sword' && slot.id !== 'wood_sword') {
           this.inventory[i] = null;
@@ -3625,6 +4155,7 @@
       }
       this.resetInputs();
       this._renderHotbar();
+      this._updateFirstPersonHeldItem();
       this._renderHearts();
 
       const bedAlive = Boolean(window.BLOK.Map?.beds?.[this.myTeam]?.alive);
@@ -3652,9 +4183,9 @@
       const mapObj = window.BLOK.Map;
       if (!mapObj || !this.camera) return null;
 
-      const origin = new THREE.Vector3();
+      const origin = _rayOrigin;
       this.camera.getWorldPosition(origin);
-      const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion).normalize();
+      const dir = _rayDir.set(0, 0, -1).applyQuaternion(this.camera.quaternion).normalize();
 
       // 3D DDA (Amanatides-Woo) tam eksenel ızgara ışın taraması
       let bx = Math.floor(origin.x);
@@ -3732,11 +4263,13 @@
       const holdingBlock = Boolean(held && ITEM_DEFS[held.id]?.category === 'block');
 
       if (hit && (!hit.block.isMapBlock || hit.block.isBed || holdingBlock)) {
+        const colorHex = (!hit.block.isMapBlock || hit.block.isBed) ? 0x0f172a : 0xfacc15;
         this.selBoxMesh.visible = true;
         this.selBoxMesh.position.set(hit.x + 0.5, hit.y + 0.5, hit.z + 0.5);
-        this.selBoxMesh.material.color.setHex(
-          (!hit.block.isMapBlock || hit.block.isBed) ? 0x0f172a : 0xfacc15
-        );
+        if (this._selBoxColorHex !== colorHex) {
+          this._selBoxColorHex = colorHex;
+          this.selBoxMesh.material.color.setHex(colorHex);
+        }
       } else {
         this.selBoxMesh.visible = false;
       }
@@ -4056,16 +4589,29 @@
 
         ensureExtraBlockMaterials();
         const blockToPlace = def.blockType === 'wool' ? `wool_${this.myTeam}` : def.blockType;
+
+        // TNT bir blok olarak değil, bomba gibi davranan ayrı bir nesne olarak yerleştirilir:
+        // böylece patlama süresince kırılamaz, altındaki blok gidince yerçekimiyle düşer.
+        const occupiedByTnt = this.primedTnts.some((t) =>
+          Math.floor(t.x) === tx && Math.floor(t.y) === ty && Math.floor(t.z) === tz
+        );
+        if (occupiedByTnt) return; // hazır TNT'nin içine blok/TNT konamaz
+
+        if (blockToPlace === 'tnt') {
+          if (window.BLOK.Map?.getBlock?.(tx, ty, tz)) return; // dolu hücreye koyma
+          this.swingTimer = 1.0;
+          window.BLOK.Audio?.playPlace?.();
+          this._consumeSlot(this.selectedSlot, 1);
+          this._registerPrimedTnt(tx, ty, tz, window.BLOK.Net?.localId || 'local');
+          window.BLOK.Net?.sendTntPlace?.(tx, ty, tz);
+          return;
+        }
+
         if (window.BLOK.Map?.placeBlock?.(tx, ty, tz, blockToPlace, false)) {
           this.swingTimer = 1.0;
           window.BLOK.Audio?.playPlace?.();
           this._consumeSlot(this.selectedSlot, 1);
           window.BLOK.Net?.sendBlockPlace?.(tx, ty, tz, blockToPlace);
-
-          if (blockToPlace === 'tnt') {
-            this._registerPrimedTnt(tx, ty, tz, window.BLOK.Net?.localId || 'local');
-            window.BLOK.Net?.sendTntPlace?.(tx, ty, tz);
-          }
         }
       }
     },
@@ -4092,7 +4638,7 @@
       const spawnY = origin.y - 0.16 + dir.y * 0.45;
       const spawnZ = origin.z + dir.z * 0.65;
 
-      const drop = window.BLOK.Map?.spawnDroppedItem?.(itemId, dropCount, spawnX, spawnY, spawnZ);
+      const drop = window.BLOK.Map?.spawnDroppedItem?.(itemId, dropCount, spawnX, spawnY, spawnZ, this.myTeam);
       if (drop) {
         drop.pickupDelay = 1.2;
         drop.isThrown = true;
@@ -4101,7 +4647,20 @@
         drop.vz = dir.z * 6.8;
         drop.netDropId = `${window.BLOK.Net?.localId || 'p'}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
-        window.BLOK.Net?.sendItemDrop?.(drop.netDropId, itemId, dropCount, drop.x, drop.y, drop.z);
+        window.BLOK.Net?.sendItemDrop?.(
+          drop.netDropId,
+          itemId,
+          dropCount,
+          drop.x,
+          drop.y,
+          drop.z,
+          drop.vx,
+          drop.vy,
+          drop.vz,
+          true,
+          drop.pickupDelay,
+          this.myTeam
+        );
       }
     },
 
@@ -4155,18 +4714,41 @@
     },
 
     _registerPrimedTnt(x, y, z, ownerId) {
-      this.primedTnts.push({ x, y, z, ownerId, timer: 2.5 });
+      const baseMat = (window.BLOK.Materials && window.BLOK.Materials.tnt) ||
+        new THREE.MeshLambertMaterial({ color: 0xdc2626 });
+      let mesh = null;
+      if (this.scene) {
+        mesh = new THREE.Mesh(TNT_BOX_GEO, baseMat);
+        mesh.position.set(x + 0.5, y + 0.5, z + 0.5);
+        mesh.castShadow = false;
+        mesh.receiveShadow = false;
+        this.scene.add(mesh);
+      }
+      this.primedTnts.push({
+        x, y, z, ownerId,
+        timer: 2.5,
+        totalTime: 2.5,
+        vy: 0,
+        mesh,
+        baseMat,
+        flashMat: getTntFlashMaterials(),
+        flashing: false,
+        flashClock: 0
+      });
     },
 
     onRemoteTntPlace(msg) {
-      window.BLOK.Map?.placeBlock?.(msg.x, msg.y, msg.z, 'tnt', false);
       this._registerPrimedTnt(msg.x, msg.y, msg.z, msg.ownerId || 'remote');
     },
 
     onTntBlast(msg) {
+      if (!msg) return;
+      // Hasar yarıçapı ağ paketiyle gelen yarıçaptır (TNT: 3.5, ateş topu: 2.5).
+      // Yarıçap gelmezse (ör. yerel TNT çağrısı) TNT'nin varsayılan 3.5 blok yarıçapı kullanılır.
+      const radius = Number.isFinite(msg.radius) && msg.radius > 0 ? msg.radius : 3.5;
       const dist = Math.hypot(this.player.x - (msg.x + 0.5), this.player.y - (msg.y + 0.5), this.player.z - (msg.z + 0.5));
-      if (dist < 4.5 && this.player.alive && !this.player.spectator) {
-        const power = (1 - dist / 4.5);
+      if (dist < radius && this.player.alive && !this.player.spectator) {
+        const power = (1 - dist / radius);
         const dx = this.player.x - (msg.x + 0.5);
         const dz = this.player.z - (msg.z + 0.5);
         const d = Math.max(0.1, Math.hypot(dx, dz));
@@ -4176,6 +4758,75 @@
           z: (dz / d) * power * 10
         }, 'TNT Patlaması');
       }
+    },
+
+    // TNT ve ateş topu patlamalarında kısa süreli görsel efekt (parlama + kıvılcımlar)
+    spawnExplosionEffect(cx, cy, cz, radius = 3.5) {
+      if (!this.scene || typeof THREE === 'undefined') return;
+      const strength = Math.max(0.75, Math.min(1.35, (radius || 3.5) / 3.5));
+      const n = EXPLOSION_SPARK_COUNT;
+      const positions = new Float32Array(n * 3);
+      const colors = new Float32Array(n * 3);
+      const velocities = new Float32Array(n * 3);
+      const color = new THREE.Color();
+
+      for (let i = 0; i < n; i++) {
+        const i3 = i * 3;
+        positions[i3] = cx + (Math.random() - 0.5) * 0.4;
+        positions[i3 + 1] = cy + (Math.random() - 0.5) * 0.4;
+        positions[i3 + 2] = cz + (Math.random() - 0.5) * 0.4;
+
+        const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.5;
+        const speed = (2.1 + Math.random() * 4.0) * strength;
+        velocities[i3] = Math.cos(angle) * speed;
+        velocities[i3 + 1] = (1.2 + Math.random() * 2.8) * strength;
+        velocities[i3 + 2] = Math.sin(angle) * speed;
+
+        color.setHex(EXPLOSION_SPARK_COLORS[i % EXPLOSION_SPARK_COLORS.length]);
+        colors[i3] = color.r;
+        colors[i3 + 1] = color.g;
+        colors[i3 + 2] = color.b;
+      }
+
+      const glowTex = getExplosionGlowTexture();
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const pointsMat = new THREE.PointsMaterial({
+        map: glowTex,
+        size: 0.38 * strength,
+        vertexColors: true,
+        transparent: true,
+        opacity: 1,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        sizeAttenuation: true
+      });
+      const points = new THREE.Points(geo, pointsMat);
+      points.frustumCulled = false;
+      this.scene.add(points);
+
+      const spriteMat = new THREE.SpriteMaterial({
+        map: glowTex,
+        color: 0xffc44d,
+        transparent: true,
+        opacity: 0.95,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const sprite = new THREE.Sprite(spriteMat);
+      sprite.position.set(cx, cy, cz);
+      sprite.scale.set(strength, strength, 1);
+      this.scene.add(sprite);
+
+      this.explosionEffects.push({
+        points, sprite, spriteMat, geo, pointsMat,
+        positions, velocities,
+        strength,
+        baseSize: 0.38 * strength,
+        age: 0
+      });
     },
 
     _clearBlastRadiusPreservingGlass(cx, cy, cz, radius) {
@@ -4256,16 +4907,74 @@
     },
 
     _updateEntities(dt) {
+      const mapObj = window.BLOK.Map;
       for (let i = this.primedTnts.length - 1; i >= 0; i--) {
         const tnt = this.primedTnts[i];
         tnt.timer -= dt;
-        if (tnt.timer <= 0) {
+
+        // Altındaki blok kırılınca/yok olunca TNT yerçekimiyle düşer
+        if (mapObj) {
+          tnt.vy -= 24 * dt;
+          let newY = tnt.y + tnt.vy * dt;
+          if (tnt.vy <= 0) {
+            const colX = Math.floor(tnt.x);
+            const colZ = Math.floor(tnt.z);
+            const fromCell = Math.floor(tnt.y - 0.0001);
+            const toCell = Math.floor(newY - 0.0001);
+            for (let cy = fromCell; cy >= toCell; cy--) {
+              if (mapObj.hasSolidAt(colX, cy, colZ)) {
+                const top = cy + 1;
+                if (tnt.y >= top - 0.001 && newY <= top) {
+                  newY = top;
+                  tnt.vy = 0;
+                }
+                break;
+              }
+            }
+          }
+          tnt.y = newY;
+        }
+
+        // Haritanın altına düşen TNT kaybolur
+        if (tnt.y < -18) {
+          if (tnt.mesh) this.scene.remove(tnt.mesh);
           this.primedTnts.splice(i, 1);
-          window.BLOK.Map?.removeBlock?.(tnt.x, tnt.y, tnt.z);
-          this._clearBlastRadiusPreservingGlass(tnt.x + 0.5, tnt.y + 0.5, tnt.z + 0.5, 3.5);
+          continue;
+        }
+
+        if (tnt.timer <= 0) {
+          const bx = tnt.x, by = tnt.y, bz = tnt.z;
+          if (tnt.mesh) this.scene.remove(tnt.mesh);
+          this.primedTnts.splice(i, 1);
+
+          // Yakındaki diğer hazır TNT'leri de zincirleme ateşle
+          for (let j = 0; j < this.primedTnts.length; j++) {
+            const other = this.primedTnts[j];
+            const od = Math.hypot(other.x - bx, other.y - by, other.z - bz);
+            if (od <= 3.5 && other.timer > 0.12) other.timer = 0.12;
+          }
+
+          this._clearBlastRadiusPreservingGlass(bx + 0.5, by + 0.5, bz + 0.5, 3.5);
+          this.spawnExplosionEffect(bx + 0.5, by + 0.5, bz + 0.5, 3.5);
           window.BLOK.Audio?.playBlast?.();
-          window.BLOK.Net?.sendTntBlast?.(tnt.x + 0.5, tnt.y + 0.5, tnt.z + 0.5, 3.5);
-          this.onTntBlast({ x: tnt.x, y: tnt.y, z: tnt.z });
+          window.BLOK.Net?.sendTntBlast?.(bx + 0.5, by + 0.5, bz + 0.5, 3.5);
+          this.onTntBlast({ x: bx, y: by, z: bz });
+          continue;
+        }
+
+        if (tnt.mesh) {
+          tnt.mesh.position.set(tnt.x + 0.5, tnt.y + 0.5, tnt.z + 0.5);
+
+          // Yanıp sönme: süre azaldıkça hızlanan uyarı
+          const progress = Math.max(0, Math.min(1, 1 - tnt.timer / tnt.totalTime));
+          const period = 0.42 - 0.26 * progress;
+          tnt.flashClock += dt;
+          const flashOn = (tnt.flashClock % period) < period * 0.5;
+          if (flashOn !== tnt.flashing) {
+            tnt.flashing = flashOn;
+            tnt.mesh.material = flashOn ? tnt.flashMat : tnt.baseMat;
+          }
+          tnt.mesh.scale.setScalar(flashOn ? 1.06 : 1.0);
         }
       }
 
@@ -4357,6 +5066,7 @@
         if (hit) {
           if (pr.type === 'fireball') {
             this._clearBlastRadiusPreservingGlass(pr.x, pr.y, pr.z, 2.5);
+            this.spawnExplosionEffect(pr.x, pr.y, pr.z, 2.5);
             window.BLOK.Audio?.playBlast?.();
             window.BLOK.Net?.sendTntBlast?.(pr.x, pr.y, pr.z, 2.5);
           } else if (pr.type === 'ender_pearl' && hitSolid && this.player.alive && !this.player.spectator) {
@@ -4369,6 +5079,7 @@
             this.player.vx = 0;
             this.player.vy = 0;
             this.player.vz = 0;
+            this.player.fallPeakY = this.player.y;
             window.BLOK.Audio?.playPickup?.();
             this.takeDamage(2, null, 'Ender İncisi');
           }
@@ -4379,6 +5090,9 @@
     },
 
     _clearEntities() {
+      for (let i = this.primedTnts.length - 1; i >= 0; i--) {
+        if (this.primedTnts[i].mesh) this.scene.remove(this.primedTnts[i].mesh);
+      }
       this.primedTnts.length = 0;
       for (let i = this.projectiles.length - 1; i >= 0; i--) {
         this.scene.remove(this.projectiles[i].mesh);
@@ -4390,6 +5104,16 @@
         this.hitParticles[i].mesh.material.dispose();
       }
       this.hitParticles.length = 0;
+
+      for (let i = this.explosionEffects.length - 1; i >= 0; i--) {
+        const fx = this.explosionEffects[i];
+        if (fx.points && fx.points.parent) fx.points.parent.remove(fx.points);
+        if (fx.sprite && fx.sprite.parent) fx.sprite.parent.remove(fx.sprite);
+        fx.geo.dispose();
+        fx.pointsMat.dispose();
+        if (fx.spriteMat) fx.spriteMat.dispose();
+      }
+      this.explosionEffects.length = 0;
 
       for (let i = this.damagePopups.length - 1; i >= 0; i--) {
         this.scene.remove(this.damagePopups[i].sprite);
@@ -4557,16 +5281,16 @@
           const badge = document.createElement('span');
           badge.style.display = 'inline-flex';
           badge.style.alignItems = 'center';
-          badge.style.gap = '5px';
+          badge.style.gap = '4px';
           badge.style.fontWeight = '900';
-          badge.style.fontSize = '12px';
+          badge.style.fontSize = '11px';
           badge.style.color = COST_COLORS[resId];
 
           const img = document.createElement('img');
           img.src = getItemIconSrc(resId);
           img.alt = COST_LABELS[resId];
-          img.style.width = '18px';
-          img.style.height = '18px';
+          img.style.width = '14px';
+          img.style.height = '14px';
           img.style.imageRendering = 'pixelated';
 
           const txt = document.createElement('span');
@@ -4757,9 +5481,16 @@
           try { document.exitPointerLock(); } catch (_) {}
         }
         invModal?.classList.remove('hidden');
+        this._syncInventoryPreviewRig();
         this._renderInventoryModal();
+        this.previewDragging = false;
+        this._invPreviewTimer = 0;
+        this._renderInventoryPreview(0, true);
       } else {
         invModal?.classList.add('hidden');
+        // Envanter kapanınca önizleme çizimi tamamen durur
+        this.previewDragging = false;
+        this._invPreviewTimer = 0;
         if (!this.shopOpen && !this.chatOpen && !this.paused) {
           this._requestPointerLockSafe();
         }
@@ -4915,7 +5646,7 @@
         const active = i === this.selectedSlot;
 
         const el = document.createElement('div');
-        el.className = `hotbar-slot w-12 h-12 border-2 flex flex-col items-center justify-center relative select-none ${
+        el.className = `hotbar-slot w-9 h-9 border-2 flex flex-col items-center justify-center relative select-none ${
           active ? 'active border-amber-400 bg-slate-800/95 scale-105' : 'border-slate-700 bg-slate-950/85'
         }`;
 
@@ -4928,15 +5659,15 @@
           const iconImg = document.createElement('img');
           iconImg.src = getItemIconSrc(slot.id);
           iconImg.alt = def.name;
-          iconImg.style.width = '28px';
-          iconImg.style.height = '28px';
+          iconImg.style.width = '24px';
+          iconImg.style.height = '24px';
           iconImg.style.imageRendering = 'pixelated';
           iconImg.style.pointerEvents = 'none';
           el.appendChild(iconImg);
 
           if (slot.count > 1) {
             const cnt = document.createElement('span');
-            cnt.className = 'slot-count absolute bottom-0.5 right-1 text-[10px] font-black text-white';
+            cnt.className = 'slot-count absolute bottom-0.5 right-1 text-[9px] font-black text-white';
             cnt.textContent = String(slot.count);
             el.appendChild(cnt);
           }
@@ -4945,12 +5676,65 @@
       }
     },
 
-    _renderInventoryModal() {
-      const grid = document.getElementById('inv-grid') || document.getElementById('inventory-grid');
-      if (!grid) return;
-      grid.innerHTML = '';
+    _renderInventoryArmorSlots() {
+      const wrap = document.getElementById('inv-armor-slots');
+      if (!wrap) return;
 
-      for (let i = 0; i < 36; i++) {
+      const tierKey = normalizeArmorTier(this.armorTier);
+      const tierNum = Math.max(0, ARMOR_TIERS.indexOf(tierKey));
+      const tierLabel = {
+        leather: 'Deri Zırh',
+        chain: 'Zincir Zırh',
+        iron: 'Demir Zırh',
+        diamond: 'Elmas Zırh'
+      }[tierKey] || 'Deri Zırh';
+      const partLabels = {
+        helmet: 'Kask',
+        chestplate: 'Göğüslük',
+        leggings: 'Pantolon',
+        boots: 'Bot'
+      };
+
+      let palette;
+      if (tierKey === 'leather') {
+        // Başlangıç deri zırhı takım renginde görünür
+        const teamColor = new THREE.Color(getTeam(this.myTeam).css || '#ef4444');
+        palette = {
+          base: teamColor.getStyle(),
+          trim: teamColor.clone().multiplyScalar(0.68).getStyle(),
+          dark: teamColor.clone().multiplyScalar(0.38).getStyle(),
+          light: teamColor.clone().lerp(new THREE.Color(0xffffff), 0.42).getStyle()
+        };
+      } else if (tierKey === 'chain') {
+        palette = { base: '#64748b', trim: '#94a3b8', light: '#e2e8f0', dark: '#334155' };
+      } else if (tierKey === 'iron') {
+        palette = { base: '#e2e8f0', trim: '#cbd5e1', light: '#ffffff', dark: '#64748b' };
+      } else {
+        palette = { base: '#22d3ee', trim: '#0891b2', light: '#a5f3fc', dark: '#0e7490' };
+      }
+
+      wrap.dataset.armorTier = tierKey;
+      wrap.querySelectorAll('.inv-armor-slot').forEach((slotEl) => {
+        const partName = partLabels[slotEl.dataset.armorPart] || 'Zırh';
+        slotEl.title = `${partName} • ${tierLabel} (Seviye ${tierNum})`;
+        slotEl.setAttribute('aria-label', `${partName}: ${tierLabel}`);
+        slotEl.dataset.armorTier = tierKey;
+        slotEl.querySelectorAll('[data-armor-fill]').forEach((shape) => {
+          const role = shape.getAttribute('data-armor-fill');
+          shape.setAttribute('fill', palette[role] || palette.base);
+        });
+      });
+    },
+
+    _renderInventoryModal() {
+      const backpackGrid = document.getElementById('inv-backpack-grid');
+      const hotbarGrid = document.getElementById('inv-hotbar-grid');
+      if (!backpackGrid || !hotbarGrid) return;
+      this._renderInventoryArmorSlots();
+      backpackGrid.innerHTML = '';
+      hotbarGrid.innerHTML = '';
+
+      const createSlotCell = (i) => {
         const slot = this.inventory[i];
         const def = slot ? ITEM_DEFS[slot.id] : null;
         const isHotbar = i < 9;
@@ -5006,7 +5790,17 @@
           }
           this._renderInventoryModal();
         });
-        grid.appendChild(cell);
+        return cell;
+      };
+
+      // 27 yuvalık çanta: envanter indeksleri 9-35 (3 satır x 9 sütun)
+      for (let i = 9; i < 36; i++) {
+        backpackGrid.appendChild(createSlotCell(i));
+      }
+
+      // 9 yuvalık hızlı erişim: envanter indeksleri 0-8 (en altta 1 satır x 9 sütun)
+      for (let i = 0; i < 9; i++) {
+        hotbarGrid.appendChild(createSlotCell(i));
       }
     },
 
@@ -5064,28 +5858,49 @@
     _broadcastLocalState(force = false) {
       if (!window.BLOK.Net) return;
       if (force) this.netSyncTimer = 0;
+
       const profile = window.BLOK.Net.getLocalProfile();
       const held = this.inventory[this.selectedSlot];
       const armorKey = normalizeArmorTier(this.armorTier);
       this.armor = armorKey;
 
-      window.BLOK.Net.sendPlayerState({
+      // Görünüm ve nadir değişen durum alanları: ilk yayında, zorlamada veya yalnızca değişince gönderilir
+      const custom = profile.custom || null;
+      const customKey = custom ? JSON.stringify(custom) : '';
+      const heldItem = held ? held.id : null;
+      const tracked = {
         nickname: profile.nickname,
         team: this.myTeam,
         armor: armorKey,
-        custom: profile.custom,
+        heldItem,
+        health: this.player.hp,
+        alive: this.player.alive,
+        spectator: this.player.spectator,
+        sneaking: this.isSneaking,
+        swinging: this.swingTimer > 0.2
+      };
+      const prev = this._lastNetSnapshot;
+
+      // Konum ve bakış her senkronda gider; diğer alanlar değişmediyse pakete eklenmez
+      const payload = {
         x: this.player.x,
         y: this.player.y,
         z: this.player.z,
         yaw: this.player.yaw,
-        pitch: this.player.pitch,
-        swinging: this.swingTimer > 0.2,
-        heldItem: held ? held.id : null,
-        health: this.player.hp,
-        alive: this.player.alive,
-        spectator: this.player.spectator,
-        sneaking: this.isSneaking
-      });
+        pitch: this.player.pitch
+      };
+
+      if (force || !prev) {
+        Object.assign(payload, tracked, { custom });
+      } else {
+        Object.keys(tracked).forEach((key) => {
+          if (tracked[key] !== prev[key]) payload[key] = tracked[key];
+        });
+        if (customKey !== prev.customKey) payload.custom = custom;
+      }
+
+      this._lastNetSnapshot = { ...tracked, customKey };
+      window.BLOK.Net.sendPlayerState(payload);
     },
 
     onPlayerLeave(playerId) {
@@ -5263,21 +6078,73 @@
     // =========================================================
     // 13. ANA DÖNGÜ (RENDER & SİMÜLASYON)
     // =========================================================
+    _updateSkyAndSun() {
+      if (this.camera && this.skyDome) {
+        this.skyDome.position.copy(this.camera.position);
+      }
+      if (this.sunLight && this.sunTarget) {
+        const p = this.player;
+        const sun = this.sunLight;
+        // Gölge kapalı: ışık ve hedefi yalnızca oyuncuyla birlikte taşınır
+        this.sunTarget.position.set(p.x, p.y, p.z);
+        this.sunTarget.updateMatrixWorld();
+        sun.position.copy(this.sunTarget.position).add(this.sunOffset);
+        sun.updateMatrixWorld();
+      }
+    },
+
+    _applyResolutionScale() {
+      if (!this.renderer) return;
+      const ratio = this._maxPixelRatio * this._resScale;
+      if (Math.abs(this.renderer.getPixelRatio() - ratio) > 0.001) {
+        this.renderer.setPixelRatio(ratio);
+      }
+    },
+
+    _updateAdaptiveResolution(frameSeconds) {
+      // İlk 1.5 saniyede harita derleme / shader ısınma takılmalarını ölçüme katma
+      if (this._matchElapsed < 1.5) return;
+      if (frameSeconds > 0.12) return; // sekme değişimi gibi tek seferlik sıçramaları yok say
+      this._perfAccum += frameSeconds;
+      this._perfFrames += 1;
+      if (frameSeconds > 0.019) this._perfSlow += 1;
+      if (this._perfAccum < 0.8) return;
+
+      const avg = this._perfAccum / Math.max(1, this._perfFrames);
+      const slowRatio = this._perfSlow / Math.max(1, this._perfFrames);
+      this._perfAccum = 0;
+      this._perfFrames = 0;
+      this._perfSlow = 0;
+
+      // Yaklaşık 46 FPS'in altına düşünce çözünürlüğü kademeli azalt...
+      if (avg > 0.0215 && this._resScale > 0.62) {
+        this._resScale = Math.max(0.62, this._resScale - 0.12);
+        this._applyResolutionScale();
+      } else if (this._resScale < 1 && avg < 0.0169 && slowRatio <= 0.02) {
+        // ...ekran akıcılığı (60 FPS / vsync) neredeyse hiç bozulmadan korunuyorsa yavaşça geri yükselt
+        this._resScale = Math.min(1, this._resScale + 0.05);
+        this._applyResolutionScale();
+      }
+    },
+
     _loop(now) {
       requestAnimationFrame((t) => this._loop(t));
-      const dt = Math.min(0.05, Math.max(0.001, (now - this.lastFrameTime) / 1000));
+      const rawDt = Math.max(0.001, (now - this.lastFrameTime) / 1000);
+      const dt = Math.min(0.05, rawDt);
       this.lastFrameTime = now;
 
       this._syncDevModeState();
 
+      // FPS/Ping göstergesi: sadece maç sırasında ve görünürken; saniyede bir güncellenir
+      if (this.inMatch && this.perfHudVisible) {
+        this._updatePerfHud(rawDt);
+      }
+
       if (!this.inMatch) {
-        if (this.previewRenderer && this.previewScene && this.previewCamera) {
-          if (this.previewRig && !this.previewDragging) {
-            this.previewYaw += dt * 0.6;
-            this.previewRig.root.rotation.y = this.previewYaw;
-          }
-          this.previewRenderer.render(this.previewScene, this.previewCamera);
+        if (this.previewRig && !this.previewDragging) {
+          this.previewYaw += dt * 0.6;
         }
+        this._renderPreviewFrame();
         return;
       }
 
@@ -5290,6 +6157,7 @@
         if (d > 5.5) this.closeShop();
       }
 
+      this._matchElapsed += dt;
       this._updateZoom(dt);
       this._updateCombatEffects(dt);
       this._updateLocalPlayer(dt);
@@ -5302,13 +6170,19 @@
 
       window.BLOK.Map?.updateGenerators?.(dt, this.scene);
 
-      // Çok oyunculu durum yayını (20 Hz)
+      // Çok oyunculu durum yayını (20 Hz); değişmeyen görünüm alanları pakete eklenmez
       this.netSyncTimer += dt;
       if (this.netSyncTimer >= 0.05 && window.BLOK.Net) {
-        this._broadcastLocalState(true);
+        this._broadcastLocalState(false);
       }
 
+      this._updateSkyAndSun();
       this.renderer.render(this.scene, this.camera);
+      // Envanter açıksa ortadaki kutuda karakter önizlemesini çiz; kapalıyken hiç çağrılmaz
+      if (this.inventoryOpen) {
+        this._renderInventoryPreview(dt);
+      }
+      this._updateAdaptiveResolution(rawDt);
     }
   };
 

@@ -48,6 +48,12 @@
     connections: new Map(),
     hostConn: null,
     inMatch: false,
+    pingMs: null,
+    peerPings: new Map(),
+    _pingSeq: 0,
+    _pingInFlightId: 0,
+    _pingSentAt: 0,
+    _pingTimerId: null,
 
     // =========================================================
     // 1. YEREL OYUNCU BİLGİSİ VE TAKIM YÖNETİMİ (1-8 OYUNCU, 4 TAKIM)
@@ -172,6 +178,8 @@
     // 2. PEERJS ODA KURMA, KATILMA VE LOBİ YÖNETİMİ
     // =========================================================
     cleanupPeer() {
+      this._stopPingLoop();
+      this.peerPings.clear();
       this.connections.forEach((conn) => {
         try { conn.close(); } catch (_) {}
       });
@@ -184,6 +192,58 @@
         try { this.peer.destroy(); } catch (_) {}
         this.peer = null;
       }
+    },
+
+    // Katılan oyuncu ~2 saniyede bir oda kurucusuna küçük ping mesajı gönderir;
+    // cevap süresini kendi tarafında ölçer. Oda kurucusu gelen ping'e anında cevap verir.
+    _startPingLoop() {
+      this._stopPingLoop();
+      this._sendPing();
+      this._pingTimerId = setInterval(() => this._sendPing(), 2000);
+    },
+
+    _stopPingLoop() {
+      if (this._pingTimerId !== null) {
+        clearInterval(this._pingTimerId);
+        this._pingTimerId = null;
+      }
+      this._pingInFlightId = 0;
+      this.pingMs = null;
+    },
+
+    _sendPing() {
+      if (this.isHost || !this.hostConn || !this.hostConn.open) return;
+      const id = ++this._pingSeq;
+      this._pingInFlightId = id;
+      this._pingSentAt = performance.now();
+      try {
+        this.hostConn.send({
+          type: 'ping',
+          id,
+          // Önceki ölçüm oda kurucusuna bildirilir; böylece o da en yüksek pingi gösterebilir
+          rtt: typeof this.pingMs === 'number' ? Math.round(this.pingMs) : null,
+          relay: false
+        });
+      } catch (_) {}
+    },
+
+    getPingDisplayText() {
+      if (!this.isHost) {
+        if (this.hostConn && this.hostConn.open && typeof this.pingMs === 'number' && Number.isFinite(this.pingMs)) {
+          return `Ping: ${Math.round(this.pingMs)} ms`;
+        }
+        return 'Ping: -';
+      }
+      const others = Object.keys(this.players || {}).filter((pid) => pid !== this.localId);
+      if (others.length === 0) return 'Ping: -';
+      let maxPing = null;
+      this.peerPings.forEach((val) => {
+        if (typeof val === 'number' && Number.isFinite(val)) {
+          maxPing = maxPing === null ? val : Math.max(maxPing, val);
+        }
+      });
+      if (maxPing === null) return 'Ping: Sunucu';
+      return `Ping: ${Math.round(maxPing)} ms`;
     },
 
     createRoom() {
@@ -239,6 +299,7 @@
 
         conn.on('close', () => {
           this.connections.delete(conn.peer);
+          this.peerPings.delete(conn.peer);
           let leftPlayer = null;
           Object.keys(this.players).forEach((pid) => {
             if (this.players[pid].peerId === conn.peer) {
@@ -312,6 +373,7 @@
               custom: profile.custom
             }
           });
+          this._startPingLoop();
         });
 
         conn.on('data', (data) => {
@@ -319,6 +381,7 @@
         });
 
         conn.on('close', () => {
+          this._stopPingLoop();
           this.addChatMessage('Sistem', 'Oda kurucusu ile bağlantı kesildi.', '#f87171', true);
           if (codeDisplay && codeDisplay.textContent !== 'DOLU') {
             codeDisplay.textContent = 'KESİLDİ';
@@ -429,6 +492,27 @@
       }
 
       switch (msg.type) {
+        case 'ping': {
+          if (this.isHost && fromPeerId) {
+            if (typeof msg.rtt === 'number' && Number.isFinite(msg.rtt) && msg.rtt >= 0) {
+              this.peerPings.set(fromPeerId, msg.rtt);
+            }
+            const conn = this.connections.get(fromPeerId);
+            if (conn && conn.open) {
+              try { conn.send({ type: 'pong', id: msg.id, relay: false }); } catch (_) {}
+            }
+          }
+          break;
+        }
+
+        case 'pong': {
+          if (!this.isHost && msg.id === this._pingInFlightId) {
+            this.pingMs = Math.max(0, Math.round(performance.now() - this._pingSentAt));
+            this._pingInFlightId = 0;
+          }
+          break;
+        }
+
         case 'room_full': {
           const codeDisplay = document.getElementById('room-code-display');
           if (codeDisplay) codeDisplay.textContent = 'DOLU';
@@ -514,31 +598,36 @@
           if (!msg.id || msg.id === this.localId) return;
           const prev = this.remotePlayers.get(msg.id) || {};
           const lobbyEntry = this.players[msg.id] || {};
-          const resolvedNickname = msg.nickname || prev.nickname || lobbyEntry.nickname || 'Oyuncu';
-          const resolvedArmor = msg.armor !== undefined
-            ? msg.armor
-            : (prev.armor !== undefined ? prev.armor : 'leather');
-          if (this.players[msg.id] && msg.nickname) {
-            this.players[msg.id].nickname = msg.nickname;
+          // Paket artık yalnızca değişen alanları taşır; gelmeyen alanlar önceki değerini korur.
+          const resolvedNickname =
+            msg.nickname !== undefined
+              ? msg.nickname
+              : (prev.nickname || lobbyEntry.nickname || 'Oyuncu');
+          const resolvedArmor =
+            msg.armor !== undefined
+              ? msg.armor
+              : (prev.armor !== undefined ? prev.armor : 'leather');
+          if (this.players[msg.id] && msg.nickname !== undefined) {
+            this.players[msg.id].nickname = msg.nickname || 'Oyuncu';
           }
           const updated = {
             ...prev,
             id: msg.id,
             nickname: resolvedNickname,
             armor: resolvedArmor,
-            team: msg.team || prev.team || lobbyEntry.team || 'blue',
-            custom: msg.custom || prev.custom || lobbyEntry.custom,
-            x: msg.x,
-            y: msg.y,
-            z: msg.z,
-            yaw: msg.yaw || 0,
-            pitch: msg.pitch || 0,
-            swinging: Boolean(msg.swinging),
-            heldItem: msg.heldItem || null,
-            health: msg.health !== undefined ? msg.health : 20,
-            alive: msg.alive !== undefined ? msg.alive : true,
-            spectator: Boolean(msg.spectator),
-            sneaking: Boolean(msg.sneaking),
+            team: msg.team !== undefined ? msg.team : (prev.team || lobbyEntry.team || 'blue'),
+            custom: msg.custom !== undefined ? msg.custom : (prev.custom !== undefined ? prev.custom : lobbyEntry.custom),
+            x: msg.x !== undefined ? msg.x : (prev.x !== undefined ? prev.x : 0),
+            y: msg.y !== undefined ? msg.y : (prev.y !== undefined ? prev.y : 0),
+            z: msg.z !== undefined ? msg.z : (prev.z !== undefined ? prev.z : 0),
+            yaw: msg.yaw !== undefined ? msg.yaw : (prev.yaw || 0),
+            pitch: msg.pitch !== undefined ? msg.pitch : (prev.pitch || 0),
+            swinging: msg.swinging !== undefined ? Boolean(msg.swinging) : Boolean(prev.swinging),
+            heldItem: msg.heldItem !== undefined ? msg.heldItem : (prev.heldItem || null),
+            health: msg.health !== undefined ? msg.health : (prev.health !== undefined ? prev.health : 20),
+            alive: msg.alive !== undefined ? msg.alive : (prev.alive !== undefined ? prev.alive : true),
+            spectator: msg.spectator !== undefined ? Boolean(msg.spectator) : Boolean(prev.spectator),
+            sneaking: msg.sneaking !== undefined ? Boolean(msg.sneaking) : Boolean(prev.sneaking),
             lastUpdate: performance.now()
           };
           this.remotePlayers.set(msg.id, updated);
@@ -573,10 +662,25 @@
             msg.count || 1,
             msg.x,
             msg.y,
-            msg.z
+            msg.z,
+            msg.team || null
           );
-          if (drop && msg.dropId) {
-            drop.netDropId = msg.dropId;
+          if (drop) {
+            if (msg.dropId) {
+              drop.netDropId = msg.dropId;
+            }
+            // Q ile atılan eşyaların hızı, uçuş durumu ve toplama gecikmesi de gelir;
+            // böylece diğer istemcilerde de eşya aynı yayı çizip yere düşer.
+            if (msg.isThrown) {
+              drop.isThrown = true;
+              drop.vx = Number(msg.vx) || 0;
+              drop.vy = Number(msg.vy) || 0;
+              drop.vz = Number(msg.vz) || 0;
+              drop.baseY = drop.y;
+              if (typeof msg.pickupDelay === 'number' && msg.pickupDelay >= 0) {
+                drop.pickupDelay = msg.pickupDelay;
+              }
+            }
           }
           break;
         }
@@ -601,16 +705,13 @@
         }
 
         case 'tnt_place': {
-          if (window.BLOK.Game && typeof window.BLOK.Game.onRemoteTntPlace === 'function') {
-            window.BLOK.Game.onRemoteTntPlace(msg);
-          } else {
-            window.BLOK.Map?.placeBlock?.(msg.x, msg.y, msg.z, 'tnt', false);
-          }
+          window.BLOK.Game?.onRemoteTntPlace?.(msg);
           break;
         }
 
         case 'tnt_blast': {
           window.BLOK.Map?.clearRadius?.(msg.x, msg.y, msg.z, msg.radius || 3.5);
+          window.BLOK.Game?.spawnExplosionEffect?.(msg.x, msg.y, msg.z, msg.radius || 3.5);
           window.BLOK.Audio?.playBlast?.();
           window.BLOK.Game?.onTntBlast?.(msg);
           break;
@@ -647,23 +748,11 @@
     // 4. OYUN İÇİ OLAY GÖNDERİM YARDIMCILARI
     // =========================================================
     sendPlayerState(state) {
-      const me = this.players[this.localId];
-      const game = window.BLOK.Game;
-      const localNickname =
-        (state && state.nickname) ||
-        (me && me.nickname) ||
-        this.getLocalProfile().nickname;
-      const localArmor =
-        (state && state.armor !== undefined ? state.armor : undefined) ??
-        (game && (game.armorTier || game.armor || game.playerArmor)) ??
-        'leather';
-
+      // Görünüm/isim gibi değişmeyen alanlar oyun tarafında ayıklanır; paket yalnızca gelen alanları taşır.
       this.broadcast({
         type: 'player_state',
         id: this.localId,
-        ...state,
-        nickname: localNickname,
-        armor: localArmor
+        ...state
       });
     },
 
@@ -681,8 +770,19 @@
       this.broadcast({ type: 'bed_break', teamId, breakerName });
     },
 
-    sendItemDrop(dropId, itemType, count, x, y, z) {
-      this.broadcast({ type: 'item_drop', dropId, itemType, count, x, y, z });
+    sendItemDrop(dropId, itemType, count, x, y, z, vx = 0, vy = 0, vz = 0, isThrown = false, pickupDelay = 0.25, team = null) {
+      const packet = { type: 'item_drop', dropId, itemType, count, x, y, z };
+      // Takım yünü gibi renkli blokların diğer oyuncuda da doğru renkte görünmesi için takım bilgisi
+      if (team) packet.team = team;
+      // Hız ve uçuş bilgisi yalnızca Q ile atılan eşyalarda eklenir
+      if (isThrown) {
+        packet.vx = vx;
+        packet.vy = vy;
+        packet.vz = vz;
+        packet.isThrown = true;
+        packet.pickupDelay = pickupDelay;
+      }
+      this.broadcast(packet);
     },
 
     sendItemPickup(dropId, x, y, z) {
