@@ -446,15 +446,20 @@ input {
   background: linear-gradient(90deg, #ef4444, #f59e0b, #facc15);
 }
 
-/* Alt HUD yerleşimi (kompakt, klasik Minecraft oranları):
-   taban 10px → hotbar 45px → kalpler ~17px → SALDIRI barı 26px → NPC ipucu → güçlendirmeler */
+/* Alt HUD yerleşimi (--slot değişkeni ile ölçeklenir) */
+#hud-screen {
+  --slot: min(clamp(50px, 5.6vw, 66px), calc((100vw - 44px) / 9));
+}
+
 #hud-screen #bottom-hud {
   bottom: 10px !important;
-  gap: 3px !important;
+  gap: 4px !important;
+  align-items: flex-start !important;
+  max-width: calc(100vw - 12px);
 }
 
 #hud-screen #hearts-container {
-  font-size: 11px !important;
+  font-size: 12px !important;
   line-height: 1 !important;
   gap: 0 !important;
   padding: 2px 7px !important;
@@ -464,7 +469,7 @@ input {
 
 /* Dinamik HUD Göstergeleri (Kalplerle ve NPC ipucuyla Çakışmayı Önleyen Konumlar) */
 #hud-screen #attack-cooldown-meter {
-  bottom: 82px !important;
+  bottom: calc(var(--slot) + 50px) !important;
   width: 112px !important;
   padding: 3px 6px !important;
   background-color: rgba(9, 13, 22, 0.88) !important;
@@ -481,7 +486,7 @@ input {
 }
 
 #hud-screen #npc-prompt {
-  bottom: 116px !important;
+  bottom: calc(var(--slot) + 84px) !important;
   padding: 3px 10px !important;
   font-size: 11px !important;
   line-height: 1.25 !important;
@@ -489,7 +494,11 @@ input {
 }
 
 #hud-screen #active-buffs-hud {
-  bottom: 148px !important;
+  bottom: calc(var(--slot) + 116px) !important;
+}
+
+#hud-screen #bed-progress-box {
+  bottom: calc(var(--slot) + 148px) !important;
 }
 
 #hud-screen #dev-flight-badge {
@@ -514,8 +523,8 @@ input {
 
 #hud-screen #hotbar .hotbar-slot {
   position: relative;
-  width: 36px !important;
-  height: 36px !important;
+  width: var(--slot) !important;
+  height: var(--slot) !important;
   background: rgba(55, 65, 81, 0.75) !important;
   border-top: 2px solid #1e293b !important;
   border-left: 2px solid #1e293b !important;
@@ -535,16 +544,16 @@ input {
 }
 
 #hud-screen #hotbar .hotbar-slot img {
-  width: 24px !important;
-  height: 24px !important;
+  width: calc(var(--slot) * 0.67) !important;
+  height: calc(var(--slot) * 0.67) !important;
   flex-shrink: 0;
 }
 
 #hud-screen #hotbar .slot-key {
   position: absolute;
-  top: 0;
-  left: 3px;
-  font-size: 7px !important;
+  top: calc(var(--slot) * 0.04) !important;
+  left: calc(var(--slot) * 0.07) !important;
+  font-size: calc(var(--slot) * 0.2) !important;
   font-weight: 800;
   color: #cbd5e1;
   text-shadow: 1px 1px 0 #090d16;
@@ -554,9 +563,9 @@ input {
 
 #hud-screen #hotbar .slot-count {
   position: absolute;
-  bottom: 0;
-  right: 3px;
-  font-size: 9px !important;
+  bottom: calc(var(--slot) * 0.03) !important;
+  right: calc(var(--slot) * 0.07) !important;
+  font-size: calc(var(--slot) * 0.24) !important;
   font-weight: 900;
   color: #ffffff;
   text-shadow: 1px 1px 0 #000000, -1px -1px 0 #000000;

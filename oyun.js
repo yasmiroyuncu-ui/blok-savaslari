@@ -3,6 +3,11 @@
 
   window.BLOK = window.BLOK || {};
 
+  // Yavaş can yenilenmesi ayarları (1 can = yarım kalp, 20 can = 10 kalp)
+  const REGEN_DELAY = 4;    // Son hasardan sonra bekleme süresi (saniye)
+  const REGEN_INTERVAL = 3; // Her yenilenme arasındaki süre (saniye)
+  const REGEN_AMOUNT = 1;   // Tek seferde yenilenen can miktarı (yarım kalp)
+
   const TEAM_IDS = ['red', 'blue', 'green', 'yellow'];
   const DEFAULT_TEAM_INFO = {
     red:    { id: 'red',    name: 'Kırmızı', hex: 0xef4444, css: '#ef4444', rot: 2 },
@@ -1921,6 +1926,7 @@
       stepDist: 0,
       swingTimer: 0,
       healTimer: 0,
+      lastDamageTime: 0,
       kills: 0
     },
 
@@ -3344,6 +3350,8 @@
       this.player.alive = true;
       this.player.spectator = false;
       this.player.respawnTimer = 0;
+      this.player.healTimer = 0;
+      this.player.lastDamageTime = 0;
       this.buffs.trapSlow = 0;
       this.lastAttackerId = null;
       this.lastAttackerTime = 0;
@@ -3506,19 +3514,26 @@
         }
       }
 
-      // İyileştirme Havuzu pasif yenilenmesi (Sv.1: 2.0s, Sv.2: 1.0s)
-      const healLevel = this.teamUpgrades[this.myTeam]?.healPool || 0;
-      if (p.alive && !p.spectator && healLevel > 0) {
-        const sp = window.BLOK.Map?.spawns?.[this.myTeam];
-        if (sp && Math.hypot(p.x - sp.x, p.z - sp.z) < 15) {
+      // Yavaş can yenilenmesi: son hasardan REGEN_DELAY sn sonra her REGEN_INTERVAL sn'de REGEN_AMOUNT can
+      // Şifa Havuzu yükseltmesi varsa ve üsse yakınsa aralığı %60 kısaltır
+      if (p.alive && !p.spectator && p.hp < p.maxHp) {
+        const now = performance.now();
+        if ((now - (p.lastDamageTime || 0)) >= REGEN_DELAY * 1000) {
+          const healLevel = this.teamUpgrades[this.myTeam]?.healPool || 0;
+          const sp = window.BLOK.Map?.spawns?.[this.myTeam];
+          const inHealPool = healLevel > 0 && sp && Math.hypot(p.x - sp.x, p.z - sp.z) < 15;
+          const healInterval = inHealPool ? REGEN_INTERVAL * 0.4 : REGEN_INTERVAL;
           p.healTimer += dt;
-          const healInterval = healLevel >= 2 ? 1.0 : 2.0;
-          if (p.healTimer >= healInterval && p.hp < p.maxHp) {
+          if (p.healTimer >= healInterval) {
             p.healTimer = 0;
-            p.hp = Math.min(p.maxHp, p.hp + 1);
+            p.hp = Math.min(p.maxHp, p.hp + REGEN_AMOUNT);
             this._renderHearts();
           }
+        } else {
+          p.healTimer = 0;
         }
+      } else {
+        p.healTimer = 0;
       }
 
       if (devMode && p.alive && p.hp < p.maxHp) {
@@ -3850,6 +3865,8 @@
       const finalDmg = Math.max(0.5, amount * (1 - totalMitigation));
 
       p.hp = Math.max(0, p.hp - finalDmg);
+      p.lastDamageTime = performance.now();
+      p.healTimer = 0;
       this._renderHearts();
 
       this.damageVignetteTimer = 0.36;
@@ -4596,6 +4613,11 @@
           Math.floor(t.x) === tx && Math.floor(t.y) === ty && Math.floor(t.z) === tz
         );
         if (occupiedByTnt) return; // hazır TNT'nin içine blok/TNT konamaz
+
+        if (window.BLOK.Map?.isSpawnProtected?.(tx, ty, tz)) {
+          window.BLOK.Net?.addChatMessage?.('Sistem', 'Doğuş noktasına blok koyamazsın!', '#f87171', true);
+          return;
+        }
 
         if (blockToPlace === 'tnt') {
           if (window.BLOK.Map?.getBlock?.(tx, ty, tz)) return; // dolu hücreye koyma
